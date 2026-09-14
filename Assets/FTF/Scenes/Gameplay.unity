@@ -26614,14 +26614,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7843074291463253584, guid: b5ae1a76e96589742b7e281098194c42, type: 3}
-      propertyPath: _explosionDuration
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7843074291463253584, guid: b5ae1a76e96589742b7e281098194c42, type: 3}
-      propertyPath: _aoeRadiusPercentage
-      value: 0.5
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

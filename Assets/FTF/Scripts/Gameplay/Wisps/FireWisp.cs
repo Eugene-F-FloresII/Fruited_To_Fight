@@ -200,7 +200,7 @@ namespace Gameplay.Wisps
                             // Spawn tiny Enemy Hit Spark directly on the hit enemy
                             if (_wispConfig.HitEffectPrefab != null && _wispConfig.HitEffectPrefab.RuntimeKeyIsValid())
                             {
-                                Events_VFX.SpawnVFXEvent?.Invoke(_wispConfig.HitEffectPrefab, enemy.transform.position, Quaternion.identity, Vector3.one, 1f);
+                                Events_VFX.SpawnVFXEvent?.Invoke(_wispConfig.HitEffectPrefab, enemy.transform.position, Quaternion.identity, enemy.transform.localScale, _explosionDuration);
                             }
 
                             if (_wispConfig.Afflictions != null)

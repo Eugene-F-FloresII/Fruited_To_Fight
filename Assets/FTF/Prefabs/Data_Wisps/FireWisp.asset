@@ -22,7 +22,7 @@ MonoBehaviour:
   AttackSfx: {fileID: 8300000, guid: 47be42555ce790a4983d5415ae64881a, type: 3}
   AttackSfxVolume: 1.5
   HitEffectPrefab:
-    m_AssetGUID: 
+    m_AssetGUID: 7dd7ff21c8b298348a9b7c8fb8eb06c2
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
