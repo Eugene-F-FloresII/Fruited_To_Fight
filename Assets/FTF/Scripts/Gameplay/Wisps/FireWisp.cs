@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Controllers;
@@ -7,6 +8,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 using Shared.Events;
 using Shared.Enums;
+using Random = UnityEngine.Random;
 
 namespace Gameplay.Wisps
 {
@@ -23,7 +25,7 @@ namespace Gameplay.Wisps
         private CancellationTokenSource _cts;
         private ObjectPool<GameObject> _projectilePool;
         private static readonly Collider2D[] _overlapResults = new Collider2D[20];
-        private readonly System.Collections.Generic.List<ActiveProjectile> _activeProjectiles = new System.Collections.Generic.List<ActiveProjectile>();
+        private readonly List<ActiveProjectile> _activeProjectiles = new List<ActiveProjectile>();
 
         private class ActiveProjectile
         {
@@ -69,7 +71,9 @@ namespace Gameplay.Wisps
                 // Calculate duration based on distance and ProjectileSpeed (avoiding divide by zero)
                 if (_wispConfig != null && _wispConfig.ProjectileSpeed > 0)
                 {
-                    duration = distance / _wispConfig.ProjectileSpeed;
+                    float projectileSpeed =
+                        Random.Range(_wispConfig.ProjectileSpeed - 2f, _wispConfig.ProjectileSpeed + 3f); 
+                    duration = distance / projectileSpeed;
                 }
                 
                 float elapsed = 0f;
@@ -146,9 +150,42 @@ namespace Gameplay.Wisps
             _cts?.Cancel();
             _cts?.Dispose();
             _cts = new CancellationTokenSource();
-            
-            // Execute the mortar firing sequence
-            FireMortarAsync(target, _cts.Token).Forget();
+
+            int projectileCount = _wispConfig.WispLevel != null
+                ? _wispConfig.WispLevel.Value + 1
+                : 1;
+
+            // Build spread target list: unique enemies sorted by distance, fallback to primary
+            List<EnemyController> targets = GetSpreadTargets(target, projectileCount);
+
+            foreach (EnemyController projectileTarget in targets)
+            {
+                FireMortarAsync(projectileTarget, _cts.Token).Forget();
+            }
+        }
+
+        /// <summary>
+        /// Returns a prioritized list of targets for spread projectiles.
+        /// Picks unique enemies sorted by closest distance up to projectileCount.
+        /// Falls back to the primary target for any remaining slots.
+        /// </summary>
+        private List<EnemyController> GetSpreadTargets(EnemyController primaryTarget, int projectileCount)
+        {
+            List<EnemyController> result = new List<EnemyController>();
+
+            // sort all valid enemies in range by distance (closest first)
+            List<EnemyController> sorted = EnemyInRange
+                .Where(e => e != null && e.gameObject.activeInHierarchy)
+                .OrderBy(e => Vector2.Distance(transform.position, e.transform.position))
+                .ToList();
+
+            for (int i = 0; i < projectileCount; i++)
+            {
+                // use unique enemy slot if available, otherwise fallback to primary
+                result.Add(i < sorted.Count ? sorted[i] : primaryTarget);
+            }
+
+            return result;
         }
         
         private async UniTask FireMortarAsync(EnemyController target, CancellationToken token)
