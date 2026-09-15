@@ -16,17 +16,30 @@ MonoBehaviour:
   m_GUID: 54dd5aa38bbaa794685440dca3a59b53
   m_SerializeEntries:
   - m_GUID: 1da813dfc43eee3468039c105badfc01
-    m_Address: Assets/Prefabs/Data_Upgrade/LightningWispUpgrade.asset
+    m_Address: Assets/FTF/Prefabs/Data_Upgrade/LightningWispUpgrade.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - LightningWisp
     - LightningWispUpgrade
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2f283384f9e421841954e133dd9d54ca
-    m_Address: Assets/Prefabs/Data_Wisps/LightningWisp.asset
+    m_Address: Assets/FTF/Prefabs/Data_Wisps/LightningWisp.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - LightningWisp
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9627478c38adb874b9ef773a031af11c
+    m_Address: Assets/FTF/Prefabs/Data_Upgrade/FireWispUpgrade.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FireWisp
+    - FireWispUpgrade
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa5554fd366424e4ab817619ce86a87d
+    m_Address: Assets/FTF/Prefabs/Data_Wisps/FireWisp.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FireWisp
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 3f98cc3d43238a947aa6a142a2b489e0, type: 2}

@@ -16,22 +16,22 @@ MonoBehaviour:
   m_GUID: d8c0fa4a6b24702418a6e333fd3ac6b2
   m_SerializeEntries:
   - m_GUID: 055672c49cfe9cd4c9197a239850b2bf
-    m_Address: Assets/Prefabs/Afflictions/LightningAfflictionEnemy.prefab
+    m_Address: Assets/FTF/Prefabs/Afflictions/LightningAfflictionEnemy.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1fa12ce5b8904504da83f6aa4447efd6
-    m_Address: Assets/Prefabs/AfflictionVFX/FireExplosionVFX.prefab
+    m_Address: Assets/FTF/Prefabs/AfflictionVFX/FireExplosionVFX.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2fbb95db9b0005940b50e937c6980256
-    m_Address: Assets/Prefabs/Afflictions/BurnAfflictionEnemy.prefab
+    m_Address: Assets/FTF/Prefabs/Afflictions/BurnAfflictionEnemy.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3c402ec4cb3cc1e4086bd68642536f70
-    m_Address: Assets/Prefabs/Death/DeathVFX.prefab
+    m_Address: Assets/FTF/Prefabs/Death/DeathVFX.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -41,12 +41,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b0944d32be492cb4aacb28cdb5a1001d
-    m_Address: Assets/Prefabs/AfflictionVFX/LightningVFXPrefab.prefab
+    m_Address: Assets/FTF/Prefabs/AfflictionVFX/LightningVFXPrefab.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b8b2fa6761157ed409647675e6148c5a
-    m_Address: Assets/Prefabs/Afflictions/LightingOnHitEffect.prefab
+    m_Address: Assets/FTF/Prefabs/Afflictions/LightingOnHitEffect.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

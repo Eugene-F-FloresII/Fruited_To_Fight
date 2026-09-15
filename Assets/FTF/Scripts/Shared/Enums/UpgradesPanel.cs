@@ -12,6 +12,7 @@ namespace Shared.Enums
         AttackSpeed,
         Tomahawk,
         LightningWisp,
+        FireWisp,
         Staff
     }
 

@@ -16,13 +16,13 @@ MonoBehaviour:
   m_GUID: 61151a5761d51794381ded23b960ecbd
   m_SerializeEntries:
   - m_GUID: 1db174a37fc01bb41a7ea04f481dabdd
-    m_Address: Assets/Prefabs/Afflictions/Lightning.asset
+    m_Address: Assets/FTF/Prefabs/Afflictions/Lightning.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - LightningAffliction
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 43ddac93c3704fb42b1d6995d7ab4909
-    m_Address: Assets/Prefabs/Afflictions/Burn.asset
+    m_Address: Assets/FTF/Prefabs/Afflictions/Burn.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - BurnAffliction

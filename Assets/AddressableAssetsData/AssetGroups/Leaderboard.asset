@@ -16,7 +16,7 @@ MonoBehaviour:
   m_GUID: 21d1fa965dab3ee40b333bae11acf54f
   m_SerializeEntries:
   - m_GUID: 7a7544e00d6d8b1429e9506740509db1
-    m_Address: Assets/Prefabs/Ui/Leaderboard/Content_PlayerRank.prefab
+    m_Address: Assets/FTF/Prefabs/Ui/Leaderboard/Content_PlayerRank.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

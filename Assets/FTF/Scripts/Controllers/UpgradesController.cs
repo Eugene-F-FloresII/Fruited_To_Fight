@@ -84,8 +84,7 @@ namespace Controllers
         {
             PrepareUpgrade("DamageUpgrade").Forget();
             PrepareUpgrade("RangeUpgrade").Forget();
-            PrepareUpgrade("SpeedUpgrade").Forget(); 
-          
+            PrepareUpgrade("SpeedUpgrade").Forget();
             PrepareUpgrade("LightningWispUpgrade").Forget();
         }
         

@@ -26,7 +26,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b7f872aa138310e45a4b5a5d2ec0e7a4
-    m_Address: Assets/Prefabs/Weapon/SpecialAbilities/TomahawkSpecialAbility.prefab
+    m_Address: Assets/FTF/Prefabs/Weapon/SpecialAbilities/TomahawkSpecialAbility.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

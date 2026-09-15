@@ -16,109 +16,109 @@ MonoBehaviour:
   m_GUID: 2992e0799de6d22478a9bbee20abcc7a
   m_SerializeEntries:
   - m_GUID: 0094ea7dc38e5474dbf057b04c5cbbe3
-    m_Address: Assets/Prefabs/Data_Seed/Seed.asset
+    m_Address: Assets/FTF/Prefabs/Data_Seed/Seed.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 020ab314f3fece64f869897a1f2e79bd
-    m_Address: Assets/Prefabs/Data_Characters/Character_Orange.asset
+    m_Address: Assets/FTF/Prefabs/Data_Characters/Character_Orange.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 04554a6bf8316f744aa06448316d675b
-    m_Address: Assets/Prefabs/Data_Enemies/RottedOrange.asset
+    m_Address: Assets/FTF/Prefabs/Data_Enemies/RottedOrange.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 31a7e3e5b249e5d499f3e9d9823033af
-    m_Address: Assets/Prefabs/Weapon/Tomahawk.prefab
+    m_Address: Assets/FTF/Prefabs/Weapon/Tomahawk.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - Tomahawk
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 31b2a488b2bceb84b9855553c4aff388
-    m_Address: Assets/Prefabs/WeaponPrefabs/TomahawkSpawner.prefab
+    m_Address: Assets/FTF/Prefabs/WeaponPrefabs/TomahawkSpawner.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3a116ff078c61e149a8a453dc0c4e3d7
-    m_Address: Assets/Prefabs/Data_Upgrade/SpeedUpgrade.asset
+    m_Address: Assets/FTF/Prefabs/Data_Upgrade/SpeedUpgrade.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - SpeedUpgrade
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3cd373512670cf341824ec6a5281b3d8
-    m_Address: Assets/Prefabs/Data_Weapons/Staff.asset
+    m_Address: Assets/FTF/Prefabs/Data_Weapons/Staff.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - StaffConfig
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5c62695bdc7329349907f367bf9231fe
-    m_Address: Assets/Prefabs/Data_Upgrade/DamageUpgrade.asset
+    m_Address: Assets/FTF/Prefabs/Data_Upgrade/DamageUpgrade.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - DamageUpgrade
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8c97c827fdf6c36468ce379af9a5e7e3
-    m_Address: Assets/Prefabs/Data_Enemies/RottedApple.asset
+    m_Address: Assets/FTF/Prefabs/Data_Enemies/RottedApple.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 97813bd3a29d84e4fba57f4447ded630
-    m_Address: Assets/Prefabs/WeaponPrefabs/SpearSpawner.prefab
+    m_Address: Assets/FTF/Prefabs/WeaponPrefabs/SpearSpawner.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9c3780723b4b33647a94175ddabc350a
-    m_Address: Assets/Prefabs/Weapon/FireBall.prefab
+    m_Address: Assets/FTF/Prefabs/Weapon/FireBall.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - Fireball
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b146130a57fbcf748b697f05bad04b49
-    m_Address: Assets/Prefabs/Data_Upgrade/TomahawkUpgrade.asset
+    m_Address: Assets/FTF/Prefabs/Data_Upgrade/TomahawkUpgrade.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - Tomahawk
     - TomahawkConfig
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b28cb6f5969a4294b9d8257a2d2735e2
-    m_Address: Assets/Prefabs/Companions/LightningWisp.prefab
+    m_Address: Assets/FTF/Prefabs/Companions/LightningWisp.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b494e7e7d674dd84d894cd2cd594803a
-    m_Address: Assets/Prefabs/Data_Enemies/RottedCherry.asset
+    m_Address: Assets/FTF/Prefabs/Data_Enemies/RottedCherry.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bc3223387b63c8c4b9fd3200fe413aa9
-    m_Address: Assets/Prefabs/Data_Weapons/Spear.asset
+    m_Address: Assets/FTF/Prefabs/Data_Weapons/Spear.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - SpearConfig
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bfca974adca83614d9e094505c294644
-    m_Address: Assets/Prefabs/Data_AfflictionUpgrade/Fire_Tomahawk.asset
+    m_Address: Assets/FTF/Prefabs/Data_AfflictionUpgrade/Fire_Tomahawk.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - Tomahawk
     - TomahawkConfig
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c7e0f88e1191bce4c856d626bbe3547c
-    m_Address: Assets/Prefabs/Data_Upgrade/RangeUpgrade.asset
+    m_Address: Assets/FTF/Prefabs/Data_Upgrade/RangeUpgrade.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - RangeUpgrade
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dad15acf0d267934498d69240f441483
-    m_Address: Assets/Prefabs/Weapon/Spear.prefab
+    m_Address: Assets/FTF/Prefabs/Weapon/Spear.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - Spear
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e25e6241b0aceac4c9b816e19d8c1f7b
-    m_Address: Assets/Prefabs/Data_Weapons/Tomahawk.asset
+    m_Address: Assets/FTF/Prefabs/Data_Weapons/Tomahawk.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - TomahawkConfig

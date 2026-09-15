@@ -16,12 +16,12 @@ MonoBehaviour:
   m_GUID: af2e49460048e6b46bbcb833ea1711f3
   m_SerializeEntries:
   - m_GUID: 4b74c26a28f33c44e887754535b8bd43
-    m_Address: Assets/Prefabs/Data_PowerUps/HealingPotion.asset
+    m_Address: Assets/FTF/Prefabs/Data_PowerUps/HealingPotion.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 76163264782142a4bac4f32c2b61da2f
-    m_Address: Assets/Prefabs/Data_PowerUps/PowerUpManagerConfig.asset
+    m_Address: Assets/FTF/Prefabs/Data_PowerUps/PowerUpManagerConfig.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

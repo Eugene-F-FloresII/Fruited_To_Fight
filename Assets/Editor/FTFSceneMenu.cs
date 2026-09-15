@@ -10,9 +10,9 @@ namespace FTF.Editor
     /// </summary>
     public static class FTFSceneMenu
     {
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
-        private const string UIScenePath = "Assets/Scenes/UI.unity";
-        private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
+        private const string GameplayScenePath = "Assets/FTF/Scenes/Gameplay.unity";
+        private const string UIScenePath = "Assets/FTF/Scenes/UI.unity";
+        private const string MainMenuScenePath = "Assets/FTF/Scenes/MainMenu.unity";
 
         /// <summary>
         /// Opens the Gameplay scene in Unity Editor.

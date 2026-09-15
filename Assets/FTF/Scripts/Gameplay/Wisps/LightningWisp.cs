@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Controllers;
@@ -64,7 +65,6 @@ namespace Gameplay.Wisps
                 {
                     EnemyInRange.Remove(enemyController);
                 }
-                
             }
         }
 
@@ -74,16 +74,53 @@ namespace Gameplay.Wisps
             _cts?.Dispose();
             _cts = new CancellationTokenSource();
 
-            EnemyAlreadyHit.Clear();
-            
-            LightningBounce(transform.position, enemy, _maxJumps, _cts.Token);
+            int chainCount = _wispConfig.WispLevel != null
+                ? _wispConfig.WispLevel.Value + 1
+                : 1;
+
+            // Build spread target list: unique enemies sorted by distance, fallback to primary
+            List<EnemyController> targets = GetSpreadTargets(enemy, chainCount);
+
+            foreach (EnemyController chainTarget in targets)
+            {
+                // each chain (projectile) gets its own isolated hit list so chains don't block each other
+                List<EnemyController> chainHitList = new List<EnemyController>();
+                LightningBounce(transform.position, chainTarget, _maxJumps, chainHitList, _cts.Token);
+            }
         }
 
-        private static readonly System.Collections.Generic.List<Collider2D> _overlapResults = new System.Collections.Generic.List<Collider2D>();
-
-        private EnemyController GetNextTarget(EnemyController currentTarget)
+        /// <summary>
+        /// Returns a prioritized list of starting targets for spread chains (projectiles).
+        /// Picks unique enemies sorted by closest distance up to chainCount.
+        /// Falls back to the primary target for any remaining slots.
+        /// </summary>
+        private List<EnemyController> GetSpreadTargets(EnemyController primaryTarget, int chainCount)
         {
-            // Use Physics2D with a pre-allocated List to avoid array allocations (adhering to List over Arrays standard)
+            List<EnemyController> result = new List<EnemyController>();
+
+            // sort all valid enemies in range by distance (closest first)
+            List<EnemyController> sorted = EnemyInRange
+                .Where(e => e != null && e.gameObject.activeInHierarchy)
+                .OrderBy(e => Vector2.Distance(transform.position, e.transform.position))
+                .ToList();
+
+            for (int i = 0; i < chainCount; i++)
+            {
+                // use unique enemy slot if available, otherwise fallback to primary
+                result.Add(i < sorted.Count ? sorted[i] : primaryTarget);
+            }
+
+            return result;
+        }
+
+        private static readonly List<Collider2D> _overlapResults = new List<Collider2D>();
+
+        /// <summary>
+        /// Returns the closest unchained enemy within jump radius, excluding those already hit by this chain.
+        /// </summary>
+        private EnemyController GetNextTarget(EnemyController currentTarget, List<EnemyController> chainHitList)
+        {
+            // use Physics2D with a pre-allocated List to avoid array allocations (adhering to List over Arrays standard)
             _overlapResults.Clear();
             ContactFilter2D filter = new ContactFilter2D { useTriggers = true };
             Physics2D.OverlapCircle(currentTarget.transform.position, _jumpRadius, filter, _overlapResults);
@@ -95,7 +132,7 @@ namespace Gameplay.Wisps
             {
                 if (col.TryGetComponent(out EnemyController enemy))
                 {
-                    if (enemy != null && enemy.gameObject.activeInHierarchy && !EnemyAlreadyHit.Contains(enemy))
+                    if (enemy != null && enemy.gameObject.activeInHierarchy && !chainHitList.Contains(enemy))
                     {
                         float distance = Vector2.Distance(currentTarget.transform.position, enemy.transform.position);
                         if (distance < closestDistance)
@@ -110,11 +147,14 @@ namespace Gameplay.Wisps
             return bestTarget;
         }
 
-        private void LightningBounce(Vector3 startPos, EnemyController currentTarget, int jumpsLeft, CancellationToken token)
+        /// <summary>
+        /// Recursively bounces lightning between enemies, tracking hits per chain via chainHitList.
+        /// </summary>
+        private void LightningBounce(Vector3 startPos, EnemyController currentTarget, int jumpsLeft, List<EnemyController> chainHitList, CancellationToken token)
         {
             if (currentTarget == null || token.IsCancellationRequested) return;
             
-            EnemyAlreadyHit.Add(currentTarget);
+            chainHitList.Add(currentTarget);
 
             if (_wispConfig != null)
             {
@@ -130,28 +170,28 @@ namespace Gameplay.Wisps
                 
                 if (_wispConfig.HitEffectPrefab != null && _wispConfig.HitEffectPrefab.RuntimeKeyIsValid())
                 {
-                    Shared.Events.Events_VFX.SpawnVFXEvent?.Invoke(_wispConfig.HitEffectPrefab, currentTarget.transform.position, Quaternion.identity, currentTarget.transform.localScale, 1f);
+                    Events_VFX.SpawnVFXEvent?.Invoke(_wispConfig.HitEffectPrefab, currentTarget.transform.position, Quaternion.identity, currentTarget.transform.localScale, 1f);
                 }
             }
 
-            // Get visual from pool and set it up
+            // get visual from pool and set it up
             GameObject visual = _visualPool.Get();
             visual.transform.position = startPos;
             Vector2 direction = (Vector2)currentTarget.transform.position - (Vector2)startPos;
             visual.transform.right = direction;
             
-            // Preserve the original Y and Z scale (thickness) of the prefab
+            // preserve the original Y and Z scale (thickness) of the prefab
             visual.transform.localScale = new Vector3(direction.magnitude, visual.transform.localScale.y, visual.transform.localScale.z);
             
-            // Handle visual despawn independently
+            // handle visual despawn independently
             DespawnVisual(visual, token).Forget();
 
             if (jumpsLeft <= 0) return;
 
-            EnemyController nextTarget = GetNextTarget(currentTarget);
+            EnemyController nextTarget = GetNextTarget(currentTarget, chainHitList);
             if (nextTarget != null)
             {
-                LightningBounce(currentTarget.transform.position, nextTarget, jumpsLeft - 1, token);
+                LightningBounce(currentTarget.transform.position, nextTarget, jumpsLeft - 1, chainHitList, token);
             }
         }
 
@@ -163,7 +203,7 @@ namespace Gameplay.Wisps
             }
             catch (OperationCanceledException)
             {
-                // Task canceled, just clean up
+                // task canceled, just clean up
             }
             finally
             {
