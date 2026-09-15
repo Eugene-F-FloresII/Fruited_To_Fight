@@ -1,9 +1,9 @@
-
 using System;
 using System.Collections.Generic;
 using System.Threading;
 using Collection;
 using Data;
+using Gameplay.Wisps;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -32,6 +32,7 @@ namespace Controllers
         [SerializeField] private int _maxButtons;
         [SerializeField] private Transform _transform;
         [SerializeField] private bool _debugUpgrades;
+        [SerializeField] private List<string> _wispUpgradeKeys = new List<string> { "LightningWispUpgrade" };
         private UpgradeData _damageUpgrade;
         
         private UpgradesManager _upgradesManager;
@@ -85,7 +86,10 @@ namespace Controllers
             PrepareUpgrade("DamageUpgrade").Forget();
             PrepareUpgrade("RangeUpgrade").Forget();
             PrepareUpgrade("SpeedUpgrade").Forget();
-            PrepareUpgrade("LightningWispUpgrade").Forget();
+            foreach (var key in _wispUpgradeKeys)
+            {
+                PrepareUpgrade(key).Forget();
+            }
         }
         
         private void OnGameRestarted()
@@ -125,6 +129,10 @@ namespace Controllers
             // Create separate lists of available (non-maxed) regular upgrades and fillable upgrades
             List<UpgradeData> availableRegular = new List<UpgradeData>();
             List<UpgradeData> availableFillable = new List<UpgradeData>();
+            List<UpgradeData> unownedWisps = new List<UpgradeData>();
+
+            var wispLoader = ServiceLocator.TryGet<WispLoader>();
+            bool isSpawnersFull = wispLoader != null && wispLoader.IsAllWispSpawnersOccupied();
 
             foreach (var upgrade in _upgradesList)
             {
@@ -136,11 +144,28 @@ namespace Controllers
                     {
                         availableFillable.Add(upgrade);
                     }
+                    else if (upgrade.IsWisp)
+                    {
+                        if (upgrade.UpgradeLevel.Value > 0)
+                        {
+                            availableRegular.Add(upgrade);
+                        }
+                        else if (!isSpawnersFull)
+                        {
+                            unownedWisps.Add(upgrade);
+                        }
+                    }
                     else
                     {
                         availableRegular.Add(upgrade);
                     }
                 }
+            }
+
+            if (unownedWisps.Count > 0)
+            {
+                int index = Random.Range(0, unownedWisps.Count);
+                availableRegular.Add(unownedWisps[index]);
             }
 
             List<UpgradeData> selectedUpgrades = new List<UpgradeData>();
@@ -172,26 +197,30 @@ namespace Controllers
                     _button.interactable = false;
                 }
 
-                switch (upgrade.Category)
+                if (upgrade.IsWisp)
                 {
-                    case UpgradesCategoryType.Damage:
-                        _button.onClick.AddListener(BuyDamageUpgrade);
-                        break;
-                    case UpgradesCategoryType.Range:
-                        _button.onClick.AddListener(BuyRangeUpgrade);
-                        break;
-                    case UpgradesCategoryType.Speed:
-                        _button.onClick.AddListener(BuySpeedUpgrade);
-                        break;
-                    case UpgradesCategoryType.Tomahawk:
-                        _button.onClick.AddListener(BuyTomahawkUpgrade);
-                        break;
-                    case UpgradesCategoryType.Staff:
-                        _button.onClick.AddListener(BuyStaffUpgrade);
-                        break;
-                    case UpgradesCategoryType.LightningWisp:
-                        _button.onClick.AddListener(BuyLightningWispUpgrade);
-                        break;
+                    _button.onClick.AddListener(() => BuyGenericWispUpgrade(upgrade));
+                }
+                else
+                {
+                    switch (upgrade.Category)
+                    {
+                        case UpgradesCategoryType.Damage:
+                            _button.onClick.AddListener(BuyDamageUpgrade);
+                            break;
+                        case UpgradesCategoryType.Range:
+                            _button.onClick.AddListener(BuyRangeUpgrade);
+                            break;
+                        case UpgradesCategoryType.Speed:
+                            _button.onClick.AddListener(BuySpeedUpgrade);
+                            break;
+                        case UpgradesCategoryType.Tomahawk:
+                            _button.onClick.AddListener(BuyTomahawkUpgrade);
+                            break;
+                        case UpgradesCategoryType.Staff:
+                            _button.onClick.AddListener(BuyStaffUpgrade);
+                            break;
+                    }
                 }
 
                 await UniTask.Delay(TimeSpan.FromSeconds(0.5f), cancellationToken: this.GetCancellationTokenOnDestroy());
@@ -302,12 +331,12 @@ namespace Controllers
             }
         }
 
-        public void BuyLightningWispUpgrade()
+        public void BuyGenericWispUpgrade(UpgradeData wispUpgrade)
         {
             if (!_canChoose) return;
             if (_upgradesManager == null) return;
 
-            int newSeed = _upgradesManager.UpgradeLightningWisp(_seedCollected.Value);
+            int newSeed = _upgradesManager.UpgradeWisp(wispUpgrade, _seedCollected.Value);
     
             if (newSeed != _seedCollected.Value) 
             {

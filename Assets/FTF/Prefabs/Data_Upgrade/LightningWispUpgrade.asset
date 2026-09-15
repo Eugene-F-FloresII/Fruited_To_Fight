@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: LightningWispUpgrade
   m_EditorClassIdentifier: Assembly-CSharp::Data.Upgrades.UpgradeWisp
   Category: 7
+  IsWisp: 1
+  WispAddressableKey: LightningWisp
+  TargetWispType: 3
   PercentageIncreasePerLevel: 0.1
   UpgradeLevel: {fileID: 11400000, guid: 4e25914cb6159c643bfe8235982e4deb, type: 2}
   MaxLevel: 5

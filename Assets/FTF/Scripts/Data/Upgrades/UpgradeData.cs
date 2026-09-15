@@ -33,6 +33,10 @@ namespace Data.Upgrades
    
         [Header("Settings")] 
         public UpgradesCategoryType Category;
+        [Header("Wisp Config")]
+        public bool IsWisp;
+        public string WispAddressableKey;
+        public WispType TargetWispType;
         [Range(0.01f, 1.0f)]
         public float PercentageIncreasePerLevel = 0.1f;
         public IntVariable UpgradeLevel;

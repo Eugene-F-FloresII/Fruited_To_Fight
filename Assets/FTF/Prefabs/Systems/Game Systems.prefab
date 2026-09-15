@@ -1,5 +1,174 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1281146128684290039
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3135562085881604526}
+  - component: {fileID: 112876776395850918}
+  - component: {fileID: 3839827359581616957}
+  m_Layer: 0
+  m_Name: JoystickKnob
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3135562085881604526
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281146128684290039}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7369069365987447115}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &112876776395850918
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281146128684290039}
+  m_CullTransparentMesh: 1
+--- !u!114 &3839827359581616957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281146128684290039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2585702353622987257
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 358740306601170926}
+  - component: {fileID: 5500254354825870715}
+  - component: {fileID: 7032884176291779999}
+  - component: {fileID: 7514797729841979375}
+  m_Layer: 0
+  m_Name: FloatingJoystickZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &358740306601170926
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2585702353622987257}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7369069365987447115}
+  m_Father: {fileID: 3070842561547142513}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5500254354825870715
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2585702353622987257}
+  m_CullTransparentMesh: 1
+--- !u!114 &7032884176291779999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2585702353622987257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7514797729841979375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2585702353622987257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1855e5f9d874bf74089ee215fba9d9cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.FloatingJoystick
+  _controlPath: <Gamepad>/leftStick
+  _parentCanvas: {fileID: 993018371299998778}
+  _joystickBackground: {fileID: 7369069365987447115}
+  _joystickKnob: {fileID: 3135562085881604526}
+  _movementRange: 150
 --- !u!1 &7531192955288277227
 GameObject:
   m_ObjectHideFlags: 0
@@ -49,6 +218,82 @@ MonoBehaviour:
   - {fileID: 7531192955288277227}
   - {fileID: 546074533609907942}
   _gameUI: {fileID: 405829135296737673}
+--- !u!1 &8180050077886130486
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7369069365987447115}
+  - component: {fileID: 5096744523699442011}
+  - component: {fileID: 4110220177790029402}
+  m_Layer: 0
+  m_Name: JoystickBackground
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &7369069365987447115
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8180050077886130486}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3135562085881604526}
+  m_Father: {fileID: 358740306601170926}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 300, y: 300}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5096744523699442011
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8180050077886130486}
+  m_CullTransparentMesh: 1
+--- !u!114 &4110220177790029402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8180050077886130486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1001 &3459015735024845329
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -153,9 +398,25 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1302352703088505859, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302352703088505859, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: m_BlocksRaycasts
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1557466526990231073, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
       propertyPath: _textSpeed
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1725935809853278362, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1725935809853278362, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: m_BlocksRaycasts
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1827684224955066128, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -367,11 +628,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3890308061942944255, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
       propertyPath: m_Interactable
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3890308061942944255, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
       propertyPath: m_BlocksRaycasts
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4005089434181575927, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
       propertyPath: m_Name
@@ -533,6 +794,22 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 320
       objectReference: {fileID: 0}
+    - target: {fileID: 5278062970841724661, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: _iconList.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5278062970841724661, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: '_iconList.Array.data[1]'
+      value: 
+      objectReference: {fileID: -6952502772371916579, guid: 6af2c274656326e4a8f77029ebffe14a, type: 3}
+    - target: {fileID: 5278062970841724661, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: _weaponClass.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5278062970841724661, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: '_weaponClass.Array.data[1]'
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5459204048992019061, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -548,6 +825,14 @@ PrefabInstance:
     - target: {fileID: 5459204048992019061, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480919502370900930, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: _wispUpgradeKeys.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480919502370900930, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: '_wispUpgradeKeys.Array.data[1]'
+      value: FireWispUpgrade
       objectReference: {fileID: 0}
     - target: {fileID: 5501583752261028471, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -709,6 +994,14 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 1920
       objectReference: {fileID: 0}
+    - target: {fileID: 8068223458515284760, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8068223458515284760, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      propertyPath: m_BlocksRaycasts
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8230490087048048395, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -763,7 +1056,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1917749978366707552, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 358740306601170926}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4005089434181575927, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
       insertIndex: -1
@@ -786,6 +1082,11 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!223 &993018371299998778 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 4451540541148069419, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}
+  m_PrefabInstance: {fileID: 3459015735024845329}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &3070842561547142513 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1917749978366707552, guid: 7c5f8105a02f1894cb149c114a31f90d, type: 3}

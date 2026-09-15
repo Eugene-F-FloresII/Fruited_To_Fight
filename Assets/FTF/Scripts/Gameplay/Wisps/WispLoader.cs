@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using Collection;
 using Data;
 using Shared.Events;
 using UnityEngine;
@@ -10,16 +12,16 @@ namespace Gameplay.Wisps
 {
     public class WispLoader : MonoBehaviour
     {
-        [SerializeField] private Transform _leftSpawner;
-        [SerializeField] private Transform _centerSpawner;
-        [SerializeField] private Transform _rightSpawner;
+        [SerializeField] private List<Transform> _wispSpawnersList;
 
-        private bool _leftOccupied;
-        private bool _centerOccupied;
-        private bool _rightOccupied;
-        
+        private List<Transform> _occupiedSpawnersList = new List<Transform>();
         private WispConfig _wispConfig;
-        private List<GameObject> _spawnedWisps = new List<GameObject>();
+        private List<GameObject> _spawnedWispsList = new List<GameObject>();
+
+        private void Awake()
+        {
+            ServiceLocator.Register(this);
+        }
 
         private void OnEnable()
         {
@@ -37,19 +39,22 @@ namespace Gameplay.Wisps
             Events_Character.OnPlayerDeath -= DespawnAllWisps;
         }
 
+        private void OnDestroy()
+        {
+            ServiceLocator.Unregister<WispLoader>();
+        }
+
         private void DespawnAllWisps()
         {
-            foreach (var wisp in _spawnedWisps)
+            foreach (var wisp in _spawnedWispsList)
             {
                 if (wisp != null)
                 {
                     Destroy(wisp);
                 }
             }
-            _spawnedWisps.Clear();
-            _leftOccupied = false;
-            _centerOccupied = false;
-            _rightOccupied = false;
+            _spawnedWispsList.Clear();
+            _occupiedSpawnersList.Clear();
         }
 
         private void InitializeWisp(string wisp)
@@ -83,34 +88,35 @@ namespace Gameplay.Wisps
                 return;
             }
 
-            Transform targetSpawner = null;
-
-            if (!_leftOccupied)
+            if (_wispSpawnersList == null || _wispSpawnersList.Count == 0)
             {
-                targetSpawner = _leftSpawner;
-                _leftOccupied = true;
-            }
-            else if (!_centerOccupied)
-            {
-                targetSpawner = _centerSpawner;
-                _centerOccupied = true;
-            }
-            else if (!_rightOccupied)
-            {
-                targetSpawner = _rightSpawner;
-                _rightOccupied = true;
+                Debug.LogError("Wisp Spawners List is empty or not assigned.");
+                return;
             }
 
-            if (targetSpawner != null)
-            {
-                GameObject wispInstance = Instantiate(wispPrefab, targetSpawner.position, targetSpawner.rotation, targetSpawner);
-                _spawnedWisps.Add(wispInstance);
-                Events_Wisps.OnSpawnedWisp?.Invoke(wispInstance);
-            }
-            else
+            if (IsAllWispSpawnersOccupied())
             {
                 Debug.LogWarning("All wisp spawn points occupied, cannot spawn wisp.");
+                return;
             }
+
+            var availableSpawnersList = _wispSpawnersList.Except(_occupiedSpawnersList).ToList();
+            Transform targetSpawner = availableSpawnersList[UnityEngine.Random.Range(0, availableSpawnersList.Count)];
+            
+            _occupiedSpawnersList.Add(targetSpawner);
+
+            GameObject wispInstance = Instantiate(wispPrefab, targetSpawner.position, targetSpawner.rotation, targetSpawner);
+            _spawnedWispsList.Add(wispInstance);
+            Events_Wisps.OnSpawnedWisp?.Invoke(wispInstance);
+        }
+
+        /// <summary>
+        /// Checks if all wisp spawners are currently occupied.
+        /// </summary>
+        /// <returns>True if all spawners are occupied, false otherwise.</returns>
+        public bool IsAllWispSpawnersOccupied()
+        {
+            return _wispSpawnersList != null && _occupiedSpawnersList.Count >= _wispSpawnersList.Count;
         }
     }
 }

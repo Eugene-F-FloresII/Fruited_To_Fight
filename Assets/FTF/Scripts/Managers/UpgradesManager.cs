@@ -91,9 +91,6 @@ namespace Managers
         private UpgradeData _attackSpeed;
         private UpgradeData _tomahawk;
         private UpgradeData _staff;
-        private UpgradeData _lightningWisp;
-        
-        private bool _lightningWispPicked;
         
         public WeaponConfig FirstWeaponConfig => _activeWeapons.Count > 0 ? _activeWeapons[0] : null;
         public WeaponConfig SecondWeaponConfig => _activeWeapons.Count > 1 ? _activeWeapons[1] : null;
@@ -220,23 +217,22 @@ namespace Managers
             return result.Currency;
         }
 
-        public int UpgradeLightningWisp(int seed)
+        public int UpgradeWisp(UpgradeData wispUpgrade, int seed)
         {
-            if (!_lightningWispPicked)
+            if (wispUpgrade.UpgradeLevel.Value == 0)
             {
-                Debug.Log("Bought LightningWisp");
-                _lightningWispPicked = true;
-                Events_Wisps.OnChosenWisp?.Invoke("LightningWisp");
-                UpgradeWispResult initialResult = _lightningWisp.BuyWispUpgrade(seed, 0, 0, 0, 0);
+                Debug.Log($"Bought {wispUpgrade.WispAddressableKey}");
+                Events_Wisps.OnChosenWisp?.Invoke(wispUpgrade.WispAddressableKey);
+                UpgradeWispResult initialResult = wispUpgrade.BuyWispUpgrade(seed, 0, 0, 0, 0);
                 return initialResult.Currency;
             }
 
-            WispConfig target = _activeWisps.FirstOrDefault(w => w.WispType == WispType.Lightning);
+            WispConfig target = _activeWisps.FirstOrDefault(w => w.WispType == wispUpgrade.TargetWispType);
             if (target == null) return seed;
 
-            if (_lightningWisp.GetUpgradeLevelMaxed()) return seed;
+            if (wispUpgrade.GetUpgradeLevelMaxed()) return seed;
 
-            UpgradeWispResult result = _lightningWisp.BuyWispUpgrade(seed, target.Damage, target.Range, target.AtkSpeed, target.ProjectileSpeed);
+            UpgradeWispResult result = wispUpgrade.BuyWispUpgrade(seed, target.Damage, target.Range, target.AtkSpeed, target.ProjectileSpeed);
 
             target.Damage += result.Damage;
             target.Range += result.Range;
@@ -245,8 +241,37 @@ namespace Managers
 
             return result.Currency;
         }
-        
-        
+
+        public void CheatWispUpgrade(UpgradesCategoryType category)
+        {
+            if (_upgradesDictionary.TryGetValue(category, out UpgradeData upgrade))
+            {
+                if (upgrade.IsWisp)
+                {
+                    if (upgrade.UpgradeLevel.Value == 0)
+                    {
+                        Debug.Log($"[Cheat] Unlocked {upgrade.WispAddressableKey} via UpgradesManager");
+                        upgrade.UpgradeLevel.Value = 1;
+                        Events_Wisps.OnChosenWisp?.Invoke(upgrade.WispAddressableKey);
+                    }
+                    else
+                    {
+                        Debug.Log($"[Cheat] Wisp {category} was already unlocked (Level > 0). Spawning another instance for dev purposes.");
+                        Events_Wisps.OnChosenWisp?.Invoke(upgrade.WispAddressableKey);
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning($"[Cheat] Upgrade {category} is not marked as IsWisp!");
+                }
+            }
+            else
+            {
+                Debug.LogWarning($"[Cheat] Could not find upgrade data for {category}. Falling back to direct spawn!");
+                Events_Wisps.OnChosenWisp?.Invoke(category.ToString());
+            }
+        }
+
         public void ResetAllUpgrades()
         {
             foreach (var weapon in _activeWeapons)
@@ -369,9 +394,6 @@ namespace Managers
            // _attackSpeed = GetUpgrade(UpgradesCategoryType.AttackSpeed);
             _tomahawk = GetUpgrade(UpgradesCategoryType.Tomahawk);
            _staff = GetUpgrade(UpgradesCategoryType.Staff);
-           
-           _lightningWisp = GetUpgrade(UpgradesCategoryType.LightningWisp);
-
         }
         
         private void ApplyAllUpgrades(WeaponConfig config, 

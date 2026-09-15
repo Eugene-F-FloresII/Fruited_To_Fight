@@ -300,8 +300,17 @@ namespace Controllers
 
         private void SpawnLightningWisp()
         {
-            Events_Wisps.OnChosenWisp?.Invoke("LightningWisp");
-            Debug.Log("[DevConsole] Spawned Lightning Wisp.");
+            var mgr = Collection.ServiceLocator.TryGet<Managers.UpgradesManager>();
+            if (mgr != null)
+            {
+                mgr.CheatWispUpgrade(Shared.Enums.UpgradesCategoryType.LightningWisp);
+                Debug.Log("[DevConsole] Tried to spawn Lightning Wisp via UpgradesManager.");
+            }
+            else
+            {
+                Debug.LogWarning("[DevConsole] UpgradesManager not found. Falling back to direct event.");
+                Events_Wisps.OnChosenWisp?.Invoke("LightningWisp");
+            }
         }
 
         // --- AUTOMATIC INSTANTIATION ---

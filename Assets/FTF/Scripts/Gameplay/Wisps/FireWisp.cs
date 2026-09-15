@@ -152,7 +152,7 @@ namespace Gameplay.Wisps
             _cts = new CancellationTokenSource();
 
             int projectileCount = _wispConfig.WispLevel != null
-                ? _wispConfig.WispLevel.Value + 1
+                ? Mathf.Max(1, _wispConfig.WispLevel.Value)
                 : 1;
 
             // Build spread target list: unique enemies sorted by distance, fallback to primary
