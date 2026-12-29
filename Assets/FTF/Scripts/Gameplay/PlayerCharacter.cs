@@ -50,6 +50,7 @@ namespace Gameplay
             _characters[characterConfig.CharacterId].SetActive(true);
             
             CharacterAnimator = _characters[characterConfig.CharacterId].GetComponentInChildren<Animator>();
+            FlipCharacter(false); // Initially face right
         }
 
         private void ChosenCharacter(CharacterConfig characterConfig)
@@ -58,14 +59,14 @@ namespace Gameplay
             CharacterWeaponReady(_characterConfig);
         }
 
-        public void FlipCharacter(bool flipX)
+        public void FlipCharacter(bool isMovingLeft)
         {
             if (_characters == null || _characterConfig == null) return;
             
             GameObject activeCharacter = _characters[_characterConfig.CharacterId];
             if (activeCharacter != null && activeCharacter.TryGetComponent(out SpriteRenderer sr))
             {
-                sr.flipX = flipX;
+                sr.flipX = isMovingLeft ^ _characterConfig.IsFacingLeftByDefault;
             }
         }
     }

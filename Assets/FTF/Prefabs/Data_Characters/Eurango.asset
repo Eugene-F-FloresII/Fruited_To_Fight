@@ -18,6 +18,7 @@ MonoBehaviour:
   CharacterHealth: 100
   CharacterKnockbackResistance: 10
   CharacterArmor: 0
+  IsFacingLeftByDefault: 0
   DeathVFX:
     m_AssetGUID: 3c402ec4cb3cc1e4086bd68642536f70
     m_SubObjectName: 

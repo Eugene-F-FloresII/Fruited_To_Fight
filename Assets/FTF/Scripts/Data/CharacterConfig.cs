@@ -13,6 +13,9 @@ namespace Data
         public float CharacterKnockbackResistance;
         public float CharacterArmor;
 
+        [Header("Sprite Settings")]
+        public bool IsFacingLeftByDefault;
+
         [Header("VFX")]
         public UnityEngine.AddressableAssets.AssetReferenceGameObject DeathVFX;
         public float DeathVFXDuration = 1f;
