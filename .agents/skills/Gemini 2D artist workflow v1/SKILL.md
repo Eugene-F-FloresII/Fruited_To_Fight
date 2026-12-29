@@ -99,7 +99,7 @@ python "<REPO_ROOT>\.agents\skills\ftf-2d-pixel-art\scripts\snap_pixel_art.py" `
    - **Default FTF Terrain Contrast Strip (`2×`):** Read-only copy of `Assets/FTF/Art/2D Models/Map/Test/Map_Test.png` cropped to the top-row clean dotted grass tile (`64×32` tiled at `128×64`).
    - Bracket edits with `node $hf history begin/end --who antigravity` (run `catch-up` and `history --since mine --who antigravity` first if revisiting an existing Studio project) and pass **`node $hf check "<project_dir>"`** (`0` errors, `0` failed requests, WCAG AA contrast pass).
    - **Open BOTH immediately so the user can watch while Carbon reviews:**
-     - `node $hf open "<project_dir>"` (desktop app).
+     - `node $hf open "<project_dir>"` (desktop app). *(To make the project appear directly inside the HyperFrames desktop app's **All projects** list, copy `<project_dir>` to `C:\Users\MY PC\.hyperframes-studio\<slug>\` with `meta.json` (`id`, `name`, `createdAt`) and `package.json` before calling `node $hf open "C:\Users\MY PC\.hyperframes-studio\<slug>"`.)*
      - Check `node $hf preview --list` for port collisions (use `--force-new` or another port if `3002` is occupied), then `node $hf preview --foreground --no-open --port 3002 "<project_dir>"` (`IsDaemon: true`, verify **`HTTP 200`** with **`curl.exe`** — in PowerShell 5.1, bare `curl` aliases `Invoke-WebRequest`), sharing the live `http://127.0.0.1:3002/...` URL.
      - *(Do NOT render `.mp4` unless requested; check `doctor --json` RAM first.)*
 

@@ -17,6 +17,16 @@ Official visual specification derived from inspecting `Assets/FTF/Art/` and lock
 
 > **Reference rule:** When generating a new playable humanoid-fruit hero, pass **`Eurango_Idle_Sheet_64x64`** (frame `F0`) and/or **`Eurango_Run_Sheet_64x64`** as the primary visual anchor. For tall wizard/robed mage archetypes, pair with `Corndalf_0.png`.
 
+### Primary Weapon Anchors (Primitive Orchard Craft & Elemental Gem Canon)
+Full spec & anti-AI-noise DO/DON'T rules: [weapon_style_canon.md](./weapon_style_canon.md) · visual sheet: [weapon_canon_do_dont_sheet.png](./weapons_canon/weapon_canon_do_dont_sheet.png).
+
+| Asset | Canvas W×H | Trimmed Body | PPU | Unique RGB | Outline Ink | Status / Role |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **[`Tomahawk_v3_Idle_42x56.png`](./weapons_canon/Tomahawk_v3_Idle_42x56.png)** | `42×56` | `38×52` (`767px`) | `32` | `15` | `100%` `#181425` | **BASE WEAPON ANCHOR (Locked):** Flat 3-tone chipped stone & wood bands (zero speckles), rich true-green vines (`0px` yellow-lime), purple amethyst central core gem. |
+| **[`FireHawk_v1_Idle_46x60.png`](./weapons_canon/FireHawk_v1_Idle_46x60.png)** | `46×60` | `39×53` + `2` sparks (`767px` body) | `32` | `15` | Split `#181425` / `#82211D` | **FIRE EVOLUTION ANCHOR (Locked):** Exact `(+2,+2)` Base silhouette parity, charred volcanic basalt, molten edge ramp, solar-ruby core gem, scorched ember vines, `2` outlined diamond sparks. |
+| **[`Tomahawk_v3_Attack_Sheet_64x64.png`](./weapons_canon/Tomahawk_v3_Attack_Sheet_64x64.png)** | `512×64` (`8×64×64`) | `156–1085px` (`F0 = 767px`) | `32` | `15` | `100%` `#181425` | **ATTACK ANIMATION ANCHOR (Active in Unity):** `Concept 1 × 3` fusion (`0.567s`, `F3*` launch @ `0.25s`, Smart Speed Scaling via `TomahawkSpawner.cs`). |
+| **[`Tomahawk_v3_Projectile_Sheet_64x64.png`](./weapons_canon/Tomahawk_v3_Projectile_Sheet_64x64.png)** | `512×64` (`8×64×64`) | `854 / 917px` | `32` | `15` | `100%` `#181425` | **SPINNING PROJECTILE ANCHOR (Active in Unity):** `45° CCW` spin (`0.32s` @ `25 FPS`), Purple Amethyst Kinetic Arc + `13px` diamond spark. |
+
 ---
 
 ## 2. Canvas Size & Texel Density Tiers (`PPU = 32`)
@@ -29,9 +39,10 @@ Every gameplay sprite and pixel-art UI element uses **`PPU = 32`** so pixels sta
 | **Tall Fruit-Mage Heroes** | `64×80` to `64×96` | `40–59 × 58–86` | Tall silhouette for wizard hats/robes/staves (`Corndalf`). |
 | **Standard Grunt Enemies** | `32×32` to `48×48` | `18–40 × 20–33` | Existing canon: `RotOrange` `32×32`, `RotApple` `32×32`, `RotCherry` `48×48` (pair). Aim to upgrade shading detail toward `Eurango`/`Corndalf` while keeping compact readability. |
 | **Elites / Mini-Bosses** | `64×64` to `64×96` | `48–60 × 48–88` | Match hero detail tier so bosses read as formidable equals. |
-| **Weapons (`inGame`)** | `12–32 × 32–53` | `9–24 × 30–51` | Upright vertical orientation; generous vertical blade/shaft length (`Spear` `13×53`, `Staff` `12×53`, `Sword` `15×50`, `Tomahawk` `32×32` / Fire `32×40`). |
+| **Weapons (`inGame` — Redesigned Canon)** | **`42×56`** (base) / **`46×60`** (elemental) | `38–40 × 50–53` | Upright vertical; flat cel planes, `>= 2px` edge margin, `+2px` headroom for elemental sparks (`Tomahawk v3` `42×56`, `Fire Hawk v1` `46×60`). Legacy sizes: `Spear` `13×53`, `Staff` `12×53`, `Sword` `15×50`, `Tomahawk` `32×32` / Fire `32×40`. |
+| **Floating Weapon Attack Sheets** | **`64×64`** per frame (`512×64` 8f strip) | `F0: 38×52` · `F3*: 50×49` | `Concept 1 × 3` Gem-Charge Throw & Relic Reform (`Tomahawk v3`: `y=57` pommel baseline, `F7` `-2y` elastic overshoot, extra headroom for shockwave crescent & sparks). |
 | **Weapons (`UI` Icons)** | `32×32` to `36×39` | `28–34 × 23–37` | Diagonal `45°` orientation for compact square icon frames. |
-| **Weapon Projectiles** | `9–32 × 20–32` | `7–32 × 18–32` | Spinning strips use `32×32` square cells (`192×32` for 6 frames). |
+| **Weapon Projectiles** | **`64×64`** (`512×64` 8f canon) / `9–32 × 20–32` (legacy) | `43–55 × 49–56` | Redesigned canon uses `8 × 64×64` (`45° CCW`, `0.32s` @ `25 FPS`, `Tomahawk_v3_Projectile_Sheet_64x64.png`) matching `Attack F3*` `1:1`; legacy strips used `6 × 32×32`. |
 | **Pickups (`seed.png`)** | `12×18` to `24×24` | `10×16` | High-contrast `#30190C` outline so pickups pop against `#6ABE30` grass. |
 | **HUD / Small UI Icons** | `16×16` to `32×32` | `15–25 × 13–20` | Single-hue espresso/bronze pixel icons (`bowIcon` `25×20`, `daggerIcon` `25×13`, `swordIcon` `17×17`). |
 | **UI 9-Slice Panels** | `96×96` (or `78–97 × 20–35`) | `94×94` | `1px` outer padding, crisp `1px` `#30190C` border, inner bevel highlight (`#EEC39A`), wood plank seams (`#8F563B`/`#663931`). |
@@ -135,10 +146,14 @@ All chained frames lock strictly to the `Base` sprite's exact `21` RGB hexes (`0
 ### Weapons & Metal Palette
 | Material | Highlight | Mid | Shadow |
 | :--- | :---: | :---: | :---: |
-| **Steel / Blade** (`Sword`, `Tomahawk`, `Spear`) | `#CBDBFC` / `#C0CBDC` | `#8B9BB4` | `#5C6780` / `#5A6988` / `#222034` |
-| **Wood Haft / Staff** (`Staff`, `Tomahawk`) | `#8F563B` | `#663931` | `#34292A` |
-| **Spear Jade Shaft** (`Spear`) | `#99E550` | `#37946E` | `#181425` |
-| **Fire Enchantment** (`FireTomahawk`) | `#FFE949` | `#FFBC4E` / `#F99B4E` | `#B63C35` / `#82211D` |
+| **Steel / Blade / Chipped Stone** (`Sword`, `Tomahawk v3`, `Spear`) | `#CBDBFC` / `#C0CBDC` | `#8B9BB4` | `#5C6780` / `#5A6988` / `#222034` |
+| **Wood Haft / Branch / Staff** (`Staff`, `Tomahawk v3`, `Fire Hawk v1`) | `#C28759` | `#8F563B` | `#663931` / `#45241C` *(scorched vines)* |
+| **Base Purple Core Gem** (`Tomahawk v3`) | `#FFFFFF` (`1px`) / `#C78BFF` | `#8844B8` | `#4B216E` *(inside `#181425` bezel)* |
+| **Weapon Rich True-Green Vines** (`Tomahawk v3`) | `#6ABE30` | `#54A524` | `#37946E` / `#265C42` *(`0px` yellow-lime)* |
+| **Molten Volcanic Basalt** (`Fire Hawk v1`) | `#5C4352` | `#5C4352` | `#3F2832` |
+| **Fire Enchantment & Solar-Ruby Gem** (`Fire Hawk v1`) | `#FFFFFF` (`1px`) / `#FFFDDF` / `#FFE949` | `#FFBC4E` / `#F99B4E` | `#E43B44` / `#B63C35` |
+| **Fire Split Outline** (`Fire Hawk v1`) | `#B63C35` | `#82211D` *(molten edges, sparks)* | `#181425` *(wood handle & cool undersides)* |
+| **Spear Jade Shaft** (`Spear`, legacy) | `#99E550` | `#37946E` | `#181425` |
 
 ### UI Wood, Parchment, Gold & Map Grass
 | Element | Highlight | Mid | Shadow / Border |
@@ -159,7 +174,8 @@ All chained frames lock strictly to the `Base` sprite's exact `21` RGB hexes (`0
 - **Cute Humanoid-Fruit Hero Attack (`Eurango v4.2`, `6f` — pending user import approval, NOT yet in Unity `Assets/`):** `[100, 100, 90, 130, 110, 110]` ms (`0.64s` loop), `Base == Attack F0` pixel parity, unified viewer-right weapon-fist anticipation/coil (`F1–F2`) → `F3 Strike! (HIT)` lunge → recovery (`F4–F5`), feet grounded `y=59`.
 - **Tall Fruit-Mage Idle (`Corndalf`):** `12` frames (`~0.075s`/frame, `0.9s` loop) — subtle hover/robe/staff glow sway.
 - **Enemy Run:** `2–6` frames (`RotApple`/`RotOrange` `2` frames @ `0.167s–0.25s`, `RotCherry` `6` frames @ `0.167s`). New detailed enemies should target `4–6` frames for smoother motion.
-- **Spinning Projectiles:** `6` frames @ `0.05s` (`Tomahawk` normal) or `0.033s` (`FireTomahawk`).
+- **Spinning Projectiles:** `8` frames @ `0.04s` (`0.32s` loop, `25 FPS`, `45° CCW`, **`Tomahawk_v3_Projectile_Sheet_64x64.png`** active in Unity); legacy `FireTomahawk` uses `6` frames @ `0.033s`.
+- **Floating Thrown-Weapon Attack (`Tomahawk v3`, `8f` — Active in Unity):** `[80, 80, 90, 60, 60, 70, 60, 60]` ms review / `34` ticks @ `60Hz` (`0.567s`) Unity clip (`512×64`, `64×64` cells, `F0 == Base v3 (+11, +4)` parity, `y=57` pommel baseline, Smart Speed Scaling when `WeaponAtkSpeed < 0.567s`): `F0` Rest → `F1` Gem Charge/Pull-Back → `F2` Coil & Star Flare → `F3*` Snap-Throw & Shockwave (**projectile spawn hook @ `0.25s`**) → `F4` Dissolve → `F5` Gem-Core Heart & Vines → `F6` Vine-Weave Reform → `F7` `+2px` (`-2y`) Overshoot Settle. Full spec: [weapon_style_canon.md § 7](./weapon_style_canon.md).
 - **Animated UI Bars:** `HealthBar_Whole` uses `19` frames @ `0.05s` for shimmering energy/fill animation.
 - **Horizontal Strip Layout:** Every animated sheet is a **single horizontal row** (with rare multi-row packing only on `HealthBar_Whole` `960×128` and `Character_Orange-Sheet` `160×64`). Prefer clean single-row strips for new assets.
 

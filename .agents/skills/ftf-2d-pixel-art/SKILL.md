@@ -20,14 +20,20 @@ Authoritative style guide and Unity 2D integration runbook for **Fruited To Figh
   2. **Detailed Fruit-Mage Hero (Tall Wizard / Robed Archetype):**
      - [`Corndalf.png`](./references/sliced/characters/2D%20Models_Characters_Corndalf__Corndalf/00_Corndalf_0.png) (`64×96`, PPU `32`, active) — corn-cob wizard, rich multi-tone kernels, blue wizard hat, green robe, glowing eyes, floating diamond hand, ruby staff.
   - *Superseded Predecessor Reference:* Legacy [`EurangoTheMango_idle.png`](./references/sliced/characters/2D%20Models_Characters_EurangoTheMango__EurangoTheMango_idle/00_EurangoTheMango_idle_0.png) & `EurangoTheMango_running.png` (`64×80`, floating orb hands & floating feet) are historical DB32 references only; new humanoid-fruit heroes follow the approved `64×64` **Eurango v4.2** canon.
+- **Weapon Style Anchors (Locked In — Primitive Orchard Craft & Elemental Gem Canon, `PPU 32`):**
+  - **Base Weapon Anchor:** [`Tomahawk_v3_Idle_42x56.png`](./references/weapons_canon/Tomahawk_v3_Idle_42x56.png) (`42×56`, `38×52` trimmed, `767px`, `15` RGB, `100%` `#181425` outline) — simplified handcrafted flat cel planes (zero AI speckles/bark dots), chipped 3-tone stone head, clean 3-band wooden branch, **rich true-green vine lashing** (`#6ABE30/#54A524/#37946E/#265C42`, `0px` yellow-lime), and a **purple amethyst central core gem** (`#C78BFF/#8844B8/#4B216E` + `1px` `#FFFFFF` glint).
+  - **Fire Elemental Anchor:** [`FireHawk_v1_Idle_46x60.png`](./references/weapons_canon/FireHawk_v1_Idle_46x60.png) (`46×60`, exact `767px` Base `(+2,+2)` parity + `2` `#82211D`-outlined floating diamond ember sparks, `15` RGB) — dark volcanic basalt (`#5C4352/#3F2832`), molten cutting edge (`#FFFDDF → #FFE949 → #FFBC4E → #F99B4E → #E43B44`), solar-ruby fire gem, scorched ember vines, and **split outline** (`#181425` handle/cool edges + `#82211D/#B63C35` hot edges/sparks). Full rules: [weapon_style_canon.md](./references/weapon_style_canon.md).
+  - **Floating Weapon Attack Anchor (`Concept 1 × 3` Fusion — Active in Unity):** [`Tomahawk_v3_Attack_Sheet_64x64.png`](./references/weapons_canon/Tomahawk_v3_Attack_Sheet_64x64.png) (`512×64`, `8 × 64×64`, `0.567s`, `F3*` launch @ `0.25s`, `15` locked RGB, `100%` `#181425` seal) — Smart Speed Scaling via `TomahawkSpawner.cs` + `TomahawkSpawner.controller` (`AttackSpeed` parameter).
+  - **Spinning Projectile Anchor (`45° CCW` — Active in Unity):** [`Tomahawk_v3_Projectile_Sheet_64x64.png`](./references/weapons_canon/Tomahawk_v3_Projectile_Sheet_64x64.png) (`512×64`, `8 × 64×64`, `0.32s` @ `25 FPS`, `15` locked RGB, `100%` `#181425` seal) — Purple Amethyst Kinetic Arc extending `Attack F3*` shockwave into `1:1` flight (`F1` entry pose).
 - **UI & Map Style Anchor:** **Crisp PPU `32` Wood & Parchment Pixel Art** (`WoodenPanel`, `WoodenPanel_2`, `PaperPanel`, `KillsPanel`, `RoundsPanel`, `SeedPanel`, `UniversalButton`, `HealthBar_Whole`, `HealthContainer`, `bowIcon`/`daggerIcon`/`swordIcon`, `Map_Test`, `WoodenFortification`).
 - **Universal Grid & Density:** **`PPU = 32`** (`FilterMode: Point`, `Compression: Uncompressed`). Never mix `PPU 100`/`104` or painted/anti-aliased art into gameplay sprites or HUD.
 - **Core Palette Root:** **DawnBringer 32 (DB32)** hues with `#181425` dark-plum-black outlines on characters/weapons, `#000000` on legacy/current enemies & Corndalf outer silhouette, and `#30190C` espresso ink on wood/parchment UI panels.
 - **Hero vs. Enemy Contrast:** Heroes use **fresh, high-value, saturated fruit hues**; enemies use **desaturated, bruised, olive/burgundy rotted tones** with missing bites and hollowed eyes.
-- **Weapon Asset Pairing:** Always deliver a pair for equippable weapons:
-  - `*_inGame.png`: **upright vertical** orientation, crisp `1px` `#181425` outline (approx. `12–32 × 32–53` px).
+- **Weapon Asset Pairing:** Always deliver a set for equippable weapons:
+  - `*_inGame.png`: **upright vertical** orientation, crisp `1px` `#181425` outline (redesigned canon: `42×56` Base / `46×60` Elemental; legacy: `12–32 × 32–53` px).
   - `*_UI.png`: **diagonal `45°`** orientation on a square-ish canvas (`32×32`–`36×39` px).
-  - `*_projectileAnim.png` (if thrown/animated): horizontal strip of `32×32` spinning frames.
+  - `*_Attack_Sheet_64x64.png` (floating ranged weapons): horizontal `8`-frame strip (`512×64`, `0.56s`, `Concept 1 × 3` Gem-Charge Throw & Relic Reform canon, spawning projectile at `F3*` `0.25s`).
+  - `*_projectileAnim.png` / `*_Projectile_Sheet_64x64.png` (if thrown/animated): horizontal strip of `64×64` spinning frames (`8f`, `45° CCW`, `0.32s` @ `25 FPS`; legacy strips used `6 × 32×32`).
 - **Do NOT Mimic These Legacy / Mismatched Assets:**
   - `EurangoTheMango/Idle-Sheet 1.png` & `Running-Sheet 1.png` (`104×104`, PPU `104`, blonde human boy placeholder — now **unused, `used_by=0`**, superseded by `Eurango_Idle_Sheet_64x64.png` / `Eurango_Run_Sheet_64x64.png`).
   - `Character_Orange/*` (`32×32` chunky unshaded prototype).
@@ -43,7 +49,7 @@ Always follow [`Gemini 2D artist workflow v1`](../Gemini%202D%20artist%20workflo
    - Cute Humanoid-Fruit Heroes → [characters.png](./references/contact_sheets/characters.png) + `Eurango_Idle_Sheet_64x64` / `Eurango_Run_Sheet_64x64`
    - Fruit-Mage Heroes → [characters.png](./references/contact_sheets/characters.png) + `Corndalf_0`
    - Enemies → [enemies.png](./references/contact_sheets/enemies.png)
-   - Weapons/Projectiles → [weapons.png](./references/contact_sheets/weapons.png)
+   - Weapons (Primitive Craft, Elemental Gem & Floating Attack Canon) → [weapon_style_canon.md](./references/weapon_style_canon.md) + `Tomahawk_v3_Idle_8x.png` / `FireHawk_v1_Idle_8x.png` / `Tomahawk_v3_Attack_F3_Launch_8x.png` / `Tomahawk_v3_Attack_F5_GemHeart_8x.png` *(legacy sheet: [weapons.png](./references/contact_sheets/weapons.png))*
    - UI Panels/HUD/Icons → [ui.png](./references/contact_sheets/ui.png)
    - Map Tiles → [map_and_titles.png](./references/contact_sheets/map_and_titles.png)
    - Color Swatches → [master_palette.png](./references/palettes/master_palette.png)
@@ -96,6 +102,8 @@ Full details in [unity_2d_patterns.md](./references/unity_2d_patterns.md).
 ## 5. Reference Files & Re-Audit Script
 
 - [art_style_bible.md](./references/art_style_bible.md) — Visual rules, canvas sizes, DB32 palette hex tables, shading, anatomy, animation cadence.
+- [weapon_style_canon.md](./references/weapon_style_canon.md) — Locked primitive stone/branch/vine/elemental-gem weapon canon, anti-AI-noise DO/DON'T rules, Fire split-outline spec, and exact-grid extraction playbook.
+- [weapon_canon_do_dont_sheet.png](./references/weapons_canon/weapon_canon_do_dont_sheet.png) — Side-by-side DO (`Tomahawk v3`, `Fire Hawk v1`) vs. DON'T (`v2` AI speckles, `Snap40` mixels) visual sheet.
 - [unity_2d_patterns.md](./references/unity_2d_patterns.md) — `.meta` importer specs, prefab hierarchies, scale math, Animator/clip tables, C# hooks.
 - [asset_inventory.md](./references/asset_inventory.md) — Complete status table of all `74` canonical assets + flagged pack/placeholder files.
 - [asset_audit.json](./references/palettes/asset_audit.json) — Machine-readable full audit dump.
