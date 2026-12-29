@@ -1,24 +1,137 @@
 using System;
-using System.Collections.Generic;
 using System.Threading;
 using Controllers;
-using Data;
-using UnityEngine;
 using Cysharp.Threading.Tasks;
+using Shared.Enums;
 using Shared.Events;
+using UnityEngine;
 
 namespace Gameplay.Weapons
 {
     /// <summary>
-    /// Spawner implementation for Tomahawk projectile weapon.
+    /// Spawner implementation for the Tomahawk projectile weapon with attack-speed-scaled Animator choreography.
     /// </summary>
     public class TomahawkSpawner : ProjectileSpawner
     {
-        [Header("Audio")] 
+        private const float AttackClipDuration = 34f / 60f;
+        private const float LaunchNormalizedTime = 15f / 34f;
+
+        [Header("Audio")]
         [SerializeField] private AudioClip _audioClip;
-        
+
+        [Header("Animation")]
+        [SerializeField] private Animator _spawnerAnimator;
+
+        [Header("Visuals")]
+        [SerializeField] private SpriteRenderer _spawnerSpriteRenderer;
+        [SerializeField] private Material _baseAuraMaterial;
+        [SerializeField] private Material _defaultSpriteMaterial;
+
+        private static readonly int _attackSpeedParamHash = Animator.StringToHash("AttackSpeed");
+        private static readonly int _attackStateHash = Animator.StringToHash("Tomahawk_Attack");
+        private static readonly int _idleStateHash = Animator.StringToHash("Tomahawk_Idle");
+
         /// <summary>
-        /// Asynchronously executes the attack loop spawning fan-spread tomahawk projectiles.
+        /// Cancels any in-flight attack wind-up when this spawner is disabled.
+        /// </summary>
+        private void OnDisable()
+        {
+            StopAttackLoop();
+        }
+
+        /// <summary>
+        /// Applies the purple amethyst aura material for Base Tomahawk or restores the default material for afflictions.
+        /// </summary>
+        /// <param name="useBaseAura">True when the base aura shader should be active.</param>
+        private void ApplySpawnerMaterial(bool useBaseAura)
+        {
+            if (_spawnerSpriteRenderer == null)
+            {
+                return;
+            }
+
+            Material targetMaterial = useBaseAura ? _baseAuraMaterial : _defaultSpriteMaterial;
+            if (targetMaterial != null)
+            {
+                _spawnerSpriteRenderer.sharedMaterial = targetMaterial;
+            }
+        }
+
+        /// <summary>
+        /// Spawns a level-scaled fan-spread volley of pooled tomahawk projectiles aimed at targetPosition.
+        /// </summary>
+        /// <param name="targetPosition">World-space target position to aim the volley toward.</param>
+        private void FireProjectileVolley(Vector2 targetPosition)
+        {
+            Vector2 directionToTarget = targetPosition - (Vector2)transform.position;
+            float baseAngle = Mathf.Atan2(directionToTarget.y, directionToTarget.x) * Mathf.Rad2Deg;
+
+            int weaponLevel = (_weaponConfig != null && _weaponConfig.WeaponLevel != null)
+                ? _weaponConfig.WeaponLevel.Value
+                : 0;
+            int projectileCount = weaponLevel == 0 ? 1 : 1 + (weaponLevel + 1) / 2;
+            bool playedVolleySound = false;
+
+            for (int projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++)
+            {
+                float angleOffset = 0f;
+                if (projectileIndex > 0)
+                {
+                    int spreadMultiplier = (projectileIndex + 1) / 2;
+                    angleOffset = (projectileIndex % 2 != 0) ? 15f * spreadMultiplier : -15f * spreadMultiplier;
+                }
+
+                float finalAngle = baseAngle + angleOffset;
+                Quaternion rotation = Quaternion.Euler(0f, 0f, finalAngle + _projectileRotationOffset);
+
+                GameObject tomahawk = GetPooledObject();
+
+                if (tomahawk != null)
+                {
+                    tomahawk.transform.position = transform.position;
+                    tomahawk.transform.rotation = rotation;
+                    tomahawk.SetActive(true);
+
+                    if (tomahawk.TryGetComponent(out Rigidbody2D projectileBody))
+                    {
+                        Vector2 direction = new Vector2(
+                            Mathf.Cos(finalAngle * Mathf.Deg2Rad),
+                            Mathf.Sin(finalAngle * Mathf.Deg2Rad));
+                        float projectileSpeed = _weaponConfig != null ? _weaponConfig.WeaponSpeed : 10f;
+                        projectileBody.linearVelocity = direction * projectileSpeed;
+
+                        if (!playedVolleySound)
+                        {
+                            Events_Sound.PlaySound?.Invoke(_audioClip);
+                            playedVolleySound = true;
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"{nameof(TomahawkSpawner)} spawned projectile without Rigidbody2D.", this);
+                        tomahawk.SetActive(false);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Resets the spawner Animator cleanly back to Tomahawk_Idle at natural playback speed.
+        /// </summary>
+        private void ResetAnimatorToIdle()
+        {
+            if (this == null || _spawnerAnimator == null || !_spawnerAnimator.isActiveAndEnabled)
+            {
+                return;
+            }
+
+            _spawnerAnimator.SetFloat(_attackSpeedParamHash, 1f);
+            _spawnerAnimator.Play(_idleStateHash, 0, 0f);
+        }
+
+        /// <summary>
+        /// Asynchronously executes the attack loop, scaling the attack animation with WeaponAtkSpeed
+        /// and spawning fan-spread tomahawk projectiles on launch frame F3*.
         /// </summary>
         /// <param name="token">Cancellation token.</param>
         protected override async UniTask AttackEnemyAsync(CancellationToken token)
@@ -27,70 +140,115 @@ namespace Gameplay.Weapons
             {
                 while (!token.IsCancellationRequested)
                 {
-                    EnemyController target = GetNearestEnemy();
+                    EnemyController initialTarget = GetNearestEnemy();
 
-                    if (target == null)
+                    if (initialTarget == null)
                     {
                         StopAttackLoop();
                         return;
                     }
 
-                    Vector2 directionToTarget = (Vector2)target.transform.position - (Vector2)transform.position;
-                    float baseAngle = Mathf.Atan2(directionToTarget.y, directionToTarget.x) * Mathf.Rad2Deg;
+                    float attackCooldown = GetEffectiveAttackSpeed();
+                    bool useAttackAnimation = _spawnerAnimator != null && _spawnerAnimator.isActiveAndEnabled;
 
-                    int weaponLevel = (_weaponConfig != null && _weaponConfig.WeaponLevel != null) 
-                        ? _weaponConfig.WeaponLevel.Value 
-                        : 0;
-                    int projectileCount = weaponLevel == 0 ? 1 : 1 + (weaponLevel + 1) / 2;
-
-                    for (int i = 0; i < projectileCount; i++)
+                    if (useAttackAnimation)
                     {
-                        float angleOffset = 0;
-                        if (i > 0)
+                        float cycleStartTime = Time.time;
+                        float animationSpeed = attackCooldown < AttackClipDuration
+                            ? AttackClipDuration / attackCooldown
+                            : 1f;
+                        float scaledLaunchDelay = (AttackClipDuration * LaunchNormalizedTime) / animationSpeed;
+                        Vector2 fallbackTargetPosition = initialTarget.transform.position;
+
+                        _spawnerAnimator.SetFloat(_attackSpeedParamHash, animationSpeed);
+                        _spawnerAnimator.Play(_attackStateHash, 0, 0f);
+
+                        await UniTask.Delay(TimeSpan.FromSeconds(scaledLaunchDelay), cancellationToken: token);
+
+                        EnemyController launchTarget = GetNearestEnemy();
+                        Vector2 targetPosition = launchTarget != null
+                            ? (Vector2)launchTarget.transform.position
+                            : fallbackTargetPosition;
+
+                        FireProjectileVolley(targetPosition);
+
+                        float remainingCooldown = attackCooldown - (Time.time - cycleStartTime);
+                        if (remainingCooldown > 0f)
                         {
-                            int multiplier = (i + 1) / 2;
-                            angleOffset = (i % 2 != 0) ? 15f * multiplier : -15f * multiplier;
-                        }
-
-                        float finalAngle = baseAngle + angleOffset;
-                        Quaternion rotation = Quaternion.Euler(0, 0, finalAngle + _projectileRotationOffset);
-                        
-                        GameObject tomahawk = GetPooledObject();
-
-                        if (tomahawk != null)
-                        {
-                            tomahawk.transform.position = transform.position;
-                            tomahawk.transform.rotation = rotation;
-                            tomahawk.SetActive(true);
-                            
-                            Events_Sound.PlaySound?.Invoke(_audioClip);
-
-                            if (tomahawk.TryGetComponent(out Rigidbody2D rb))
-                            {
-                                Vector2 direction = new Vector2(Mathf.Cos(finalAngle * Mathf.Deg2Rad), Mathf.Sin(finalAngle * Mathf.Deg2Rad));
-                                float speed = _weaponConfig != null ? _weaponConfig.WeaponSpeed : 10f;
-                                rb.linearVelocity = direction * speed;
-                            }
-                            else
-                            {
-                                Debug.LogWarning($"{nameof(TomahawkSpawner)} spawned projectile without Rigidbody2D.", this);
-                                tomahawk.SetActive(false);
-                            }
+                            await UniTask.Delay(TimeSpan.FromSeconds(remainingCooldown), cancellationToken: token);
                         }
                     }
-                    
-                    float delay = GetEffectiveAttackSpeed();
-                    await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: token);
+                    else
+                    {
+                        FireProjectileVolley(initialTarget.transform.position);
+                        await UniTask.Delay(TimeSpan.FromSeconds(attackCooldown), cancellationToken: token);
+                    }
                 }
             }
             catch (OperationCanceledException)
             {
             }
-            catch (Exception ex)
+            catch (Exception exception)
             {
-                Debug.LogException(ex, this);
+                Debug.LogException(exception, this);
                 StopAttackLoop();
             }
+            finally
+            {
+                ResetAnimatorToIdle();
+            }
+        }
+
+        /// <summary>
+        /// Routes Base Tomahawk (and unmapped afflictions) to the v3 Animator and base aura material,
+        /// and mapped elemental afflictions to WeaponAfflictionSprite with the default sprite material.
+        /// </summary>
+        public override void RefreshAfflictionVisuals()
+        {
+            if (_weaponConfig == null || _weaponConfig.Afflictions == null)
+            {
+                return;
+            }
+
+            AfflictionType currentAffliction = (_weaponConfig.Afflictions.Count > 0 && _weaponConfig.Afflictions[0] != null)
+                ? _weaponConfig.Afflictions[0].Type
+                : AfflictionType.None;
+
+            bool useSpawnerAnimator = currentAffliction == AfflictionType.None
+                || _weaponAfflictionSprite == null
+                || !_weaponAfflictionSprite.HasSpritesFor(currentAffliction);
+
+            if (useSpawnerAnimator)
+            {
+                if (_weaponAfflictionSprite != null)
+                {
+                    _weaponAfflictionSprite.StopAnimation();
+                }
+
+                ApplySpawnerMaterial(true);
+
+                if (_spawnerAnimator != null)
+                {
+                    _spawnerAnimator.enabled = true;
+                    ResetAnimatorToIdle();
+                }
+
+                if (_weaponAffliction != null)
+                {
+                    _weaponAffliction.ToggleVisual(AfflictionType.None, true);
+                }
+
+                return;
+            }
+
+            ApplySpawnerMaterial(false);
+
+            if (_spawnerAnimator != null)
+            {
+                _spawnerAnimator.enabled = false;
+            }
+
+            base.RefreshAfflictionVisuals();
         }
     }
 }

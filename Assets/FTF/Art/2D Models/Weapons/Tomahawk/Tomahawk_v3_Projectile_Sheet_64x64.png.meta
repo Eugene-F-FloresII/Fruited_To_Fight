@@ -1,0 +1,415 @@
+fileFormatVersion: 2
+guid: d6c658d79747571419ec4134a6c2cd3d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2922142863191269310
+    second: Tomahawk_v3_Projectile_Sheet_64x64_0
+  - first:
+      213: -2418088667642069558
+    second: Tomahawk_v3_Projectile_Sheet_64x64_1
+  - first:
+      213: -2256333984419651301
+    second: Tomahawk_v3_Projectile_Sheet_64x64_2
+  - first:
+      213: -3833910989313650786
+    second: Tomahawk_v3_Projectile_Sheet_64x64_3
+  - first:
+      213: 6595263504623548948
+    second: Tomahawk_v3_Projectile_Sheet_64x64_4
+  - first:
+      213: 4616954553537749926
+    second: Tomahawk_v3_Projectile_Sheet_64x64_5
+  - first:
+      213: 4365953864881835654
+    second: Tomahawk_v3_Projectile_Sheet_64x64_6
+  - first:
+      213: -8059796956871658213
+    second: Tomahawk_v3_Projectile_Sheet_64x64_7
+  - first:
+      213: -4771884463408313742
+    second: Tomahawk_v3_Projectile_Sheet_64x64_8
+  - first:
+      213: 1533450808238384507
+    second: Tomahawk_v3_Projectile_Sheet_64x64_9
+  - first:
+      213: -5170606487421088711
+    second: Tomahawk_v3_Projectile_Sheet_64x64_10
+  - first:
+      213: 1281989361569193954
+    second: Tomahawk_v3_Projectile_Sheet_64x64_11
+  - first:
+      213: -7112758483488464218
+    second: Tomahawk_v3_Projectile_Sheet_64x64_12
+  - first:
+      213: -8282629751394090884
+    second: Tomahawk_v3_Projectile_Sheet_64x64_13
+  - first:
+      213: -4873988836271188612
+    second: Tomahawk_v3_Projectile_Sheet_64x64_14
+  - first:
+      213: -8591893842993401631
+    second: Tomahawk_v3_Projectile_Sheet_64x64_15
+  - first:
+      213: 8547254043988900309
+    second: Tomahawk_v3_Projectile_Sheet_64x64_16
+  - first:
+      213: -1891296000119820095
+    second: Tomahawk_v3_Projectile_Sheet_64x64_17
+  - first:
+      213: 7414469210659951079
+    second: Tomahawk_v3_Projectile_Sheet_64x64_18
+  - first:
+      213: -941698800478458881
+    second: Tomahawk_v3_Projectile_Sheet_64x64_19
+  - first:
+      213: 3477609236942344574
+    second: Tomahawk_v3_Projectile_Sheet_64x64_20
+  - first:
+      213: 1957889304228185707
+    second: Tomahawk_v3_Projectile_Sheet_64x64_21
+  - first:
+      213: 712973808810511687
+    second: Tomahawk_v3_Projectile_Sheet_64x64_22
+  - first:
+      213: 1496566384184891252
+    second: Tomahawk_v3_Projectile_Sheet_64x64_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tomahawk_v3_Projectile_Sheet_64x64_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d63ed3de43830054b935fa0e731645ac
+      internalID: -2922142863191269310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_v3_Projectile_Sheet_64x64_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae48733cb83c7c340a8b105d31de0808
+      internalID: -2418088667642069558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_v3_Projectile_Sheet_64x64_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 919b18ec40ab9db4b9556f8a8be11895
+      internalID: -2256333984419651301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_v3_Projectile_Sheet_64x64_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f314a136d151607448d2e20815e40a58
+      internalID: -3833910989313650786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_v3_Projectile_Sheet_64x64_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16819bd7e4d9c404fad5974ef9145226
+      internalID: 6595263504623548948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_v3_Projectile_Sheet_64x64_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3e0cf39ff6ead24cbbf12d809805aa5
+      internalID: 4616954553537749926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_v3_Projectile_Sheet_64x64_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 209b6324673b445419c3c208dc6cbfb4
+      internalID: 4365953864881835654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_v3_Projectile_Sheet_64x64_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a822fd51ce96d554686c610ad0ab2d45
+      internalID: -8059796956871658213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 07405a8d3d92a9c4cbef18e02c2fc2af
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Tomahawk_v3_Projectile_Sheet_64x64_0: -2922142863191269310
+      Tomahawk_v3_Projectile_Sheet_64x64_1: -2418088667642069558
+      Tomahawk_v3_Projectile_Sheet_64x64_10: -5170606487421088711
+      Tomahawk_v3_Projectile_Sheet_64x64_11: 1281989361569193954
+      Tomahawk_v3_Projectile_Sheet_64x64_12: -7112758483488464218
+      Tomahawk_v3_Projectile_Sheet_64x64_13: -8282629751394090884
+      Tomahawk_v3_Projectile_Sheet_64x64_14: -4873988836271188612
+      Tomahawk_v3_Projectile_Sheet_64x64_15: -8591893842993401631
+      Tomahawk_v3_Projectile_Sheet_64x64_16: 8547254043988900309
+      Tomahawk_v3_Projectile_Sheet_64x64_17: -1891296000119820095
+      Tomahawk_v3_Projectile_Sheet_64x64_18: 7414469210659951079
+      Tomahawk_v3_Projectile_Sheet_64x64_19: -941698800478458881
+      Tomahawk_v3_Projectile_Sheet_64x64_2: -2256333984419651301
+      Tomahawk_v3_Projectile_Sheet_64x64_20: 3477609236942344574
+      Tomahawk_v3_Projectile_Sheet_64x64_21: 1957889304228185707
+      Tomahawk_v3_Projectile_Sheet_64x64_22: 712973808810511687
+      Tomahawk_v3_Projectile_Sheet_64x64_23: 1496566384184891252
+      Tomahawk_v3_Projectile_Sheet_64x64_3: -3833910989313650786
+      Tomahawk_v3_Projectile_Sheet_64x64_4: 6595263504623548948
+      Tomahawk_v3_Projectile_Sheet_64x64_5: 4616954553537749926
+      Tomahawk_v3_Projectile_Sheet_64x64_6: 4365953864881835654
+      Tomahawk_v3_Projectile_Sheet_64x64_7: -8059796956871658213
+      Tomahawk_v3_Projectile_Sheet_64x64_8: -4771884463408313742
+      Tomahawk_v3_Projectile_Sheet_64x64_9: 1533450808238384507
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

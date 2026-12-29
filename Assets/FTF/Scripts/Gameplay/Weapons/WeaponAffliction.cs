@@ -1,78 +1,55 @@
 using System.Collections.Generic;
-using Data;
-using UnityEngine;
 using Shared.Enums;
+using UnityEngine;
 
 namespace Gameplay.Weapons
 {
+    /// <summary>
+    /// Controls weapon affliction VFX objects, Animator layers, default trail visibility, and optional base aura material swapping.
+    /// </summary>
     public class WeaponAffliction : MonoBehaviour
     {
         [Header("References")]
         [SerializeField] private Animator _animator;
-        
+
         [Header("Affliction GameObjects VFXs")]
         [Tooltip("Index 0: None, 1: Burn, 2: Ice, 3: Weakness")]
         [SerializeField] private List<GameObject> _weaponAfflictions;
         [SerializeField] private GameObject _defaultTrail;
 
-        public void ToggleVisual(AfflictionType afflictionType, bool isActive)
+        [Header("Sprite Aura Material")]
+        [SerializeField] private SpriteRenderer _weaponSpriteRenderer;
+        [SerializeField] private Material _baseAuraMaterial;
+        [SerializeField] private Material _defaultSpriteMaterial;
+
+        private AfflictionType _activeAffliction = AfflictionType.None;
+
+        /// <summary>
+        /// Swaps the weapon sprite material between the base aura material and default sprite material.
+        /// </summary>
+        /// <param name="afflictionType">Currently active affliction type.</param>
+        private void ApplyAfflictionMaterial(AfflictionType afflictionType)
         {
-            if (isActive)
+            if (_weaponSpriteRenderer == null)
             {
-                // Ensure only one is active at a time
-                DisableAllVisuals();
-                
-                _defaultTrail.SetActive(false);
-                
-                var afflictionGo = GetAffliction(afflictionType);
-                if (afflictionGo != null)
-                {
-                    afflictionGo.SetActive(true);
-                }
-
-                SetLayerWeight(afflictionType, 1f);
+                return;
             }
-            else
+
+            Material targetMaterial = afflictionType == AfflictionType.None
+                ? _baseAuraMaterial
+                : _defaultSpriteMaterial;
+
+            if (targetMaterial != null)
             {
-                var afflictionGo = GetAffliction(afflictionType);
-                if (afflictionGo != null)
-                {
-                    afflictionGo.SetActive(false);
-                }
-                
-                _defaultTrail.SetActive(true);
-
-                SetLayerWeight(afflictionType, 0f);
-
-                // If we are disabling an affliction, we should probably fall back to showing the 'None' visual
-                if (afflictionType != AfflictionType.None)
-                {
-                    var noneGo = GetAffliction(AfflictionType.None);
-                    
-                     noneGo.SetActive(true);
-                }
+                _weaponSpriteRenderer.sharedMaterial = targetMaterial;
             }
         }
 
-        public void DisableAllVisuals()
-        {
-            // Disable all GameObjects
-            foreach (var visual in _weaponAfflictions)
-            {
-                if (visual != null)
-                    visual.SetActive(false);
-            }
-
-            // Reset all Animator layers (starting from 1 because 0 is Base/No Affliction and always weight 1)
-            if (_animator != null)
-            {
-                for (int i = 1; i < _animator.layerCount; i++)
-                {
-                    _animator.SetLayerWeight(i, 0f);
-                }
-            }
-        }
-        
+        /// <summary>
+        /// Sets the Animator layer weight for the specified affliction type.
+        /// </summary>
+        /// <param name="afflictionType">Affliction type whose layer weight should be updated.</param>
+        /// <param name="weight">Target Animator layer weight.</param>
         private void SetLayerWeight(AfflictionType afflictionType, float weight)
         {
             if (_animator == null)
@@ -85,7 +62,6 @@ namespace Gameplay.Weapons
             {
                 AfflictionType.None => "No Affliction",
                 AfflictionType.Burn => "Fire Affliction",
-                // Add more mappings here as they are added to the Animator
                 _ => null
             };
 
@@ -95,22 +71,33 @@ namespace Gameplay.Weapons
                 return;
             }
 
-            if (layerName == "No Affliction") return;
-
-            int index = _animator.GetLayerIndex(layerName);
-            if (index > 0)
+            if (layerName == "No Affliction")
             {
-                Debug.Log($"[WeaponAffliction] Setting layer '{layerName}' (index {index}) weight to {weight}", this);
-                _animator.SetLayerWeight(index, weight);
+                return;
+            }
+
+            int layerIndex = _animator.GetLayerIndex(layerName);
+            if (layerIndex > 0)
+            {
+                _animator.SetLayerWeight(layerIndex, weight);
             }
             else
             {
-                Debug.LogError($"[WeaponAffliction] Layer '{layerName}' not found or is base layer (index: {index}) on {gameObject.name}", this);
+                Debug.LogError($"[WeaponAffliction] Layer '{layerName}' not found or is base layer (index: {layerIndex}) on {gameObject.name}", this);
             }
         }
 
+        /// <summary>
+        /// Resolves the VFX GameObject mapped to the specified affliction type.
+        /// </summary>
+        /// <param name="afflictionType">Affliction type to look up.</param>
         private GameObject GetAffliction(AfflictionType afflictionType)
         {
+            if (_weaponAfflictions == null)
+            {
+                return null;
+            }
+
             return afflictionType switch
             {
                 AfflictionType.None => _weaponAfflictions.Count > 0 ? _weaponAfflictions[0] : null,
@@ -119,6 +106,94 @@ namespace Gameplay.Weapons
                 AfflictionType.Weakness => _weaponAfflictions.Count > 3 ? _weaponAfflictions[3] : null,
                 _ => null
             };
+        }
+
+        /// <summary>
+        /// Enables or disables the VFX, trail, Animator layer, and aura material for an affliction type.
+        /// </summary>
+        /// <param name="afflictionType">Affliction type to toggle.</param>
+        /// <param name="isActive">True to activate the affliction visual; false to disable it.</param>
+        public void ToggleVisual(AfflictionType afflictionType, bool isActive)
+        {
+            if (isActive)
+            {
+                DisableAllVisuals();
+                _activeAffliction = afflictionType;
+
+                if (_defaultTrail != null)
+                {
+                    _defaultTrail.SetActive(afflictionType == AfflictionType.None);
+                }
+
+                GameObject afflictionObject = GetAffliction(afflictionType);
+                if (afflictionObject != null)
+                {
+                    afflictionObject.SetActive(true);
+                }
+
+                ApplyAfflictionMaterial(afflictionType);
+                SetLayerWeight(afflictionType, 1f);
+            }
+            else
+            {
+                GameObject afflictionObject = GetAffliction(afflictionType);
+                if (afflictionObject != null)
+                {
+                    afflictionObject.SetActive(false);
+                }
+
+                SetLayerWeight(afflictionType, 0f);
+
+                if (afflictionType == AfflictionType.None)
+                {
+                    if (_defaultTrail != null)
+                    {
+                        _defaultTrail.SetActive(false);
+                    }
+                }
+                else if (afflictionType == _activeAffliction)
+                {
+                    _activeAffliction = AfflictionType.None;
+
+                    if (_defaultTrail != null)
+                    {
+                        _defaultTrail.SetActive(true);
+                    }
+
+                    GameObject noneObject = GetAffliction(AfflictionType.None);
+                    if (noneObject != null)
+                    {
+                        noneObject.SetActive(true);
+                    }
+
+                    ApplyAfflictionMaterial(AfflictionType.None);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Disables all affliction VFX GameObjects and resets non-base Animator layer weights to zero.
+        /// </summary>
+        public void DisableAllVisuals()
+        {
+            if (_weaponAfflictions != null)
+            {
+                foreach (GameObject visual in _weaponAfflictions)
+                {
+                    if (visual != null)
+                    {
+                        visual.SetActive(false);
+                    }
+                }
+            }
+
+            if (_animator != null)
+            {
+                for (int layerIndex = 1; layerIndex < _animator.layerCount; layerIndex++)
+                {
+                    _animator.SetLayerWeight(layerIndex, 0f);
+                }
+            }
         }
     }
 }
