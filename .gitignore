@@ -79,3 +79,7 @@ il2cppOutput/
 
 # ========== Graphify ==========
 graphify-out/
+
+# ========== Python Cache ==========
+__pycache__/
+*.py[cod]
