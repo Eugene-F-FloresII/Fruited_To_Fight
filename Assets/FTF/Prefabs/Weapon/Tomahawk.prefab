@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6753068528181323089}
   - component: {fileID: 7211281258909563934}
+  - component: {fileID: 7686903029601432151}
   m_Layer: 8
   m_Name: Weapon_Trail
   m_TagString: Untagged
@@ -41,8 +42,8 @@ TrailRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 75836988700398004}
   m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
   m_MotionVectors: 0
@@ -147,10 +148,23 @@ TrailRenderer:
     textureScale: {x: 3, y: 3}
     shadowBias: 0.5
     generateLightingData: 0
-  m_MinVertexDistance: 0.1
+  m_MinVertexDistance: 0.25
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &7686903029601432151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 75836988700398004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de3da839e7604404698d9f6a3c66c0ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Weapons.WeaponTrailResetterOP
+  _trailRenderer: {fileID: 7211281258909563934}
 --- !u!1 &2707932846455168182
 GameObject:
   m_ObjectHideFlags: 0
@@ -755,7 +769,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 60
+    maxNumParticles: 20
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
     rotation3D: 0
@@ -1021,7 +1035,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 24
+      scalar: 14
       minScalar: 10
       maxCurve:
         serializedVersion: 2
