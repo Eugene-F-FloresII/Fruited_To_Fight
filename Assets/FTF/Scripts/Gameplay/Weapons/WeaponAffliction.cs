@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Gameplay.Weapons
 {
     /// <summary>
-    /// Controls weapon affliction VFX objects, Animator layers, default trail visibility, and optional base aura material swapping.
+    /// Controls weapon affliction VFX objects, Animator layers, and default trail visibility.
     /// </summary>
     public class WeaponAffliction : MonoBehaviour
     {
@@ -17,33 +17,7 @@ namespace Gameplay.Weapons
         [SerializeField] private List<GameObject> _weaponAfflictions;
         [SerializeField] private GameObject _defaultTrail;
 
-        [Header("Sprite Aura Material")]
-        [SerializeField] private SpriteRenderer _weaponSpriteRenderer;
-        [SerializeField] private Material _baseAuraMaterial;
-        [SerializeField] private Material _defaultSpriteMaterial;
-
         private AfflictionType _activeAffliction = AfflictionType.None;
-
-        /// <summary>
-        /// Swaps the weapon sprite material between the base aura material and default sprite material.
-        /// </summary>
-        /// <param name="afflictionType">Currently active affliction type.</param>
-        private void ApplyAfflictionMaterial(AfflictionType afflictionType)
-        {
-            if (_weaponSpriteRenderer == null)
-            {
-                return;
-            }
-
-            Material targetMaterial = afflictionType == AfflictionType.None
-                ? _baseAuraMaterial
-                : _defaultSpriteMaterial;
-
-            if (targetMaterial != null)
-            {
-                _weaponSpriteRenderer.sharedMaterial = targetMaterial;
-            }
-        }
 
         /// <summary>
         /// Sets the Animator layer weight for the specified affliction type.
@@ -109,7 +83,7 @@ namespace Gameplay.Weapons
         }
 
         /// <summary>
-        /// Enables or disables the VFX, trail, Animator layer, and aura material for an affliction type.
+        /// Enables or disables the VFX, trail, and Animator layer for an affliction type.
         /// </summary>
         /// <param name="afflictionType">Affliction type to toggle.</param>
         /// <param name="isActive">True to activate the affliction visual; false to disable it.</param>
@@ -131,7 +105,6 @@ namespace Gameplay.Weapons
                     afflictionObject.SetActive(true);
                 }
 
-                ApplyAfflictionMaterial(afflictionType);
                 SetLayerWeight(afflictionType, 1f);
             }
             else
@@ -165,8 +138,6 @@ namespace Gameplay.Weapons
                     {
                         noneObject.SetActive(true);
                     }
-
-                    ApplyAfflictionMaterial(AfflictionType.None);
                 }
             }
         }

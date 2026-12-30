@@ -22,11 +22,6 @@ namespace Gameplay.Weapons
         [Header("Animation")]
         [SerializeField] private Animator _spawnerAnimator;
 
-        [Header("Visuals")]
-        [SerializeField] private SpriteRenderer _spawnerSpriteRenderer;
-        [SerializeField] private Material _baseAuraMaterial;
-        [SerializeField] private Material _defaultSpriteMaterial;
-
         private static readonly int _attackSpeedParamHash = Animator.StringToHash("AttackSpeed");
         private static readonly int _attackStateHash = Animator.StringToHash("Tomahawk_Attack");
         private static readonly int _idleStateHash = Animator.StringToHash("Tomahawk_Idle");
@@ -37,24 +32,6 @@ namespace Gameplay.Weapons
         private void OnDisable()
         {
             StopAttackLoop();
-        }
-
-        /// <summary>
-        /// Applies the purple amethyst aura material for Base Tomahawk or restores the default material for afflictions.
-        /// </summary>
-        /// <param name="useBaseAura">True when the base aura shader should be active.</param>
-        private void ApplySpawnerMaterial(bool useBaseAura)
-        {
-            if (_spawnerSpriteRenderer == null)
-            {
-                return;
-            }
-
-            Material targetMaterial = useBaseAura ? _baseAuraMaterial : _defaultSpriteMaterial;
-            if (targetMaterial != null)
-            {
-                _spawnerSpriteRenderer.sharedMaterial = targetMaterial;
-            }
         }
 
         /// <summary>
@@ -200,8 +177,8 @@ namespace Gameplay.Weapons
         }
 
         /// <summary>
-        /// Routes Base Tomahawk (and unmapped afflictions) to the v3 Animator and base aura material,
-        /// and mapped elemental afflictions to WeaponAfflictionSprite with the default sprite material.
+        /// Routes Base Tomahawk (and unmapped afflictions) to the v3 Animator
+        /// and mapped elemental afflictions to WeaponAfflictionSprite.
         /// </summary>
         public override void RefreshAfflictionVisuals()
         {
@@ -225,8 +202,6 @@ namespace Gameplay.Weapons
                     _weaponAfflictionSprite.StopAnimation();
                 }
 
-                ApplySpawnerMaterial(true);
-
                 if (_spawnerAnimator != null)
                 {
                     _spawnerAnimator.enabled = true;
@@ -240,8 +215,6 @@ namespace Gameplay.Weapons
 
                 return;
             }
-
-            ApplySpawnerMaterial(false);
 
             if (_spawnerAnimator != null)
             {

@@ -8,7 +8,7 @@ namespace Gameplay.Weapons
     public class Tomahawk : ProjectileWeapon
     {
         /// <summary>
-        /// Updates projectile aura material, trail, motes, and Animator layer to match the active affliction.
+        /// Updates projectile trail, motes, and Animator layer to match the active affliction.
         /// </summary>
         public override void RefreshAfflictionVisuals()
         {

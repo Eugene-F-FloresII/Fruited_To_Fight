@@ -5046,7 +5046,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 72697159da9daf147a05f14d6a78bde2, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5190,9 +5190,6 @@ MonoBehaviour:
   - {fileID: 7877368538062885839}
   - {fileID: 7452342125620942302}
   _defaultTrail: {fileID: 75836988700398004}
-  _weaponSpriteRenderer: {fileID: 4785278350493661069}
-  _baseAuraMaterial: {fileID: 2100000, guid: 72697159da9daf147a05f14d6a78bde2, type: 2}
-  _defaultSpriteMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
 --- !u!50 &3971789086575892770
 Rigidbody2D:
   serializedVersion: 5
