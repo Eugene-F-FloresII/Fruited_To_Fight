@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: a1e2a42b72674494198d858488c48e22
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5685617621728518152
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_0
+  - first:
+      213: 5443989742371418155
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_1
+  - first:
+      213: -1044609713203448134
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_2
+  - first:
+      213: 845190708441548434
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_3
+  - first:
+      213: 3998231295661088711
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_4
+  - first:
+      213: 7302206573669234789
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_5
+  - first:
+      213: -1285154668660038128
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_6
+  - first:
+      213: -7664076951763057480
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_7
+  - first:
+      213: -7246630302115174735
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_8
+  - first:
+      213: -210655387345670756
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_9
+  - first:
+      213: 8875083691580427197
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_10
+  - first:
+      213: -7235292458270280357
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_11
+  - first:
+      213: 2175831351675077705
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_12
+  - first:
+      213: 3576099142635724563
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_13
+  - first:
+      213: 1649284435804276098
+    second: TomahawkSpecial_v1_Summon_Sheet_96x96_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 70
+        width: 51
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80064df6a1f57ee40800000000000000
+      internalID: 5685617621728518152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 20
+        width: 42
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b203be2c3dfec8b40800000000000000
+      internalID: 5443989742371418155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 85
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6f59b100dc081f0800000000000000
+      internalID: -1044609713203448134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 70
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2968e18a878babb00800000000000000
+      internalID: 845190708441548434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 47
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cf9abb0e229c7730800000000000000
+      internalID: 3998231295661088711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 21
+        width: 51
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568b314a036a65560800000000000000
+      internalID: 7302206573669234789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 68
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016651d43a63a2ee0800000000000000
+      internalID: -1285154668660038128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 21
+        width: 48
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b487ee4e9ab3a590800000000000000
+      internalID: -7664076951763057480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 10
+        width: 42
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b6e7df622cce6b90800000000000000
+      internalID: -7246630302115174735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 24
+        width: 44
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d2d339a0a931df0800000000000000
+      internalID: -210655387345670756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 60
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb83846891aa2b70800000000000000
+      internalID: 8875083691580427197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 60
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b55bcbae7d3179b90800000000000000
+      internalID: -7235292458270280357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 49
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94440c7161b123e10800000000000000
+      internalID: 2175831351675077705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 44
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f9166293bd0a130800000000000000
+      internalID: 3576099142635724563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_Summon_Sheet_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 4
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 285c1b1c47f63e610800000000000000
+      internalID: 1649284435804276098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TomahawkSpecial_v1_Summon_Sheet_96x96_0: 5685617621728518152
+      TomahawkSpecial_v1_Summon_Sheet_96x96_1: 5443989742371418155
+      TomahawkSpecial_v1_Summon_Sheet_96x96_10: 8875083691580427197
+      TomahawkSpecial_v1_Summon_Sheet_96x96_11: -7235292458270280357
+      TomahawkSpecial_v1_Summon_Sheet_96x96_12: 2175831351675077705
+      TomahawkSpecial_v1_Summon_Sheet_96x96_13: 3576099142635724563
+      TomahawkSpecial_v1_Summon_Sheet_96x96_14: 1649284435804276098
+      TomahawkSpecial_v1_Summon_Sheet_96x96_2: -1044609713203448134
+      TomahawkSpecial_v1_Summon_Sheet_96x96_3: 845190708441548434
+      TomahawkSpecial_v1_Summon_Sheet_96x96_4: 3998231295661088711
+      TomahawkSpecial_v1_Summon_Sheet_96x96_5: 7302206573669234789
+      TomahawkSpecial_v1_Summon_Sheet_96x96_6: -1285154668660038128
+      TomahawkSpecial_v1_Summon_Sheet_96x96_7: -7664076951763057480
+      TomahawkSpecial_v1_Summon_Sheet_96x96_8: -7246630302115174735
+      TomahawkSpecial_v1_Summon_Sheet_96x96_9: -210655387345670756
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

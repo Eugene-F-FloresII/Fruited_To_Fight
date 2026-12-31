@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: 6a632b924e9c63e419e6101c28c23dc7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5669016670268558380
+    second: FireHawk_v1_Attack_Sheet_64x64_0
+  - first:
+      213: 2408521566692202805
+    second: FireHawk_v1_Attack_Sheet_64x64_1
+  - first:
+      213: -4434490839956179908
+    second: FireHawk_v1_Attack_Sheet_64x64_2
+  - first:
+      213: -2443856955332282868
+    second: FireHawk_v1_Attack_Sheet_64x64_3
+  - first:
+      213: 7953903163318536233
+    second: FireHawk_v1_Attack_Sheet_64x64_4
+  - first:
+      213: 1934220783394364519
+    second: FireHawk_v1_Attack_Sheet_64x64_5
+  - first:
+      213: -3546201522630291238
+    second: FireHawk_v1_Attack_Sheet_64x64_6
+  - first:
+      213: -2027260675605255193
+    second: FireHawk_v1_Attack_Sheet_64x64_7
+  - first:
+      213: -1295976543791146424
+    second: FireHawk_v1_Attack_Sheet_64x64_8
+  - first:
+      213: -5101575226905925676
+    second: FireHawk_v1_Attack_Sheet_64x64_9
+  - first:
+      213: -593248212865677340
+    second: FireHawk_v1_Attack_Sheet_64x64_10
+  - first:
+      213: 1638654345600823936
+    second: FireHawk_v1_Attack_Sheet_64x64_11
+  - first:
+      213: 8622620156903399927
+    second: FireHawk_v1_Attack_Sheet_64x64_12
+  - first:
+      213: -3363151941471156162
+    second: FireHawk_v1_Attack_Sheet_64x64_13
+  - first:
+      213: -928457122774057332
+    second: FireHawk_v1_Attack_Sheet_64x64_14
+  - first:
+      213: 1380144710368334933
+    second: FireHawk_v1_Attack_Sheet_64x64_15
+  - first:
+      213: 8699967719737752449
+    second: FireHawk_v1_Attack_Sheet_64x64_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 5
+        width: 41
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2c002930a46cae40800000000000000
+      internalID: 5669016670268558380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_1
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 5
+        width: 41
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5395e80aa99cc6120800000000000000
+      internalID: 2408521566692202805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_2
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 5
+        width: 42
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3430b473168572c0800000000000000
+      internalID: -4434490839956179908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_3
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 12
+        width: 33
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c063d871c0da51ed0800000000000000
+      internalID: -2443856955332282868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_4
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 6
+        width: 46
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 928057319c0f16e60800000000000000
+      internalID: 7953903163318536233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_5
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 24
+        width: 11
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c1667fd8bb7da10800000000000000
+      internalID: 1934220783394364519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_6
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 48
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad01ca5f08c59cec0800000000000000
+      internalID: -3546201522630291238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_7
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 18
+        width: 26
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eb2e6b0829bdd3e0800000000000000
+      internalID: -2027260675605255193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_8
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 5
+        width: 43
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a17162334c30ee0800000000000000
+      internalID: -1295976543791146424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_9
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 7
+        width: 40
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d7e6554c509339b0800000000000000
+      internalID: -5101575226905925676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_10
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 53
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e78180c4eb54c7f0800000000000000
+      internalID: -593248212865677340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_11
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 40
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082ff23027badb610800000000000000
+      internalID: 1638654345600823936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_12
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 37
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f1a95d1953b9a770800000000000000
+      internalID: 8622620156903399927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_13
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 42
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3842f2c02fa351d0800000000000000
+      internalID: -3363151941471156162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_14
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 38
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8efedf7a257d13f0800000000000000
+      internalID: -928457122774057332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_15
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 35
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55493204d42472310800000000000000
+      internalID: 1380144710368334933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireHawk_v1_Attack_Sheet_64x64_16
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 30
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18b7554fb8e7cb870800000000000000
+      internalID: 8699967719737752449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FireHawk_v1_Attack_Sheet_64x64_0: 5669016670268558380
+      FireHawk_v1_Attack_Sheet_64x64_1: 2408521566692202805
+      FireHawk_v1_Attack_Sheet_64x64_10: -593248212865677340
+      FireHawk_v1_Attack_Sheet_64x64_11: 1638654345600823936
+      FireHawk_v1_Attack_Sheet_64x64_12: 8622620156903399927
+      FireHawk_v1_Attack_Sheet_64x64_13: -3363151941471156162
+      FireHawk_v1_Attack_Sheet_64x64_14: -928457122774057332
+      FireHawk_v1_Attack_Sheet_64x64_15: 1380144710368334933
+      FireHawk_v1_Attack_Sheet_64x64_16: 8699967719737752449
+      FireHawk_v1_Attack_Sheet_64x64_2: -4434490839956179908
+      FireHawk_v1_Attack_Sheet_64x64_3: -2443856955332282868
+      FireHawk_v1_Attack_Sheet_64x64_4: 7953903163318536233
+      FireHawk_v1_Attack_Sheet_64x64_5: 1934220783394364519
+      FireHawk_v1_Attack_Sheet_64x64_6: -3546201522630291238
+      FireHawk_v1_Attack_Sheet_64x64_7: -2027260675605255193
+      FireHawk_v1_Attack_Sheet_64x64_8: -1295976543791146424
+      FireHawk_v1_Attack_Sheet_64x64_9: -5101575226905925676
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

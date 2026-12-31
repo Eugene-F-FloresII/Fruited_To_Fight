@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: 37a2ee16dcfe0d5458326ce8732f8154
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6655328738151882802
+    second: ThunderHawk_v1_Attack_Sheet_64x64_0
+  - first:
+      213: -1762660591794716936
+    second: ThunderHawk_v1_Attack_Sheet_64x64_1
+  - first:
+      213: 5234935582060754548
+    second: ThunderHawk_v1_Attack_Sheet_64x64_2
+  - first:
+      213: 1023204577053467379
+    second: ThunderHawk_v1_Attack_Sheet_64x64_3
+  - first:
+      213: -5893358913195973545
+    second: ThunderHawk_v1_Attack_Sheet_64x64_4
+  - first:
+      213: 695705681809138778
+    second: ThunderHawk_v1_Attack_Sheet_64x64_5
+  - first:
+      213: 4810873496085047942
+    second: ThunderHawk_v1_Attack_Sheet_64x64_6
+  - first:
+      213: -8061690722065866849
+    second: ThunderHawk_v1_Attack_Sheet_64x64_7
+  - first:
+      213: 7955976671703201950
+    second: ThunderHawk_v1_Attack_Sheet_64x64_8
+  - first:
+      213: 1549736378910879029
+    second: ThunderHawk_v1_Attack_Sheet_64x64_9
+  - first:
+      213: 4833682167700923112
+    second: ThunderHawk_v1_Attack_Sheet_64x64_10
+  - first:
+      213: 605209039039345757
+    second: ThunderHawk_v1_Attack_Sheet_64x64_11
+  - first:
+      213: -6646663020729078502
+    second: ThunderHawk_v1_Attack_Sheet_64x64_12
+  - first:
+      213: -3494801645399253318
+    second: ThunderHawk_v1_Attack_Sheet_64x64_13
+  - first:
+      213: 5095016207237384936
+    second: ThunderHawk_v1_Attack_Sheet_64x64_14
+  - first:
+      213: 3180673683666035405
+    second: ThunderHawk_v1_Attack_Sheet_64x64_15
+  - first:
+      213: -6348056998418956645
+    second: ThunderHawk_v1_Attack_Sheet_64x64_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 5
+        width: 41
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf120b26c583a3a0800000000000000
+      internalID: -6655328738151882802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_1
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 5
+        width: 43
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fefe7ed785c987e0800000000000000
+      internalID: -1762660591794716936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_2
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 5
+        width: 42
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 476b8ce0d2a36a840800000000000000
+      internalID: 5234935582060754548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_3
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 12
+        width: 33
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f263d34427233e00800000000000000
+      internalID: 1023204577053467379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_4
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 6
+        width: 46
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7546215fa45963ea0800000000000000
+      internalID: -5893358913195973545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_5
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 24
+        width: 11
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a546470b1a4a7a900800000000000000
+      internalID: 695705681809138778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_6
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 48
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68aad71a4f7a3c240800000000000000
+      internalID: 4810873496085047942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_7
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 18
+        width: 26
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f933e300f1f1090800000000000000
+      internalID: -8061690722065866849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_8
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 5
+        width: 43
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e98f92e51ae496e60800000000000000
+      internalID: 7955976671703201950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_9
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 7
+        width: 40
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53dab789605c18510800000000000000
+      internalID: 1549736378910879029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_10
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 53
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e224f25250b41340800000000000000
+      internalID: 4833682167700923112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_11
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 40
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54bbca1a62266800800000000000000
+      internalID: 605209039039345757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_12
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 37
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1de7bbb23f42c3a0800000000000000
+      internalID: -6646663020729078502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_13
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 42
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abed6857b68ff7fc0800000000000000
+      internalID: -3494801645399253318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_14
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 38
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ea0e35fe3225b640800000000000000
+      internalID: 5095016207237384936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_15
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 35
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc2e8550dd5042c20800000000000000
+      internalID: 3180673683666035405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThunderHawk_v1_Attack_Sheet_64x64_16
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 30
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e3e4b1bcb27e7a0800000000000000
+      internalID: -6348056998418956645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ThunderHawk_v1_Attack_Sheet_64x64_0: -6655328738151882802
+      ThunderHawk_v1_Attack_Sheet_64x64_1: -1762660591794716936
+      ThunderHawk_v1_Attack_Sheet_64x64_10: 4833682167700923112
+      ThunderHawk_v1_Attack_Sheet_64x64_11: 605209039039345757
+      ThunderHawk_v1_Attack_Sheet_64x64_12: -6646663020729078502
+      ThunderHawk_v1_Attack_Sheet_64x64_13: -3494801645399253318
+      ThunderHawk_v1_Attack_Sheet_64x64_14: 5095016207237384936
+      ThunderHawk_v1_Attack_Sheet_64x64_15: 3180673683666035405
+      ThunderHawk_v1_Attack_Sheet_64x64_16: -6348056998418956645
+      ThunderHawk_v1_Attack_Sheet_64x64_2: 5234935582060754548
+      ThunderHawk_v1_Attack_Sheet_64x64_3: 1023204577053467379
+      ThunderHawk_v1_Attack_Sheet_64x64_4: -5893358913195973545
+      ThunderHawk_v1_Attack_Sheet_64x64_5: 695705681809138778
+      ThunderHawk_v1_Attack_Sheet_64x64_6: 4810873496085047942
+      ThunderHawk_v1_Attack_Sheet_64x64_7: -8061690722065866849
+      ThunderHawk_v1_Attack_Sheet_64x64_8: 7955976671703201950
+      ThunderHawk_v1_Attack_Sheet_64x64_9: 1549736378910879029
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

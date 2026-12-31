@@ -68,6 +68,7 @@ When **Unity CLI (`com.unity.pipeline`)** is connected to Unity 6 (`6000.3.8f1`)
    unity command --project-path "D:\UnityProjects\Fruited_To_Fight" script eval --file "<scratch>/slice_sprite.cs"
    ```
 3. `unity command --project-path "D:\UnityProjects\Fruited_To_Fight" console status` — verify `consoleErrors: 0` and `compilationFailed: false`. *(Note: the snippet above initializes centered `(0.5f, 0.5f)` pivots; live `Eurango_Idle_Sheet_64x64.png.meta` / `Eurango_Run_Sheet_64x64.png.meta` were subsequently tuned to custom bottom-aligned pivots `alignment: 9`, `y ≈ 0.04–0.05` — preserve existing `.meta` pivots if re-slicing in place. Fallback to `unityMCP` `refresh_unity` → `execute_code` → `read_console` only if Pipeline is unavailable.)*
+- **Offline Unity Editor Fallback:** When Unity Editor is closed (`Library/Pipeline/.unity-pipeline-port` absent), author Unity `6000.3.8f1`-valid `.meta` files mirroring a verified sliced sibling `.meta` (unique GUIDs, `spriteMode: 2`, `spritePixelsToUnits: 32`, `filterMode: 0`, `textureCompression: 0` on both `DefaultTexturePlatform` and `Android`, bottom-left origin rects, pivot `(0.5, 0.5)`) and keep a fallback `SpriteDataProviderFactories` `.cs` script inside `<scratch>/` in case re-slicing inside Unity is later requested.
 
 ### Verified 9-Slice UI Borders (`L, B, R, T`)
 | Asset | Canvas W×H | Border `(x, y, z, w)` | Stored Where |
@@ -214,6 +215,15 @@ All `16` inspected animated `.anim` clips use **`m_SampleRate: 60`** and **`m_Lo
   - `WeaponConfig`: `WeaponSpawner` (`AssetReferenceT<GameObject>`), `WeaponPrefab` (`GameObject`).
 - **`SpecialAbilityUIController.cs`:**
   - Pairs `[SerializeField] List<Sprite> _iconList` with `List<WeaponClass> _weaponClass` by index into a dictionary, assigning `Image.sprite` on the first/second ability buttons.
+
+### 6.1 Paused UI Transformation Showcase Pattern (`Time.timeScale = 0f`)
+
+Verified against `UpgradeAfflictionController.cs`, `RoundManager.cs`, `PauseController.cs`, `WeaponPicker.cs`, `ResultSystemPanel.cs`, `ScreenShaker.cs`, and `UICanvas.prefab`:
+
+- **Pause Ownership:** Neither `UpgradeAfflictionController.BuyAffliction()` nor `RoundManager.cs` pauses `Time.timeScale` automatically (`PauseController`, `WeaponPicker`, and `ResultSystemPanel` handle `0f / 1f`). Explicitly pause (`Time.timeScale = 0f`) before starting the showcase, suppress round auto-advance while playing, and restore `Time.timeScale = 1f` on completion.
+- **Canvas Rendering Rule (No `SpriteRenderer` Inside Canvas):** `UICanvas` is `Screen Space - Overlay` (`1080×1920`, `ScaleWithScreenSize`, `MatchWidthOrHeight: 1`). Never place a `SpriteRenderer` inside a Canvas (`Eugene-coding-standards`). Drive **`UnityEngine.UI.Image.m_Sprite`** using native `AnimationClip` + `Animator` (matching `Img_HealthBar.controller`) set to **`AnimatorUpdateMode.UnscaledTime`** with Animation Events (`OnImpactFrame1`, `OnImpactFrame2`, `OnShockwaveBlast`, `OnTransformComplete`).
+- **Unscaled Game-Feel Juice:** `ScreenShaker.cs` (`Events_Character.RequestShake`) uses **Cinemachine Impulse** (scaled time — frozen when `Time.timeScale == 0f`). Drive all paused showcase camera shakes, weapon scale punches, decoupled shockwave ring scaling, backdrop dimmers, and dark-slate impact flashes via **PrimeTween (`useUnscaledTime: true`)** (already used in `WeaponPicker.cs`, `ResultSystemPanel.cs`, `ScaleUpDown.cs`, `BGM_Manager.cs`) and **`UniTask` (`DelayType.UnscaledDeltaTime`)** — zero Coroutines.
+- **Modular Prefab & Addressables:** Group children cleanly under `BodyCanvas/WeaponTransformShowcasePanel.prefab` (`Backdrop_Dimmer`, `ImpactFlash_Overlay`, `CameraShake_Container` → `Img_ShockwaveRing` + `Img_WeaponTransform`, `ScreenFlash_Overlay`, `Banner_RevealTitle`). Drive events via C# Events (`Events_Upgrades` / `Events_Sound`, zero SOAP `ScriptableEvent`) and load element configs (`WeaponTransformConfig` SO) via Addressables (`ToUniTask()`, released in `OnDestroy()`).
 
 ---
 

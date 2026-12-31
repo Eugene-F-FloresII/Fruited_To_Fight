@@ -1,0 +1,923 @@
+fileFormatVersion: 2
+guid: 573c937d5d83f044b85222e9f65e6179
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7828018884602943497
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_0
+  - first:
+      213: -4136464310578801279
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_1
+  - first:
+      213: -5227287434112165563
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_2
+  - first:
+      213: 3634463487803942449
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_3
+  - first:
+      213: 8396241571310720709
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_4
+  - first:
+      213: 3429468944512505901
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_5
+  - first:
+      213: -8361705340579031715
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_6
+  - first:
+      213: -5627675239253503011
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_7
+  - first:
+      213: 7556287888617884662
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_8
+  - first:
+      213: -3941804440243344811
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_9
+  - first:
+      213: -2299698087004853745
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_10
+  - first:
+      213: -2092175620509146894
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_11
+  - first:
+      213: 8869328469929326624
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_12
+  - first:
+      213: 4912515340552911911
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_13
+  - first:
+      213: -4871143481631725669
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_14
+  - first:
+      213: 3646690646717263198
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_15
+  - first:
+      213: -2447258998534356588
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_16
+  - first:
+      213: -6994208473874833244
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_17
+  - first:
+      213: 6165163484155943270
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_18
+  - first:
+      213: -8092604488807468056
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_19
+  - first:
+      213: 4075404034468562312
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_20
+  - first:
+      213: -5663747766302974843
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_21
+  - first:
+      213: -440660757173295863
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_22
+  - first:
+      213: -3138947114006215094
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_23
+  - first:
+      213: 3689231641996508120
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_24
+  - first:
+      213: -7741681809081578028
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_25
+  - first:
+      213: -3994075561424150480
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_26
+  - first:
+      213: 7006443496527358998
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_27
+  - first:
+      213: -2159850344512826039
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_28
+  - first:
+      213: 2598026185802812570
+    second: TomahawkSpecial_v1_SawVortex_Sheet_96x96_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 15
+        width: 34
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908decf63b5b2ac60800000000000000
+      internalID: 7828018884602943497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 35
+        width: 59
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1859edd10a35896c0800000000000000
+      internalID: -4136464310578801279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 85
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54991e626c1f477b0800000000000000
+      internalID: -5227287434112165563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1366ea33945307230800000000000000
+      internalID: 3634463487803942449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 15
+        width: 34
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c6d7525931758470800000000000000
+      internalID: 8396241571310720709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 35
+        width: 59
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28d6edb5dbe79f20800000000000000
+      internalID: 3429468944512505901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 85
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d55dc428b4145fb80800000000000000
+      internalID: -8361705340579031715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd39805cf2b76e1b0800000000000000
+      internalID: -5627675239253503011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 21
+        width: 41
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbc7adbcc35dd860800000000000000
+      internalID: 7556287888617884662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 11
+        width: 34
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55aec350fb5eb49c0800000000000000
+      internalID: -3941804440243344811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 75
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a2e6136c4d510e0800000000000000
+      internalID: -2299698087004853745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 31
+        width: 56
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f0e1d3ab5917f2e0800000000000000
+      internalID: -2092175620509146894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 21
+        width: 41
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028756e604f261b70800000000000000
+      internalID: 8869328469929326624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 11
+        width: 34
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c3053bca2cc2440800000000000000
+      internalID: 4912515340552911911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 75
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b97a167dfc8366cb0800000000000000
+      internalID: -4871143481631725669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 32
+        width: 56
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d625b72d5ab9230800000000000000
+      internalID: 3646690646717263198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 9
+        width: 59
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4914bfe28e6990ed0800000000000000
+      internalID: -2447258998534356588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 54
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a0e9ad23749fee90800000000000000
+      internalID: -6994208473874833244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 21
+        width: 56
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 669135f368f0f8550800000000000000
+      internalID: 6165163484155943270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 9
+        width: 59
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e336e8081b41bf80800000000000000
+      internalID: -8092604488807468056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 21
+        width: 56
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88541be706ebe8830800000000000000
+      internalID: 4075404034468562312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 54
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58c59141a635661b0800000000000000
+      internalID: -5663747766302974843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 9
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9052b36406572e9f0800000000000000
+      internalID: -440660757173295863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a460cec0b383074d0800000000000000
+      internalID: -3138947114006215094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 9
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db355bc1a8c23330800000000000000
+      internalID: 3689231641996508120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ddc69d6965009490800000000000000
+      internalID: -7741681809081578028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 14
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 030ae3b30713298c0800000000000000
+      internalID: -3994075561424150480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 14
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61ceb550d33eb3160800000000000000
+      internalID: 7006443496527358998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 4
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 945de471e8ba602e0800000000000000
+      internalID: -2159850344512826039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_SawVortex_Sheet_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 4
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c80f11d0b0e0420800000000000000
+      internalID: 2598026185802812570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_0: 7828018884602943497
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_1: -4136464310578801279
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_10: -2299698087004853745
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_11: -2092175620509146894
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_12: 8869328469929326624
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_13: 4912515340552911911
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_14: -4871143481631725669
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_15: 3646690646717263198
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_16: -2447258998534356588
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_17: -6994208473874833244
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_18: 6165163484155943270
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_19: -8092604488807468056
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_2: -5227287434112165563
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_20: 4075404034468562312
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_21: -5663747766302974843
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_22: -440660757173295863
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_23: -3138947114006215094
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_24: 3689231641996508120
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_25: -7741681809081578028
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_26: -3994075561424150480
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_27: 7006443496527358998
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_28: -2159850344512826039
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_29: 2598026185802812570
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_3: 3634463487803942449
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_4: 8396241571310720709
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_5: 3429468944512505901
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_6: -8361705340579031715
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_7: -5627675239253503011
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_8: 7556287888617884662
+      TomahawkSpecial_v1_SawVortex_Sheet_96x96_9: -3941804440243344811
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

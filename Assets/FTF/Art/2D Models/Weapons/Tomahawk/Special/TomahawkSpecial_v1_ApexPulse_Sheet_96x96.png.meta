@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: f9b7b8593df2be3478fefb9e32fc60af
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6376899369315855950
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_0
+  - first:
+      213: -9104192225913969156
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_1
+  - first:
+      213: -7674972638533508509
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_2
+  - first:
+      213: 4734670183183120754
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_3
+  - first:
+      213: -2689980956476268004
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_4
+  - first:
+      213: -8533267219221169680
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_5
+  - first:
+      213: 8065184795181052263
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_6
+  - first:
+      213: -7915645496743693304
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_7
+  - first:
+      213: -2870400533927942691
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_8
+  - first:
+      213: 3254915058102726504
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_9
+  - first:
+      213: -5722838832420619261
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_10
+  - first:
+      213: -7450001884198244806
+    second: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 21
+        width: 63
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b114835fc3b087a0800000000000000
+      internalID: -6376899369315855950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 81
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf56687186967a180800000000000000
+      internalID: -9104192225913969156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 87
+        width: 31
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3622e5b8c050d7590800000000000000
+      internalID: -7674972638533508509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 81
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279734d327de4b140800000000000000
+      internalID: 4734670183183120754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 16
+        width: 71
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c12aaac72944baad0800000000000000
+      internalID: -2689980956476268004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 48
+        width: 10
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f936d0ecaeb39980800000000000000
+      internalID: -8533267219221169680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 48
+        width: 10
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761f5ac07da4def60800000000000000
+      internalID: 8065184795181052263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 78
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 804fbae0c5af52290800000000000000
+      internalID: -7915645496743693304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 22
+        width: 53
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd522242ce94a28d0800000000000000
+      internalID: -2870400533927942691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 38
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f68440008cb2d20800000000000000
+      internalID: 3254915058102726504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 21
+        width: 47
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30cf1ce17646490b0800000000000000
+      internalID: -5722838832420619261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TomahawkSpecial_v1_ApexPulse_Sheet_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 38
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e6f5412c64c9890800000000000000
+      internalID: -7450001884198244806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_0: -6376899369315855950
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_1: -9104192225913969156
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_10: -5722838832420619261
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_11: -7450001884198244806
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_2: -7674972638533508509
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_3: 4734670183183120754
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_4: -2689980956476268004
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_5: -8533267219221169680
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_6: 8065184795181052263
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_7: -7915645496743693304
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_8: -2870400533927942691
+      TomahawkSpecial_v1_ApexPulse_Sheet_96x96_9: 3254915058102726504
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
