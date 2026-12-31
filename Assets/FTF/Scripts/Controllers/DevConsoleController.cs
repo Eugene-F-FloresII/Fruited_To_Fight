@@ -5,6 +5,7 @@ using Obvious.Soap;
 using Data;
 using Collection;
 using Managers;
+using Shared.Enums;
 using Shared.Events;
 
 namespace Controllers
@@ -109,6 +110,7 @@ namespace Controllers
             _commands.Add(new DevConsoleCommand("Reset Permanent Upgrades", "Reset", ResetPermanentUpgrades));
             _commands.Add(new DevConsoleCommand("Show Results Panel (5k/100/20)", "Show", TriggerResultPanelCheat));
             _commands.Add(new DevConsoleCommand("Spawn Lightning Wisp", "Spawn", SpawnLightningWisp));
+            _commands.Add(new DevConsoleCommand("Play Fire Hawk Showcase", "Play", PlayFireHawkShowcase));
         }
 
         private void PopulateConsoleUI()
@@ -310,6 +312,20 @@ namespace Controllers
             {
                 Debug.LogWarning("[DevConsole] UpgradesManager not found. Falling back to direct event.");
                 Events_Wisps.OnChosenWisp?.Invoke("LightningWisp");
+            }
+        }
+
+        /// <summary>
+        /// Closes the Dev Console and previews the Base Tomahawk to Fire Hawk transformation showcase.
+        /// </summary>
+        private void PlayFireHawkShowcase()
+        {
+            SetConsoleActive(false);
+
+            bool played = Events_Upgrades.TryPlayWeaponTransformPreview(WeaponClass.Tomahawk, AfflictionType.Burn);
+            if (!played)
+            {
+                Debug.LogWarning("[DevConsole] Fire Hawk Showcase could not start. Make sure you are in Gameplay (UICanvas loaded) and no showcase is currently playing.");
             }
         }
 

@@ -15,6 +15,19 @@ MonoBehaviour:
   m_GroupName: Tomahawk
   m_GUID: b42cfd22e59f5cd4cae6d2e96bb480fc
   m_SerializeEntries:
+  - m_GUID: 107c679699cf86e4080ce8cbba633a9e
+    m_Address: Assets/FTF/Prefabs/Data_AfflictionUpgrade/Lightning_Tomahawk.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    - TomahawkConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ba143535ec9d0a4e862b7c3372ab15d
+    m_Address: Assets/FTF/Animations/UI/Tomahawk_Transform_Fire.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 31a7e3e5b249e5d499f3e9d9823033af
     m_Address: Assets/FTF/Prefabs/Weapon/Tomahawk.prefab
     m_ReadOnly: 0
@@ -25,6 +38,13 @@ MonoBehaviour:
     m_Address: Assets/FTF/Prefabs/WeaponPrefabs/TomahawkSpawner.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: acebfcc2305e2de4c894bbc6e157cfb9
+    m_Address: Assets/FTF/Prefabs/Data_Transform/Tomahawk_FireTransformConfig.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    - WeaponTransformConfig
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b146130a57fbcf748b697f05bad04b49
     m_Address: Assets/FTF/Prefabs/Data_Upgrade/TomahawkUpgrade.asset
@@ -45,6 +65,12 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - TomahawkConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb7f2f77f43c29945b7741309dece18d
+    m_Address: Assets/FTF/Animations/UI/Fire_ShockwaveRing.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 3f98cc3d43238a947aa6a142a2b489e0, type: 2}

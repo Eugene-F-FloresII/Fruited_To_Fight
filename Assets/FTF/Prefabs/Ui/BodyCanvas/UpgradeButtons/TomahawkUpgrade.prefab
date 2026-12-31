@@ -853,6 +853,7 @@ GameObject:
   - component: {fileID: 8597101850220342146}
   - component: {fileID: 3990035035284818752}
   - component: {fileID: 6184764822214414862}
+  - component: {fileID: 5046933440842319426}
   m_Layer: 0
   m_Name: TomahawkUpgrade
   m_TagString: Untagged
@@ -982,3 +983,32 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &5046933440842319426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9213201429636185041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77f1d7222eaebb844859e3aca44e5842, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.UI.AfflictedWeaponUpgradeCardUI
+  _weaponConfig: {fileID: 11400000, guid: e25e6241b0aceac4c9b816e19d8c1f7b, type: 2}
+  _iconImage: {fileID: 0}
+  _iconRawImage: {fileID: 4058598858722400110}
+  _titleText: {fileID: 2929959150728535013}
+  _visualsList:
+  - AfflictionType: 0
+    IconSprite: {fileID: 0}
+    IconTexture: {fileID: 2800000, guid: add9471328b126844afea70cd683e174, type: 3}
+    TitleText: Upgrade Tomahawk
+  - AfflictionType: 1
+    IconSprite: {fileID: 0}
+    IconTexture: {fileID: 2800000, guid: 8b972bbcb3d228045a818a46a65d9c06, type: 3}
+    TitleText: Upgrade Firehawk
+  - AfflictionType: 4
+    IconSprite: {fileID: 0}
+    IconTexture: {fileID: 2800000, guid: ed257571142be8e47bd7790dd77fe82e, type: 3}
+    TitleText: Upgrade Thunderhawk

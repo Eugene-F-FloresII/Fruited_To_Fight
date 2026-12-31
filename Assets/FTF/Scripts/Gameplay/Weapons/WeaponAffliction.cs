@@ -13,11 +13,37 @@ namespace Gameplay.Weapons
         [SerializeField] private Animator _animator;
 
         [Header("Affliction GameObjects VFXs")]
-        [Tooltip("Index 0: None, 1: Burn, 2: Ice, 3: Weakness")]
+        [Tooltip("Index 0: None, 1: Burn, 2: Ice, 3: Weakness, 4: Lightning")]
         [SerializeField] private List<GameObject> _weaponAfflictions;
         [SerializeField] private GameObject _defaultTrail;
 
         private AfflictionType _activeAffliction = AfflictionType.None;
+        private int _fireLayerIndex = -1;
+        private int _lightningLayerIndex = -1;
+        private bool _layerIndicesCached;
+
+        /// <summary>
+        /// Caches Animator layer indices once on initialization to avoid string lookups on pooled spawns.
+        /// </summary>
+        private void Awake()
+        {
+            EnsureLayerIndicesCached();
+        }
+
+        /// <summary>
+        /// Lazily caches Animator layer indices so OnEnable calls on freshly instantiated clones never read -1.
+        /// </summary>
+        private void EnsureLayerIndicesCached()
+        {
+            if (_layerIndicesCached || _animator == null)
+            {
+                return;
+            }
+
+            _fireLayerIndex = _animator.GetLayerIndex("Fire Affliction");
+            _lightningLayerIndex = _animator.GetLayerIndex("Lightning Affliction");
+            _layerIndicesCached = true;
+        }
 
         /// <summary>
         /// Sets the Animator layer weight for the specified affliction type.
@@ -32,32 +58,32 @@ namespace Gameplay.Weapons
                 return;
             }
 
-            string layerName = afflictionType switch
+            if (afflictionType == AfflictionType.None)
             {
-                AfflictionType.None => "No Affliction",
-                AfflictionType.Burn => "Fire Affliction",
-                _ => null
+                return;
+            }
+
+            EnsureLayerIndicesCached();
+
+            int layerIndex = afflictionType switch
+            {
+                AfflictionType.Burn => _fireLayerIndex,
+                AfflictionType.Lightning => _lightningLayerIndex,
+                _ => -2
             };
 
-            if (layerName == null)
-            {
-                Debug.LogWarning($"[WeaponAffliction] No layer mapping for {afflictionType}", this);
-                return;
-            }
-
-            if (layerName == "No Affliction")
+            if (layerIndex == -2)
             {
                 return;
             }
 
-            int layerIndex = _animator.GetLayerIndex(layerName);
             if (layerIndex > 0)
             {
                 _animator.SetLayerWeight(layerIndex, weight);
             }
             else
             {
-                Debug.LogError($"[WeaponAffliction] Layer '{layerName}' not found or is base layer (index: {layerIndex}) on {gameObject.name}", this);
+                Debug.LogError($"[WeaponAffliction] Layer for '{afflictionType}' not found or is base layer (index: {layerIndex}) on {gameObject.name}", this);
             }
         }
 
@@ -78,6 +104,7 @@ namespace Gameplay.Weapons
                 AfflictionType.Burn => _weaponAfflictions.Count > 1 ? _weaponAfflictions[1] : null,
                 AfflictionType.Ice => _weaponAfflictions.Count > 2 ? _weaponAfflictions[2] : null,
                 AfflictionType.Weakness => _weaponAfflictions.Count > 3 ? _weaponAfflictions[3] : null,
+                AfflictionType.Lightning => _weaponAfflictions.Count > 4 ? _weaponAfflictions[4] : null,
                 _ => null
             };
         }
@@ -143,10 +170,17 @@ namespace Gameplay.Weapons
         }
 
         /// <summary>
-        /// Disables all affliction VFX GameObjects and resets non-base Animator layer weights to zero.
+        /// Disables all affliction VFX GameObjects, resets active affliction state and default trail, and zeroes non-base Animator layers.
         /// </summary>
         public void DisableAllVisuals()
         {
+            _activeAffliction = AfflictionType.None;
+
+            if (_defaultTrail != null)
+            {
+                _defaultTrail.SetActive(false);
+            }
+
             if (_weaponAfflictions != null)
             {
                 foreach (GameObject visual in _weaponAfflictions)

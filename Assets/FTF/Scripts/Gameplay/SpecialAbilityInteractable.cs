@@ -40,8 +40,7 @@ namespace Gameplay
         public void InitializeWeaponConfig(WeaponConfig weaponConfig)
         {
             _weaponConfig = weaponConfig;
-
-            _cooldown = _weaponConfig.AbilityCooldown;
+            _cooldown = _weaponConfig != null ? _weaponConfig.AbilityCooldown : 0f;
         }
 
         /// <summary>

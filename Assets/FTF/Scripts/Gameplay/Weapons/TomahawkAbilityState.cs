@@ -2,115 +2,554 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Collection;
-using Controllers;
 using Cysharp.Threading.Tasks;
 using Data;
 using NaughtyAttributes;
+using Shared.Enums;
+using Shared.Events;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.AddressableAssets;
+using UnityEngine.Pool;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Gameplay.Weapons
 {
+    /// <summary>
+    /// Executes the Tomahawk and Fire Hawk Special Abilities using Addressables-backed ObjectPools,
+    /// spiral out-and-in orbit physics, safe hero-clearance dismissal, and elemental VFX routing.
+    /// </summary>
     public class TomahawkAbilityState : WeaponAbilityState
     {
-        [Header("Spin Settings")] 
-        [SerializeField] private float _projectileScale = 2f;
-        [SerializeField] private Transform _target;
-
-        private float SpinRadius => _weaponConfig != null ? _weaponConfig.AbilityRadius : 2.5f;
+        private float TargetRadius => _weaponConfig != null ? Mathf.Max(_minOrbitRadius, _weaponConfig.AbilityRadius) : 6f;
         private float SpinSpeed => _weaponConfig != null ? _weaponConfig.AbilitySpeed : 300f;
-        private int ProjectileCount => _weaponConfig != null ? _weaponConfig.AbilitySpawnCount : 4;
+        private int ProjectileCount => _weaponConfig != null ? _weaponConfig.AbilitySpawnCount : 7;
 
-        private readonly List<GameObject> _activeProjectiles = new List<GameObject>();
+        [Header("Addressables Special Prefabs")]
+        [SerializeField] private AssetReferenceGameObject _baseSpecialPrefabRef;
+        [SerializeField] private AssetReferenceGameObject _fireSpecialPrefabRef;
 
+        [Header("Orbit Settings")]
+        [SerializeField] private Transform _target;
+        [SerializeField] private float _projectileScale = 1f;
+        [SerializeField] private float _minOrbitRadius = 1.6f;
+        [SerializeField] private float _spiralOutDuration = 0.75f;
+        [SerializeField] private float _spiralInDuration = 0.75f;
+
+        [Header("Audio")]
+        [SerializeField] private AudioClip _summonSFX;
+        [SerializeField] private AudioClip _apexPulseSFX;
+
+        private readonly List<TomahawkSpecialProjectile> _activeProjectilesList = new List<TomahawkSpecialProjectile>();
+        private readonly Dictionary<TomahawkSpecialProjectile, ObjectPool<TomahawkSpecialProjectile>> _projectileOwnersDict =
+            new Dictionary<TomahawkSpecialProjectile, ObjectPool<TomahawkSpecialProjectile>>();
+        private readonly Dictionary<TomahawkSpecialProjectile, float> _projectileAngleOffsetsDict =
+            new Dictionary<TomahawkSpecialProjectile, float>();
+
+        private AsyncOperationHandle<GameObject> _baseTemplateHandle;
+        private AsyncOperationHandle<GameObject> _fireTemplateHandle;
+        private ObjectPool<TomahawkSpecialProjectile> _basePool;
+        private ObjectPool<TomahawkSpecialProjectile> _firePool;
+        private Transform _poolParent;
+        private bool _isExecuting;
+
+        /// <summary>
+        /// Registers this ability state and creates its world-space pool container.
+        /// </summary>
         private void Awake()
         {
             ServiceLocator.Register(this);
+            GameObject poolContainer = new GameObject("TomahawkSpecial_Pool");
+            _poolParent = poolContainer.transform;
         }
 
+        /// <summary>
+        /// Cancels active loops and returns detached world-space projectiles when disabled.
+        /// </summary>
+        private void OnDisable()
+        {
+            CancelAbilityAndCooldown();
+            ForceReturnAllActiveOP();
+        }
+
+        /// <summary>
+        /// Cancels active loops, releases pooled instances and Addressables handles, and unregisters from ServiceLocator.
+        /// </summary>
         private void OnDestroy()
         {
-            ServiceLocator.Unregister<TomahawkAbilityState>();
-            
-            _abilityCts?.Cancel();
-            _abilityCts?.Dispose();
-            _abilityCts = null;
+            if (ServiceLocator.TryGet<TomahawkAbilityState>() == this)
+            {
+                ServiceLocator.Unregister<TomahawkAbilityState>();
+            }
 
-            _cooldownCts?.Cancel();
-            _cooldownCts?.Dispose();
-            _cooldownCts = null;
+            CancelAbilityAndCooldown();
+            ForceReturnAllActiveOP();
+            ReleasePoolsOPAddress();
 
-            CleanupProjectiles();
+            if (_poolParent != null)
+            {
+                Destroy(_poolParent.gameObject);
+                _poolParent = null;
+            }
         }
-        
+
+        /// <summary>
+        /// Resolves the active affliction on the configured Tomahawk, defaulting to None.
+        /// </summary>
+        private AfflictionType GetActiveAfflictionType()
+        {
+            if (_weaponConfig == null || _weaponConfig.Afflictions == null || _weaponConfig.Afflictions.Count == 0)
+            {
+                return AfflictionType.None;
+            }
+
+            AfflictionConfig activeAffliction = _weaponConfig.Afflictions[0];
+            return activeAffliction != null ? activeAffliction.Type : AfflictionType.None;
+        }
+
+        /// <summary>
+        /// Loads the requested Special projectile template via Addressables and initializes its ObjectPool.
+        /// </summary>
+        /// <param name="useFireVariant">True for FireHawkSpecialProjectile; false for Base/Lightning TomahawkSpecialProjectile.</param>
+        /// <param name="token">Cancellation token for the current activation.</param>
+        private async UniTask<ObjectPool<TomahawkSpecialProjectile>> GetOrCreatePoolAsyncOPAddress(bool useFireVariant, CancellationToken token)
+        {
+            if (useFireVariant && _firePool != null)
+            {
+                return _firePool;
+            }
+
+            if (!useFireVariant && _basePool != null)
+            {
+                return _basePool;
+            }
+
+            AssetReferenceGameObject prefabRef = useFireVariant ? _fireSpecialPrefabRef : _baseSpecialPrefabRef;
+            if (prefabRef == null || !prefabRef.RuntimeKeyIsValid())
+            {
+                Debug.LogError($"[TomahawkAbilityState] Missing {(useFireVariant ? "Fire" : "Base")} Special prefab AssetReference.", this);
+                return null;
+            }
+
+            AsyncOperationHandle<GameObject> handle = prefabRef.LoadAssetAsync<GameObject>();
+            GameObject templatePrefab;
+
+            try
+            {
+                templatePrefab = await handle.ToUniTask(cancellationToken: token);
+            }
+            catch (OperationCanceledException)
+            {
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+                throw;
+            }
+            catch (Exception exception)
+            {
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+                Debug.LogException(exception, this);
+                return null;
+            }
+
+            if (handle.Status != AsyncOperationStatus.Succeeded || templatePrefab == null)
+            {
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+                Debug.LogError($"[TomahawkAbilityState] Failed to load {(useFireVariant ? "Fire" : "Base")} Special prefab.", this);
+                return null;
+            }
+
+            if (!templatePrefab.TryGetComponent(out TomahawkSpecialProjectile templateProjectile))
+            {
+                Addressables.Release(handle);
+                Debug.LogError($"[TomahawkAbilityState] Loaded prefab '{templatePrefab.name}' lacks TomahawkSpecialProjectile.", this);
+                return null;
+            }
+
+            ObjectPool<TomahawkSpecialProjectile> pool = new ObjectPool<TomahawkSpecialProjectile>(
+                createFunc: () =>
+                {
+                    TomahawkSpecialProjectile instance = Instantiate(templateProjectile, _poolParent);
+                    instance.gameObject.SetActive(false);
+                    return instance;
+                },
+                actionOnGet: projectile =>
+                {
+                    if (projectile != null)
+                    {
+                        projectile.transform.localScale = Vector3.one * _projectileScale;
+                    }
+                },
+                actionOnRelease: projectile =>
+                {
+                    if (projectile != null)
+                    {
+                        projectile.ForceResetOP();
+                        projectile.gameObject.SetActive(false);
+                    }
+                },
+                actionOnDestroy: projectile =>
+                {
+                    if (projectile != null)
+                    {
+                        Destroy(projectile.gameObject);
+                    }
+                },
+                collectionCheck: false,
+                defaultCapacity: Mathf.Max(4, ProjectileCount),
+                maxSize: Mathf.Max(16, ProjectileCount * 2));
+
+            if (useFireVariant)
+            {
+                _fireTemplateHandle = handle;
+                _firePool = pool;
+            }
+            else
+            {
+                _baseTemplateHandle = handle;
+                _basePool = pool;
+            }
+
+            return pool;
+        }
+
+        /// <summary>
+        /// Computes an orbit world position from a center point, angle in degrees, and radius.
+        /// </summary>
+        private Vector3 CalculateOrbitPosition(Vector3 center, float angleDegrees, float radius)
+        {
+            float angleRad = angleDegrees * Mathf.Deg2Rad;
+            return center + new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad), 0f) * radius;
+        }
+
+        /// <summary>
+        /// Updates orbiting projectile world positions around the player target using fixed per-projectile angle offsets.
+        /// </summary>
+        /// <param name="baseAngle">Current base orbit angle in degrees.</param>
+        /// <param name="radius">Current orbit radius in world units.</param>
+        private void UpdateProjectilesPosition(float baseAngle, float radius)
+        {
+            int count = _activeProjectilesList.Count;
+            if (count == 0 || _target == null)
+            {
+                return;
+            }
+
+            Vector3 center = _target.position;
+            for (int projectileIndex = 0; projectileIndex < count; projectileIndex++)
+            {
+                TomahawkSpecialProjectile projectile = _activeProjectilesList[projectileIndex];
+                if (projectile == null)
+                {
+                    continue;
+                }
+
+                float angleOffset = _projectileAngleOffsetsDict.TryGetValue(projectile, out float storedOffset)
+                    ? storedOffset
+                    : 0f;
+                projectile.transform.position = CalculateOrbitPosition(center, baseAngle + angleOffset, radius);
+                projectile.transform.rotation = Quaternion.identity;
+            }
+        }
+
+        /// <summary>
+        /// Returns a single dismissed projectile back to its owning ObjectPool without shifting siblings' angles.
+        /// </summary>
+        /// <param name="projectile">Projectile whose Dismiss animation completed.</param>
+        private void ReturnProjectileToPoolOP(TomahawkSpecialProjectile projectile)
+        {
+            if (projectile == null)
+            {
+                return;
+            }
+
+            _activeProjectilesList.Remove(projectile);
+            _projectileAngleOffsetsDict.Remove(projectile);
+
+            if (_projectileOwnersDict.TryGetValue(projectile, out ObjectPool<TomahawkSpecialProjectile> owningPool))
+            {
+                _projectileOwnersDict.Remove(projectile);
+                owningPool?.Release(projectile);
+            }
+            else
+            {
+                projectile.ForceResetOP();
+                projectile.gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>
+        /// Immediately forces all active projectiles back to their owning pools.
+        /// </summary>
+        private void ForceReturnAllActiveOP()
+        {
+            for (int projectileIndex = _activeProjectilesList.Count - 1; projectileIndex >= 0; projectileIndex--)
+            {
+                TomahawkSpecialProjectile projectile = _activeProjectilesList[projectileIndex];
+                if (projectile != null)
+                {
+                    ReturnProjectileToPoolOP(projectile);
+                }
+            }
+
+            _activeProjectilesList.Clear();
+            _projectileOwnersDict.Clear();
+            _projectileAngleOffsetsDict.Clear();
+        }
+
+        /// <summary>
+        /// Clears both ObjectPools and releases their Addressables template handles.
+        /// </summary>
+        private void ReleasePoolsOPAddress()
+        {
+            _basePool?.Clear();
+            _basePool = null;
+
+            _firePool?.Clear();
+            _firePool = null;
+
+            if (_baseTemplateHandle.IsValid())
+            {
+                Addressables.Release(_baseTemplateHandle);
+                _baseTemplateHandle = default;
+            }
+
+            if (_fireTemplateHandle.IsValid())
+            {
+                Addressables.Release(_fireTemplateHandle);
+                _fireTemplateHandle = default;
+            }
+        }
+
+        /// <summary>
+        /// Cancels and disposes active ability and cooldown CancellationTokenSources.
+        /// </summary>
+        private void CancelAbilityAndCooldown()
+        {
+            if (_abilityCts != null)
+            {
+                CancellationTokenSource activeAbilityCts = _abilityCts;
+                _abilityCts = null;
+                activeAbilityCts.Cancel();
+                activeAbilityCts.Dispose();
+            }
+
+            if (_cooldownCts != null)
+            {
+                CancellationTokenSource activeCooldownCts = _cooldownCts;
+                _cooldownCts = null;
+                activeCooldownCts.Cancel();
+                activeCooldownCts.Dispose();
+            }
+        }
+
+        /// <summary>
+        /// Plays a one-shot SFX clip via Events_Sound if assigned.
+        /// </summary>
+        /// <param name="clip">Audio clip to play.</param>
+        /// <param name="volume">Playback volume multiplier.</param>
+        private void PlaySFX(AudioClip clip, float volume)
+        {
+            if (clip != null)
+            {
+                Events_Sound.PlaySoundWithVolume?.Invoke(clip, volume);
+            }
+        }
+
+        /// <summary>
+        /// Triggers the Tomahawk or Fire Hawk special ability sequence.
+        /// </summary>
         [Button("Test Weapon Ability")]
         public override void UseWeaponAbility()
         {
             if (_weaponConfig == null)
             {
-                Debug.LogError("WeaponConfig is NULL on TomahawkAbilityState!", this);
+                Debug.LogError("[TomahawkAbilityState] WeaponConfig is NULL!", this);
                 return;
             }
 
-            Debug.Log($"[TomahawkAbility] Triggered! Duration: {_weaponConfig.AbilityDuration}, Target: {(_target != null ? _target.name : "NULL")}", this);
-            
-            _abilityCts?.Cancel();
-            _abilityCts?.Dispose();
-            _abilityCts = new CancellationTokenSource();
-            
+            if (_isExecuting)
+            {
+                return;
+            }
+
+            if (_abilityCts != null)
+            {
+                CancellationTokenSource previousCts = _abilityCts;
+                _abilityCts = null;
+                previousCts.Cancel();
+                previousCts.Dispose();
+            }
+
+            _abilityCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
             UseWeaponAbilityAsync(_abilityCts.Token).Forget();
         }
 
+        /// <summary>
+        /// Runs the 4-phase spiral orbit sequence: Summon (outward) -> Vortex Hold (ApexPulse at peak) -> Spiral In -> Dismiss.
+        /// </summary>
+        /// <param name="token">Cancellation token for this execution.</param>
         public override async UniTask UseWeaponAbilityAsync(CancellationToken token)
         {
+            if (_isExecuting)
+            {
+                return;
+            }
+
+            _isExecuting = true;
+
             try
             {
-                Debug.Log("[TomahawkAbility] Starting Async Task", this);
-                SpawnProjectiles();
+                AfflictionType activeAffliction = GetActiveAfflictionType();
+                bool useFireVariant = activeAffliction == AfflictionType.Burn;
 
-                float duration = _weaponConfig.AbilityDuration;
-                float startTime = Time.time;
-                float currentAngle = 0f;
+                ObjectPool<TomahawkSpecialProjectile> pool = await GetOrCreatePoolAsyncOPAddress(useFireVariant, token);
+                if (pool == null)
+                {
+                    return;
+                }
 
                 if (_target == null)
                 {
-                    Debug.LogWarning("[TomahawkAbility] Target is NULL, ability will not move!", this);
+                    Debug.LogWarning("[TomahawkAbilityState] Target transform is NULL; cannot spawn Special axes.", this);
+                    return;
                 }
 
-                while (Time.time - startTime < duration && !token.IsCancellationRequested)
+                ForceReturnAllActiveOP();
+
+                int spawnCount = Mathf.Max(1, ProjectileCount);
+                float angleStep = 360f / spawnCount;
+                float damageMultiplier = Mathf.Max(1f, _percentageIncrease);
+                Vector3 spawnCenter = _target.position;
+
+                for (int projectileIndex = 0; projectileIndex < spawnCount; projectileIndex++)
                 {
-                    if (_target == null) break;
+                    TomahawkSpecialProjectile projectile = pool.Get();
+                    if (projectile == null)
+                    {
+                        continue;
+                    }
+
+                    float angleOffset = projectileIndex * angleStep;
+                    Vector3 initialPosition = CalculateOrbitPosition(spawnCenter, angleOffset, _minOrbitRadius);
+
+                    _activeProjectilesList.Add(projectile);
+                    _projectileOwnersDict[projectile] = pool;
+                    _projectileAngleOffsetsDict[projectile] = angleOffset;
+                    projectile.ActivateOP(initialPosition, _weaponConfig, damageMultiplier, activeAffliction, ReturnProjectileToPoolOP);
+                }
+
+                PlaySFX(_summonSFX, 0.85f);
+
+                float duration = Mathf.Max(1f, _weaponConfig.AbilityDuration);
+                float outerRadius = TargetRadius;
+                float spiralOut = Mathf.Clamp(_spiralOutDuration, 0.25f, duration * 0.4f);
+                float spiralIn = Mathf.Clamp(_spiralInDuration, 0.25f, duration * 0.4f);
+                float startTime = Time.time;
+                float currentAngle = 0f;
+                bool triggeredApexPulse = false;
+
+                while (!token.IsCancellationRequested && _target != null)
+                {
+                    float elapsed = Time.time - startTime;
+                    if (elapsed >= duration)
+                    {
+                        break;
+                    }
+
+                    float currentRadius;
+                    if (elapsed < spiralOut)
+                    {
+                        float progress = Mathf.Clamp01(elapsed / spiralOut);
+                        float eased = 1f - (1f - progress) * (1f - progress);
+                        currentRadius = Mathf.Lerp(_minOrbitRadius, outerRadius, eased);
+                    }
+                    else if (elapsed > duration - spiralIn)
+                    {
+                        float progress = Mathf.Clamp01((elapsed - (duration - spiralIn)) / spiralIn);
+                        float eased = progress * progress;
+                        currentRadius = Mathf.Lerp(outerRadius, _minOrbitRadius, eased);
+                    }
+                    else
+                    {
+                        currentRadius = outerRadius;
+                    }
+
+                    if (!triggeredApexPulse && elapsed >= spiralOut)
+                    {
+                        triggeredApexPulse = true;
+                        PlaySFX(_apexPulseSFX, 0.9f);
+                        for (int projectileIndex = 0; projectileIndex < _activeProjectilesList.Count; projectileIndex++)
+                        {
+                            _activeProjectilesList[projectileIndex]?.TriggerApexPulse();
+                        }
+                    }
 
                     currentAngle += SpinSpeed * Time.deltaTime;
-                    UpdateProjectilesPosition(currentAngle);
-
+                    UpdateProjectilesPosition(currentAngle, currentRadius);
                     await UniTask.Yield(PlayerLoopTiming.Update, token);
                 }
-                
-                Debug.Log("[TomahawkAbility] Ability loop finished", this);
+
+                // dismiss cleanly at safe hero-clearance radius
+                for (int projectileIndex = _activeProjectilesList.Count - 1; projectileIndex >= 0; projectileIndex--)
+                {
+                    _activeProjectilesList[projectileIndex]?.TriggerDismiss();
+                }
+
+                float dismissWaitStart = Time.time;
+                while (_activeProjectilesList.Count > 0 && Time.time - dismissWaitStart < TomahawkSpecialProjectile.DismissFallbackDuration && !token.IsCancellationRequested)
+                {
+                    currentAngle += (SpinSpeed * 0.5f) * Time.deltaTime;
+                    UpdateProjectilesPosition(currentAngle, _minOrbitRadius);
+                    await UniTask.Yield(PlayerLoopTiming.Update, token);
+                }
             }
             catch (OperationCanceledException)
             {
-                Debug.Log("[TomahawkAbility] Ability cancelled", this);
             }
-            catch (Exception ex)
+            catch (Exception exception)
             {
-                Debug.LogException(ex);
+                Debug.LogException(exception, this);
             }
             finally
             {
-                CleanupProjectiles();
-                
-                if (this != null)
+                ForceReturnAllActiveOP();
+                _isExecuting = false;
+
+                if (_abilityCts != null)
                 {
-                    _cooldownCts?.Cancel();
-                    _cooldownCts?.Dispose();
-                    _cooldownCts = new CancellationTokenSource();
+                    CancellationTokenSource finishedAbilityCts = _abilityCts;
+                    _abilityCts = null;
+                    finishedAbilityCts.Cancel();
+                    finishedAbilityCts.Dispose();
+                }
+
+                if (this != null && isActiveAndEnabled && _weaponConfig != null)
+                {
+                    if (_cooldownCts != null)
+                    {
+                        CancellationTokenSource previousCooldownCts = _cooldownCts;
+                        _cooldownCts = null;
+                        previousCooldownCts.Cancel();
+                        previousCooldownCts.Dispose();
+                    }
+
+                    _cooldownCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
                     WeaponAbilityCooldown(_cooldownCts.Token).Forget();
                 }
             }
         }
 
+        /// <summary>
+        /// Waits out the configured ability cooldown duration.
+        /// </summary>
+        /// <param name="token">Cancellation token for the cooldown task.</param>
         public override async UniTask WeaponAbilityCooldown(CancellationToken token)
         {
             try
@@ -122,109 +561,13 @@ namespace Gameplay.Weapons
             }
         }
 
-        private void SpawnProjectiles()
-        {
-            CleanupProjectiles();
-
-            int count = ProjectileCount;
-            for (int projectileIndex = 0; projectileIndex < count; projectileIndex++)
-            {
-                GameObject projectile = Instantiate(_weaponConfig.WeaponPrefab);
-                projectile.transform.localScale = Vector3.one * _projectileScale;
-                
-                // Disable original ProjectileWeapon to stop its autonomous movement/despawn
-                if (projectile.TryGetComponent(out ProjectileWeapon weapon))
-                {
-                    weapon.enabled = false;
-                    
-                    // Add a simple damage handler that uses the weapon's stats
-                    var damageHandler = projectile.AddComponent<TomahawkAbilityDamageHandler>();
-                    damageHandler.Initialize(_weaponConfig, weapon, _percentageIncrease);
-                }
-
-                if (projectile.TryGetComponent(out Rigidbody2D rb))
-                {
-                    rb.bodyType = RigidbodyType2D.Kinematic;
-                    rb.simulated = true; 
-                }
-
-                _activeProjectiles.Add(projectile);
-            }
-        }
-
-        private void UpdateProjectilesPosition(float baseAngle)
-        {
-            int count = _activeProjectiles.Count;
-            if (count == 0) return;
-
-            float angleStep = 360f / count;
-            for (int projectileIndex = 0; projectileIndex < count; projectileIndex++)
-            {
-                if (_activeProjectiles[projectileIndex] == null) continue;
-
-                float angle = (baseAngle + (projectileIndex * angleStep)) * Mathf.Deg2Rad;
-                Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * SpinRadius;
-                _activeProjectiles[projectileIndex].transform.position = _target.position + offset;
-                
-                // Rotate to face the direction of rotation (tangent)
-                float rotationAngle = (baseAngle + (projectileIndex * angleStep) + 90f);
-                _activeProjectiles[projectileIndex].transform.rotation = Quaternion.Euler(0, 0, rotationAngle);
-            }
-        }
-
-        private void CleanupProjectiles()
-        {
-            foreach (var proj in _activeProjectiles)
-            {
-                if (proj != null)
-                {
-                    Destroy(proj);
-                }
-            }
-            _activeProjectiles.Clear();
-        }
-
         /// <summary>
-        /// Initializes the Tomahawk special ability with the target transform.
+        /// Initializes the orbit target transform (player).
         /// </summary>
-        /// <param name="target">The target transform (e.g. player) around which the axes spin.</param>
+        /// <param name="target">Transform around which the Special axes orbit.</param>
         public override void Initialize(Transform target)
         {
             _target = target;
-        }
-    }
-
-    /// <summary>
-    /// Simple helper to handle damage for ability projectiles without the autonomous movement of ProjectileWeapon.
-    /// </summary>
-    public class TomahawkAbilityDamageHandler : MonoBehaviour
-    {
-        private WeaponConfig _config;
-        private ProjectileWeapon _weapon;
-        private float _percentageIncrease;
-
-        public void Initialize(WeaponConfig config, ProjectileWeapon weapon, float percentage)
-        {
-            _config = config;
-            _weapon = weapon;
-            _percentageIncrease = percentage;
-        }
-
-        private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (other.TryGetComponent(out EnemyController enemy))
-            {
-                if (_config.Afflictions != null)
-                {
-                    foreach (var affliction in _config.Afflictions)
-                    {
-                        enemy.ApplyAffliction(affliction);
-                    }
-                }
-
-                var damage = _config.WeaponDamage * _percentageIncrease;
-                enemy.TakeDamage(damage, _weapon);
-            }
         }
     }
 }

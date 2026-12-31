@@ -138,20 +138,6 @@ MonoBehaviour:
   - AfflictionType: 0
     Sprites:
     - {fileID: 21300000, guid: 5d454cdcbce646d478471ddb13c85c17, type: 3}
-  - AfflictionType: 1
-    Sprites:
-    - {fileID: -7901013648786372211, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: 1364984460315552438, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: 3788320775081287846, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: -1638375355193897551, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: 8767581148423785502, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: -601737483562569172, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: 7111772171177110528, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: -1004701910845632393, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: -2794866651177687145, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: 1461440598957669683, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: 4764455480219675323, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-    - {fileID: 3036563875000200146, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
   _fps: 12
 --- !u!95 &1773455775612140289
 Animator:

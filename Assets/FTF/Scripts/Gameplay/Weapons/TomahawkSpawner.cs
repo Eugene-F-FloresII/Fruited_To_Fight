@@ -25,6 +25,13 @@ namespace Gameplay.Weapons
         private static readonly int _attackSpeedParamHash = Animator.StringToHash("AttackSpeed");
         private static readonly int _attackStateHash = Animator.StringToHash("Tomahawk_Attack");
         private static readonly int _idleStateHash = Animator.StringToHash("Tomahawk_Idle");
+        private static readonly int _fireAttackStateHash = Animator.StringToHash("FireHawk_v1_Attack");
+        private static readonly int _fireIdleStateHash = Animator.StringToHash("FireHawk_v1_Idle");
+        private static readonly int _thunderAttackStateHash = Animator.StringToHash("ThunderHawk_v1_Attack");
+        private static readonly int _thunderIdleStateHash = Animator.StringToHash("ThunderHawk_v1_Idle");
+
+        private int _activeIdleStateHash = _idleStateHash;
+        private int _activeAttackStateHash = _attackStateHash;
 
         /// <summary>
         /// Cancels any in-flight attack wind-up when this spawner is disabled.
@@ -77,7 +84,7 @@ namespace Gameplay.Weapons
                         float projectileSpeed = _weaponConfig != null ? _weaponConfig.WeaponSpeed : 10f;
                         projectileBody.linearVelocity = direction * projectileSpeed;
 
-                        if (!playedVolleySound)
+                        if (!playedVolleySound && _audioClip != null)
                         {
                             Events_Sound.PlaySound?.Invoke(_audioClip);
                             playedVolleySound = true;
@@ -93,7 +100,36 @@ namespace Gameplay.Weapons
         }
 
         /// <summary>
-        /// Resets the spawner Animator cleanly back to Tomahawk_Idle at natural playback speed.
+        /// Resolves native Animator Idle and Attack state hashes for supported Tomahawk evolutions.
+        /// </summary>
+        /// <param name="afflictionType">Active affliction type on the weapon.</param>
+        /// <param name="idleStateHash">Resolved Idle state hash.</param>
+        /// <param name="attackStateHash">Resolved Attack state hash.</param>
+        private bool TryResolveAnimatorStates(AfflictionType afflictionType, out int idleStateHash, out int attackStateHash)
+        {
+            switch (afflictionType)
+            {
+                case AfflictionType.None:
+                    idleStateHash = _idleStateHash;
+                    attackStateHash = _attackStateHash;
+                    return true;
+                case AfflictionType.Burn:
+                    idleStateHash = _fireIdleStateHash;
+                    attackStateHash = _fireAttackStateHash;
+                    return true;
+                case AfflictionType.Lightning:
+                    idleStateHash = _thunderIdleStateHash;
+                    attackStateHash = _thunderAttackStateHash;
+                    return true;
+                default:
+                    idleStateHash = _idleStateHash;
+                    attackStateHash = _attackStateHash;
+                    return false;
+            }
+        }
+
+        /// <summary>
+        /// Resets the spawner Animator cleanly back to the active evolution's Idle state at natural playback speed.
         /// </summary>
         private void ResetAnimatorToIdle()
         {
@@ -103,7 +139,7 @@ namespace Gameplay.Weapons
             }
 
             _spawnerAnimator.SetFloat(_attackSpeedParamHash, 1f);
-            _spawnerAnimator.Play(_idleStateHash, 0, 0f);
+            _spawnerAnimator.Play(_activeIdleStateHash, 0, 0f);
         }
 
         /// <summary>
@@ -138,7 +174,7 @@ namespace Gameplay.Weapons
                         Vector2 fallbackTargetPosition = initialTarget.transform.position;
 
                         _spawnerAnimator.SetFloat(_attackSpeedParamHash, animationSpeed);
-                        _spawnerAnimator.Play(_attackStateHash, 0, 0f);
+                        _spawnerAnimator.Play(_activeAttackStateHash, 0, 0f);
 
                         await UniTask.Delay(TimeSpan.FromSeconds(scaledLaunchDelay), cancellationToken: token);
 
@@ -177,8 +213,8 @@ namespace Gameplay.Weapons
         }
 
         /// <summary>
-        /// Routes Base Tomahawk (and unmapped afflictions) to the v3 Animator
-        /// and mapped elemental afflictions to WeaponAfflictionSprite.
+        /// Routes Base Tomahawk, Fire Hawk, and Thunder Hawk (plus unmapped afflictions) to the native Animator
+        /// and falls back to WeaponAfflictionSprite only for explicitly mapped non-Animator elements.
         /// </summary>
         public override void RefreshAfflictionVisuals()
         {
@@ -191,12 +227,16 @@ namespace Gameplay.Weapons
                 ? _weaponConfig.Afflictions[0].Type
                 : AfflictionType.None;
 
-            bool useSpawnerAnimator = currentAffliction == AfflictionType.None
+            bool hasAnimatorState = TryResolveAnimatorStates(currentAffliction, out int idleStateHash, out int attackStateHash);
+            bool useSpawnerAnimator = hasAnimatorState
                 || _weaponAfflictionSprite == null
                 || !_weaponAfflictionSprite.HasSpritesFor(currentAffliction);
 
             if (useSpawnerAnimator)
             {
+                _activeIdleStateHash = hasAnimatorState ? idleStateHash : _idleStateHash;
+                _activeAttackStateHash = hasAnimatorState ? attackStateHash : _attackStateHash;
+
                 if (_weaponAfflictionSprite != null)
                 {
                     _weaponAfflictionSprite.StopAnimation();
@@ -210,7 +250,7 @@ namespace Gameplay.Weapons
 
                 if (_weaponAffliction != null)
                 {
-                    _weaponAffliction.ToggleVisual(AfflictionType.None, true);
+                    _weaponAffliction.ToggleVisual(currentAffliction, true);
                 }
 
                 return;

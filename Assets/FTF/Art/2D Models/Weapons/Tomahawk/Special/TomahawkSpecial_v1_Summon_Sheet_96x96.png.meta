@@ -79,7 +79,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -93,7 +93,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -117,7 +117,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -143,11 +143,11 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -171,19 +171,19 @@ TextureImporter:
       name: TomahawkSpecial_v1_Summon_Sheet_96x96_0
       rect:
         serializedVersion: 2
-        x: 118
-        y: 70
-        width: 51
-        height: 23
+        x: 0
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 80064df6a1f57ee40800000000000000
+      spriteID: 1d48b34446500f54d801c70915e6ff36
       internalID: 5685617621728518152
       vertices: []
       indices: 
@@ -193,19 +193,19 @@ TextureImporter:
       name: TomahawkSpecial_v1_Summon_Sheet_96x96_1
       rect:
         serializedVersion: 2
-        x: 333
-        y: 20
-        width: 42
-        height: 66
+        x: 96
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b203be2c3dfec8b40800000000000000
+      spriteID: c469fa81e3bf8a74d99f25a51150af4d
       internalID: 5443989742371418155
       vertices: []
       indices: 
@@ -215,19 +215,19 @@ TextureImporter:
       name: TomahawkSpecial_v1_Summon_Sheet_96x96_2
       rect:
         serializedVersion: 2
-        x: 342
-        y: 85
-        width: 7
-        height: 7
+        x: 192
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ab6f59b100dc081f0800000000000000
+      spriteID: 4afb7e1693cf3464981c28c90e8caa19
       internalID: -1044609713203448134
       vertices: []
       indices: 
@@ -237,262 +237,20 @@ TextureImporter:
       name: TomahawkSpecial_v1_Summon_Sheet_96x96_3
       rect:
         serializedVersion: 2
-        x: 31
-        y: 70
-        width: 9
-        height: 9
+        x: 288
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2968e18a878babb00800000000000000
+      spriteID: f6771bd7af1bfa742b1c87e2f5b6f340
       internalID: 845190708441548434
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_4
-      rect:
-        serializedVersion: 2
-        x: 34
-        y: 47
-        width: 25
-        height: 33
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7cf9abb0e229c7730800000000000000
-      internalID: 3998231295661088711
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_5
-      rect:
-        serializedVersion: 2
-        x: 118
-        y: 21
-        width: 51
-        height: 54
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 568b314a036a65560800000000000000
-      internalID: 7302206573669234789
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_6
-      rect:
-        serializedVersion: 2
-        x: 212
-        y: 68
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 016651d43a63a2ee0800000000000000
-      internalID: -1285154668660038128
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_7
-      rect:
-        serializedVersion: 2
-        x: 219
-        y: 21
-        width: 48
-        height: 54
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8b487ee4e9ab3a590800000000000000
-      internalID: -7664076951763057480
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_8
-      rect:
-        serializedVersion: 2
-        x: 296
-        y: 10
-        width: 42
-        height: 66
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1b6e7df622cce6b90800000000000000
-      internalID: -7246630302115174735
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_9
-      rect:
-        serializedVersion: 2
-        x: 308
-        y: 24
-        width: 44
-        height: 55
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c9d2d339a0a931df0800000000000000
-      internalID: -210655387345670756
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_10
-      rect:
-        serializedVersion: 2
-        x: 114
-        y: 60
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dbb83846891aa2b70800000000000000
-      internalID: 8875083691580427197
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_11
-      rect:
-        serializedVersion: 2
-        x: 166
-        y: 60
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b55bcbae7d3179b90800000000000000
-      internalID: -7235292458270280357
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_12
-      rect:
-        serializedVersion: 2
-        x: 54
-        y: 49
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 94440c7161b123e10800000000000000
-      internalID: 2175831351675077705
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_13
-      rect:
-        serializedVersion: 2
-        x: 260
-        y: 44
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 31f9166293bd0a130800000000000000
-      internalID: 3576099142635724563
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TomahawkSpecial_v1_Summon_Sheet_96x96_14
-      rect:
-        serializedVersion: 2
-        x: 322
-        y: 4
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 285c1b1c47f63e610800000000000000
-      internalID: 1649284435804276098
       vertices: []
       indices: 
       edges: []
@@ -501,7 +259,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 7f1f477c9e0fe674fa5c35978c666edd
     internalID: 0
     vertices: []
     indices: 

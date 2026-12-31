@@ -73,7 +73,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -87,7 +87,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -111,7 +111,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -137,11 +137,11 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -165,19 +165,19 @@ TextureImporter:
       name: FireHawk_v1_Idle_Sheet_64x64_0
       rect:
         serializedVersion: 2
-        x: 11
-        y: 5
-        width: 41
-        height: 57
+        x: 0
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 27dde2cba69b2d2f0800000000000000
+      spriteID: 5411ef9ba69edad46801b1bf1ca1a828
       internalID: -949492703346893454
       vertices: []
       indices: 
@@ -187,19 +187,19 @@ TextureImporter:
       name: FireHawk_v1_Idle_Sheet_64x64_1
       rect:
         serializedVersion: 2
-        x: 75
-        y: 5
-        width: 41
-        height: 57
+        x: 64
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3db61de69176a60a0800000000000000
+      spriteID: f4b1d51359db47645a4b365cb168d0a0
       internalID: -6887579321178690605
       vertices: []
       indices: 
@@ -209,19 +209,19 @@ TextureImporter:
       name: FireHawk_v1_Idle_Sheet_64x64_2
       rect:
         serializedVersion: 2
-        x: 140
-        y: 5
-        width: 42
-        height: 55
+        x: 128
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b1ab1dd731ee8bc60800000000000000
+      spriteID: c9b846c03f15ef14fa5b8c20ccaa0a4d
       internalID: 7834273319293663771
       vertices: []
       indices: 
@@ -231,19 +231,19 @@ TextureImporter:
       name: FireHawk_v1_Idle_Sheet_64x64_3
       rect:
         serializedVersion: 2
-        x: 149
-        y: 56
-        width: 7
-        height: 7
+        x: 192
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a59c59b82029ed210800000000000000
+      spriteID: 22f9d8f9259e5ff498d4a85709158434
       internalID: 1359684677141907802
       vertices: []
       indices: 
@@ -253,19 +253,19 @@ TextureImporter:
       name: FireHawk_v1_Idle_Sheet_64x64_4
       rect:
         serializedVersion: 2
-        x: 201
-        y: 5
-        width: 45
-        height: 57
+        x: 256
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 329923a19089a3760800000000000000
+      spriteID: b2475cfc04e0caf48a0c1b4e22caf993
       internalID: 7438424899417446691
       vertices: []
       indices: 
@@ -275,19 +275,19 @@ TextureImporter:
       name: FireHawk_v1_Idle_Sheet_64x64_5
       rect:
         serializedVersion: 2
-        x: 267
-        y: 5
-        width: 43
-        height: 57
+        x: 320
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 385af31340e5c6790800000000000000
+      spriteID: 3cc75d31ed51fee4b93b66687afb09a1
       internalID: -7535544704398547581
       vertices: []
       indices: 
@@ -297,19 +297,19 @@ TextureImporter:
       name: FireHawk_v1_Idle_Sheet_64x64_6
       rect:
         serializedVersion: 2
-        x: 332
-        y: 5
-        width: 42
-        height: 56
+        x: 384
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5cb55a52326210ac0800000000000000
+      spriteID: b2f9ddb4c8ed5a94dae2ac42d032f27e
       internalID: -3890786670674093115
       vertices: []
       indices: 
@@ -319,130 +319,20 @@ TextureImporter:
       name: FireHawk_v1_Idle_Sheet_64x64_7
       rect:
         serializedVersion: 2
-        x: 390
-        y: 51
-        width: 7
-        height: 7
+        x: 448
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 460978d2c61f23c30800000000000000
+      spriteID: fe1da77ba25cd6041a43be19df1dd1da
       internalID: 4337794838033829988
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FireHawk_v1_Idle_Sheet_64x64_8
-      rect:
-        serializedVersion: 2
-        x: 396
-        y: 5
-        width: 40
-        height: 55
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0f4d86603f744c880800000000000000
-      internalID: -8591663080005905168
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FireHawk_v1_Idle_Sheet_64x64_9
-      rect:
-        serializedVersion: 2
-        x: 454
-        y: 51
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e615d2decd4ab1030800000000000000
-      internalID: 3466545606970659182
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FireHawk_v1_Idle_Sheet_64x64_10
-      rect:
-        serializedVersion: 2
-        x: 460
-        y: 5
-        width: 40
-        height: 55
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: be928dcb3ec18c650800000000000000
-      internalID: 6253279847055370731
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FireHawk_v1_Idle_Sheet_64x64_11
-      rect:
-        serializedVersion: 2
-        x: 326
-        y: 48
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f9d7f7628825744e0800000000000000
-      internalID: -1997537165000606305
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FireHawk_v1_Idle_Sheet_64x64_12
-      rect:
-        serializedVersion: 2
-        x: 263
-        y: 37
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: df83670f70a9a5ed0800000000000000
-      internalID: -2424456090495862531
       vertices: []
       indices: 
       edges: []
@@ -451,7 +341,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f152f785f7570da4c8c12adb8750c1b7
     internalID: 0
     vertices: []
     indices: 

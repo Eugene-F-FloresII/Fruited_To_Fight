@@ -600,3 +600,10 @@ MonoBehaviour:
   _iconList:
   - {fileID: -5130688950833397768, guid: d1ac8affdac2fd64b8b7609022ba7400, type: 3}
   _weaponClass: 02000000
+  _afflictionIconList:
+  - WeaponClass: 2
+    AfflictionType: 1
+    Icon: {fileID: 21300000, guid: 8b972bbcb3d228045a818a46a65d9c06, type: 3}
+  - WeaponClass: 2
+    AfflictionType: 4
+    Icon: {fileID: 21300000, guid: ed257571142be8e47bd7790dd77fe82e, type: 3}

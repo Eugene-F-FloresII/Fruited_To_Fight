@@ -28,7 +28,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -46,7 +46,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Weapons.TomahawkAbilityState
   _weaponConfig: {fileID: 11400000, guid: e25e6241b0aceac4c9b816e19d8c1f7b, type: 2}
   _percentageIncrease: 5
-  _spinRadius: 5
-  _spinSpeed: 400
-  _projectileScale: 4
+  _baseSpecialPrefabRef:
+    m_AssetGUID: 53820e5a4a17259499ae81291397f544
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  _fireSpecialPrefabRef:
+    m_AssetGUID: 4218c4e6bfdd1a8488fc486703e05e1b
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
   _target: {fileID: 0}
+  _projectileScale: 2
+  _minOrbitRadius: 1.6
+  _spiralOutDuration: 0.75
+  _spiralInDuration: 0.75
+  _summonSFX: {fileID: 8300000, guid: 52dd961d8edb5a04ca40cb15f265ebc3, type: 3}
+  _apexPulseSFX: {fileID: 8300000, guid: 47be42555ce790a4983d5415ae64881a, type: 3}

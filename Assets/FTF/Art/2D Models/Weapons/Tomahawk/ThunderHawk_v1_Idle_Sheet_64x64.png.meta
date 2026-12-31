@@ -58,7 +58,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -72,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -96,7 +96,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -122,11 +122,11 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -150,19 +150,19 @@ TextureImporter:
       name: ThunderHawk_v1_Idle_Sheet_64x64_0
       rect:
         serializedVersion: 2
-        x: 11
-        y: 5
-        width: 41
-        height: 55
+        x: 0
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dba1e28a7e0a9d600800000000000000
+      spriteID: 9cfca1e132dfbe34ba40ca2d35ae6e96
       internalID: 493602550993263293
       vertices: []
       indices: 
@@ -172,19 +172,19 @@ TextureImporter:
       name: ThunderHawk_v1_Idle_Sheet_64x64_1
       rect:
         serializedVersion: 2
-        x: 73
-        y: 5
-        width: 43
-        height: 57
+        x: 64
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8ce403fe1fa881c50800000000000000
+      spriteID: 9b8e743a784e80e49873c6e685a3093a
       internalID: 6636206822635097800
       vertices: []
       indices: 
@@ -194,19 +194,19 @@ TextureImporter:
       name: ThunderHawk_v1_Idle_Sheet_64x64_2
       rect:
         serializedVersion: 2
-        x: 138
-        y: 5
-        width: 42
-        height: 57
+        x: 128
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e389cfa017bdd4880800000000000000
+      spriteID: 846cbd3bca359f4499ec3dba9034f05f
       internalID: -8624996432782518210
       vertices: []
       indices: 
@@ -216,19 +216,19 @@ TextureImporter:
       name: ThunderHawk_v1_Idle_Sheet_64x64_3
       rect:
         serializedVersion: 2
-        x: 204
-        y: 5
-        width: 40
-        height: 57
+        x: 192
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2e0b28d2747b52bf0800000000000000
+      spriteID: 9f1eabf1d6cc34d44bea920ab54c021f
       internalID: -349671879717244702
       vertices: []
       indices: 
@@ -238,19 +238,19 @@ TextureImporter:
       name: ThunderHawk_v1_Idle_Sheet_64x64_4
       rect:
         serializedVersion: 2
-        x: 268
-        y: 5
-        width: 46
-        height: 57
+        x: 256
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1cec0076cdadf57b0800000000000000
+      spriteID: 63f39161a4b700940b313293e2eccc36
       internalID: -5233223601825460543
       vertices: []
       indices: 
@@ -260,19 +260,19 @@ TextureImporter:
       name: ThunderHawk_v1_Idle_Sheet_64x64_5
       rect:
         serializedVersion: 2
-        x: 329
-        y: 5
-        width: 48
-        height: 57
+        x: 320
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3209503910f061d30800000000000000
+      spriteID: ba60d209e796b084b979864e7b56bd2e
       internalID: 4401722185237237795
       vertices: []
       indices: 
@@ -282,19 +282,19 @@ TextureImporter:
       name: ThunderHawk_v1_Idle_Sheet_64x64_6
       rect:
         serializedVersion: 2
-        x: 395
-        y: 5
-        width: 41
-        height: 55
+        x: 384
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38adf383d8d2091f0800000000000000
+      spriteID: ed4afd385247a6d4792091b3a70355d3
       internalID: -1040281429365237117
       vertices: []
       indices: 
@@ -304,19 +304,19 @@ TextureImporter:
       name: ThunderHawk_v1_Idle_Sheet_64x64_7
       rect:
         serializedVersion: 2
-        x: 456
-        y: 5
-        width: 44
-        height: 55
+        x: 448
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 40f331a363776cc80800000000000000
+      spriteID: 283e6dcc0cad7034d8f104aa0561c8af
       internalID: -8302817788224651516
       vertices: []
       indices: 
@@ -326,7 +326,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: d874ceea13f855f42a776976b10fa46b
     internalID: 0
     vertices: []
     indices: 

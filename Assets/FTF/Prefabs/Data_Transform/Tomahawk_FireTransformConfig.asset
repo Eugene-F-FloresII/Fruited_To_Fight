@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 713c067dea9d1ad4e82a7aae39244dd1, type: 3}
+  m_Name: Tomahawk_FireTransformConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Data.WeaponTransformConfig
+  WeaponClass: 2
+  AfflictionType: 1
+  TransformAnimatorRef:
+    m_AssetGUID: 2ba143535ec9d0a4e862b7c3372ab15d
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  ShockwaveAnimatorRef:
+    m_AssetGUID: eb7f2f77f43c29945b7741309dece18d
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  ShockwaveMaterialRef:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  ShockwaveTintColor: {r: 1, g: 1, b: 1, a: 1}
+  RevealTitle: FIRE HAWK!
+  RevealTitleColor: {r: 1, g: 0.9137255, b: 0.28627452, a: 1}
+  ScreenFlashColor: {r: 1, g: 0.9490196, b: 0.69803923, a: 1}
+  PlaybackSpeed: 1
+  RevealHoldSeconds: 1
+  ExitZoomScale: 1.65
+  ExitFadeDuration: 0.45
+  ShatterSfx: {fileID: 8300000, guid: 559c4182b25e92c4885555ae5153643e, type: 3}
+  ChargeSfx: {fileID: 8300000, guid: 47be42555ce790a4983d5415ae64881a, type: 3}
+  ImpactBlastSfx: {fileID: 0}
+  RevealSfx: {fileID: 0}

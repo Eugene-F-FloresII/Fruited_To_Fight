@@ -1,7 +1,6 @@
 using Shared.Events;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 namespace Controllers
 {
@@ -41,6 +40,11 @@ namespace Controllers
 
         public void TogglePause()
         {
+            if (Events_Upgrades.IsWeaponTransformShowcaseActive)
+            {
+                return;
+            }
+
             if (_isPaused)
             {
                 ResumeGame();
@@ -53,6 +57,11 @@ namespace Controllers
 
         public void PauseGame()
         {
+            if (Events_Upgrades.IsWeaponTransformShowcaseActive)
+            {
+                return;
+            }
+
             _isPaused = true;
             Time.timeScale = 0f;
             TurnOnCanvasGroup();
@@ -61,6 +70,11 @@ namespace Controllers
 
         public void ResumeGame()
         {
+            if (Events_Upgrades.IsWeaponTransformShowcaseActive)
+            {
+                return;
+            }
+
             _isPaused = false;
             Time.timeScale = 1f;
             TurnOffCanvasGroup();

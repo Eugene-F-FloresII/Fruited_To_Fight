@@ -487,7 +487,7 @@ GameObject:
   - component: {fileID: 487210656830733404}
   - component: {fileID: 7469519613490973036}
   - component: {fileID: 5608454855758364506}
-  - component: {fileID: 989188925698079912}
+  - component: {fileID: 3480870732702151497}
   m_Layer: 0
   m_Name: Img_WeaponIcon
   m_TagString: Untagged
@@ -542,9 +542,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7901013648786372211, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
+  m_Sprite: {fileID: -949492703346893454, guid: d23333243953db844874ff84dc22f5dd, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -552,30 +552,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &989188925698079912
-MonoBehaviour:
+--- !u!95 &3480870732702151497
+Animator:
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9011181433034036582}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd602372ce9c6f5428886eeb36d896c4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.UI.IconAnimator
-  _image: {fileID: 5608454855758364506}
-  _afflictionSprites:
-  - {fileID: -7901013648786372211, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: 1364984460315552438, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: 3788320775081287846, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: -1638375355193897551, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: 8767581148423785502, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: -601737483562569172, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: 7111772171177110528, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: -1004701910845632393, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: -2794866651177687145, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: 1461440598957669683, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: 4764455480219675323, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  - {fileID: 3036563875000200146, guid: 4b51be13ba3423849853d3e9b245d7f0, type: 3}
-  _fps: 12
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 76eff6ca2eac3ff429971169cf84de6d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
