@@ -22,12 +22,11 @@ Unity stores PPU under `spritePixelsToUnits` in `.meta` YAML (not `spritePixelsP
 
 > **Important slicing coordinate note:** Unity `.meta` `spriteSheet.sprites[].rect.y` is measured from the **bottom-left** corner of the image. When slicing via Pillow/Python, convert to top-left origin with `top = img_height - (rect_y + rect_height)`, `bottom = img_height - rect_y`.
 
-### 1.1 Automated Unity 6 Slicing Recipe (`unityMCP` + `SpriteDataProviderFactories`)
+### 1.1 Automated Unity 6 Slicing Recipe (Unity CLI `unity command` + `SpriteDataProviderFactories`)
 
-When `unityMCP` is connected to Unity 6 (`6000.3.8f1`), prefer the verified 3-call pipeline after a single-task `flash` copy verifies exact byte-size & SHA-256 parity:
+When **Unity CLI (`com.unity.pipeline`)** is connected to Unity 6 (`6000.3.8f1`), prefer the verified script-file pipeline after a single-task `flash` copy verifies exact byte-size & SHA-256 parity (fallback to `unityMCP` only if Pipeline is unavailable):
 
-1. `unityMCP:refresh_unity(mode="force", scope="assets", compile="none", wait_for_ready=true)`
-2. `unityMCP:execute_code` using `UnityEditor.U2D.Sprites.SpriteDataProviderFactories` (example for a horizontal strip of `frameCount` × `frameW` × `frameH`):
+1. Write a `.cs` script **outside `Assets/`** (e.g., `<scratch>/slice_sprite.cs`) that calls `AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate)` and uses `UnityEditor.U2D.Sprites.SpriteDataProviderFactories` (example for a horizontal strip of `frameCount` × `frameW` × `frameH`):
    ```csharp
    var path = "Assets/FTF/Art/2D Models/Characters/EurangoTheMango/Eurango_Run_Sheet_64x64.png";
    var imp = (TextureImporter)AssetImporter.GetAtPath(path);
@@ -64,7 +63,11 @@ When `unityMCP` is connected to Unity 6 (`6000.3.8f1`), prefer the verified 3-ca
    dp.Apply();
    imp.SaveAndReimport();
    ```
-3. `unityMCP:read_console(types=["error"])` — verify `0` console errors. *(Note: the snippet above initializes centered `(0.5f, 0.5f)` pivots; live `Eurango_Idle_Sheet_64x64.png.meta` / `Eurango_Run_Sheet_64x64.png.meta` were subsequently tuned to custom bottom-aligned pivots `alignment: 9`, `y ≈ 0.04–0.05` — preserve existing `.meta` pivots if re-slicing in place.)*
+2. Run it via Unity CLI:
+   ```powershell
+   unity command --project-path "D:\UnityProjects\Fruited_To_Fight" script eval --file "<scratch>/slice_sprite.cs"
+   ```
+3. `unity command --project-path "D:\UnityProjects\Fruited_To_Fight" console status` — verify `consoleErrors: 0` and `compilationFailed: false`. *(Note: the snippet above initializes centered `(0.5f, 0.5f)` pivots; live `Eurango_Idle_Sheet_64x64.png.meta` / `Eurango_Run_Sheet_64x64.png.meta` were subsequently tuned to custom bottom-aligned pivots `alignment: 9`, `y ≈ 0.04–0.05` — preserve existing `.meta` pivots if re-slicing in place. Fallback to `unityMCP` `refresh_unity` → `execute_code` → `read_console` only if Pipeline is unavailable.)*
 
 ### Verified 9-Slice UI Borders (`L, B, R, T`)
 | Asset | Canvas W×H | Border `(x, y, z, w)` | Stored Where |

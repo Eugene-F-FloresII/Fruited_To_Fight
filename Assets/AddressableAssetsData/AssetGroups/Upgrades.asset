@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Upgrades
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Upgrades
+  m_GUID: 5463ac90baba42746b28a5d32cbb6aa2
+  m_SerializeEntries:
+  - m_GUID: 3a116ff078c61e149a8a453dc0c4e3d7
+    m_Address: Assets/FTF/Prefabs/Data_Upgrade/SpeedUpgrade.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SpeedUpgrade
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5c62695bdc7329349907f367bf9231fe
+    m_Address: Assets/FTF/Prefabs/Data_Upgrade/DamageUpgrade.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - DamageUpgrade
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7e0f88e1191bce4c856d626bbe3547c
+    m_Address: Assets/FTF/Prefabs/Data_Upgrade/RangeUpgrade.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - RangeUpgrade
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 3f98cc3d43238a947aa6a142a2b489e0, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 93c2975e4e7aa344a8c6d0087c756e2d, type: 2}
+    - {fileID: 11400000, guid: 5d7451b198608ea45ba65ac9c6ab408f, type: 2}

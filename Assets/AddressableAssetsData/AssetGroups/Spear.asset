@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Spear
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Spear
+  m_GUID: d5e1709f84451f449ad0acd8bd9bf9ee
+  m_SerializeEntries:
+  - m_GUID: 97813bd3a29d84e4fba57f4447ded630
+    m_Address: Assets/FTF/Prefabs/WeaponPrefabs/SpearSpawner.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc3223387b63c8c4b9fd3200fe413aa9
+    m_Address: Assets/FTF/Prefabs/Data_Weapons/Spear.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SpearConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dad15acf0d267934498d69240f441483
+    m_Address: Assets/FTF/Prefabs/Weapon/Spear.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Spear
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 3f98cc3d43238a947aa6a142a2b489e0, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 9c1557a178313c74bb2720ab19a3255d, type: 2}
+    - {fileID: 11400000, guid: 02c9c1dbcc2d1a4438b9dff5d6786b05, type: 2}

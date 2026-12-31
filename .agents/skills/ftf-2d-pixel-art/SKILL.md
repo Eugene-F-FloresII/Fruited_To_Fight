@@ -67,14 +67,14 @@ Always follow [`Gemini 2D artist workflow v1`](../Gemini%202D%20artist%20workflo
    - Target `7–28` RGB colors per hero/weapon sprite (`21` DB32 on Eurango v4.2; `48` max for Corndalf-tier).
    - Pack animations into a **horizontal single-row strip** with uniform cell width/height (e.g., `384×64` for 6f Idle/Attack, `512×64` for 8f Run).
 4. **Live Review & Carbon Sign-Off:** Preview in HyperFrames Studio, pass **Gemini Carbon Gate 2B (`APPROVE`)**, and obtain explicit user **`Approved`** sign-off BEFORE copying into `Assets/`.
-5. **Place & Slice in Unity (`Assets/FTF/Art/`):** Save under `Assets/FTF/Art/2D Models/<Category>/<AssetName>/` or `Assets/FTF/Art/UI/<Category>/` and configure importer settings per Section 3 (prefer `unityMCP` `SpriteDataProviderFactories` when connected).
+5. **Place & Slice in Unity (`Assets/FTF/Art/`):** Save under `Assets/FTF/Art/2D Models/<Category>/<AssetName>/` or `Assets/FTF/Art/UI/<Category>/` and configure importer settings per Section 3 (prefer Unity CLI `unity command script eval --file` with `SpriteDataProviderFactories` per [`ftf-unity-cli-workflow`](../ftf-unity-cli-workflow/SKILL.md); fallback to `unityMCP` only if Pipeline is unavailable).
 
 ## 3. Unity 2D Import & Integration Checklist
 
 Full details in [unity_2d_patterns.md](./references/unity_2d_patterns.md).
 
 - [ ] **Texture Importer:** `TextureType = Sprite (2D and UI)`, `spritePixelsToUnits = 32`, `filterMode = 0 (Point)`, `textureCompression = 0 (Uncompressed on DefaultTexturePlatform AND Android)`, `alphaIsTransparency = 1`, `mipmaps = 0`.
-- [ ] **Slicing:** Single sprites use `SpriteMode: Single`; sheets use `SpriteMode: Multiple` with bottom-left origin rects, pivot `(0.5, 0.5)`. In **Unity 6 with `unityMCP`**, automate slicing via `refresh_unity` → `execute_code` (`UnityEditor.U2D.Sprites.SpriteDataProviderFactories`) → `read_console` (see [unity_2d_patterns.md § 1.1](./references/unity_2d_patterns.md)).
+- [ ] **Slicing:** Single sprites use `SpriteMode: Single`; sheets use `SpriteMode: Multiple` with bottom-left origin rects, pivot `(0.5, 0.5)`. In **Unity 6 with Unity CLI (`unity command`)**, automate slicing via `script eval --file` (`AssetDatabase.Refresh()` + `UnityEditor.U2D.Sprites.SpriteDataProviderFactories`) → `console status` (see [unity_2d_patterns.md § 1.1](./references/unity_2d_patterns.md); fallback to `unityMCP` only if Pipeline is unavailable).
 - [ ] **9-Slice UI:** Set `border (L,B,R,T)` inside the sprite sheet entry (e.g., `32,32,32,32` for `96×96` panels; `14,5,14,5` for `UniversalButton`; `35,7,5,10` for `KillsPanel`/`SeedPanel`).
 - [ ] **Sorting Orders (all on `Default` sorting layer — no custom layers defined in `TagManager.asset`):**
   - Fire/ground affliction behind enemy: `-1`

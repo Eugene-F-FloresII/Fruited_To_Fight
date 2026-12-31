@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Tomahawk
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Tomahawk
+  m_GUID: b42cfd22e59f5cd4cae6d2e96bb480fc
+  m_SerializeEntries:
+  - m_GUID: 31a7e3e5b249e5d499f3e9d9823033af
+    m_Address: Assets/FTF/Prefabs/Weapon/Tomahawk.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 31b2a488b2bceb84b9855553c4aff388
+    m_Address: Assets/FTF/Prefabs/WeaponPrefabs/TomahawkSpawner.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b146130a57fbcf748b697f05bad04b49
+    m_Address: Assets/FTF/Prefabs/Data_Upgrade/TomahawkUpgrade.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    - TomahawkConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bfca974adca83614d9e094505c294644
+    m_Address: Assets/FTF/Prefabs/Data_AfflictionUpgrade/Fire_Tomahawk.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    - TomahawkConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e25e6241b0aceac4c9b816e19d8c1f7b
+    m_Address: Assets/FTF/Prefabs/Data_Weapons/Tomahawk.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - TomahawkConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 3f98cc3d43238a947aa6a142a2b489e0, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 16232fe1100b2994e978e24bba539b9b, type: 2}
+    - {fileID: 11400000, guid: 4311f71deec6acd408113ee61693af93, type: 2}

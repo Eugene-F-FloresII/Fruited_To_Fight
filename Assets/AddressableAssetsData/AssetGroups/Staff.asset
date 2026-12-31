@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Staff
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Staff
+  m_GUID: 4a9cdf5104bce8c4a914115cc8f5b4c1
+  m_SerializeEntries:
+  - m_GUID: 3cd373512670cf341824ec6a5281b3d8
+    m_Address: Assets/FTF/Prefabs/Data_Weapons/Staff.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaffConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c3780723b4b33647a94175ddabc350a
+    m_Address: Assets/FTF/Prefabs/Weapon/FireBall.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Fireball
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e732d01dbf9ae4945b393e07fc230965
+    m_Address: StaffSpawner
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaffConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ed18afab736b88d4791808afdaa3322f
+    m_Address: Fire_Staff
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaffConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2c4227efc94aef45b2765b5d5f15c92
+    m_Address: StaffUpgrade
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaffConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 3f98cc3d43238a947aa6a142a2b489e0, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 3311d2a4aacfbec42983c95f6db26193, type: 2}
+    - {fileID: 11400000, guid: 9e16fe9613ea8434aa62866affdae1ec, type: 2}

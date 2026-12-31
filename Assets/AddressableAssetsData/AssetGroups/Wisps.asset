@@ -35,6 +35,11 @@ MonoBehaviour:
     - FireWisp
     - FireWispUpgrade
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b28cb6f5969a4294b9d8257a2d2735e2
+    m_Address: Assets/FTF/Prefabs/Companions/LightningWisp.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fa5554fd366424e4ab817619ce86a87d
     m_Address: Assets/FTF/Prefabs/Data_Wisps/FireWisp.asset
     m_ReadOnly: 0

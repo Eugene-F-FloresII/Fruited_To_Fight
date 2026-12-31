@@ -1,9 +1,11 @@
 ---
 name: use-graphify
-description: Guidelines on using the local Graphify knowledge graph and reports to navigate, plan, and execute coding tasks in a project that has a graphify-out/ directory.
+description: Mandatory guidelines on using the local Graphify knowledge graph and reports before implementing anything in a project that has a graphify-out/ directory, to navigate, plan, connect, and verify coding tasks.
 ---
 
 # Use Graphify for Smarter Implementations
+
+> **Mandatory in Fruited To Fight:** Whenever implementing any feature, fix, prefab wiring, animation hook, or refactor in `Fruited_To_Fight`, agents **MUST ALWAYS** query Graphify first to map class, event (`Events_*`), ScriptableObject (`*Config`), and prefab connections before writing code, and run `python -m graphify update .` afterward. Pair this skill with [`ftf-unity-cli-workflow`](../ftf-unity-cli-workflow/SKILL.md) for live Unity Editor operations via **Unity CLI** (`unity command`).
 
 This skill guides the AI to utilize Graphify's locally generated database and report (`graphify-out/`) for understanding architecture, dependencies, and connections within the project.
 

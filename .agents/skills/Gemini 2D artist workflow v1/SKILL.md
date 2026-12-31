@@ -125,11 +125,11 @@ python "<REPO_ROOT>\.agents\skills\ftf-2d-pixel-art\scripts\snap_pixel_art.py" `
 Triggered **ONLY** after explicit user **`Approved`** sign-off in Step 2.4:
 
 1. Copy finalized PNG sprite sheets into `Assets/FTF/Art/2D Models/<Category>/<AssetName>/` (or `Assets/FTF/Art/UI/<Category>/`) using a **single-task `flash` subagent**, verifying exact byte-size **and SHA-256** parity.
-2. **Preferred Automated Unity 6 Import & Slicing (`unityMCP` connected):**
-   - Run `unityMCP:refresh_unity(mode="force", scope="assets", compile="none", wait_for_ready=true)`.
-   - Run `unityMCP:execute_code` using **`UnityEditor.U2D.Sprites.SpriteDataProviderFactories`** (Unity 6 canonical API) to set `TextureImporterType.Sprite`, `SpriteImportMode.Multiple`, `spritePixelsPerUnit = 32`, `FilterMode.Point`, `TextureImporterCompression.Uncompressed` on **BOTH** `"DefaultTexturePlatform"` **and** `"Android"`, `mipmapEnabled = false`, `alphaIsTransparency = true`, uniform `WxH` rects (`y = 0`, `x = i * W`, `pivot = (0.5f, 0.5f)`, `spriteID = GUID.Generate()`, `<sheetName>_<i>`), `dataProvider.Apply()`, and `importer.SaveAndReimport()`.
-   - Run `unityMCP:read_console(types=["error"])` verifying `0` errors.
-3. **Manual `.meta` Fallback (when `unityMCP` is unavailable)** per [`ftf-2d-pixel-art` § 3](../ftf-2d-pixel-art/SKILL.md):
+2. **Preferred Automated Unity 6 Import & Slicing (Unity CLI `unity command` via `com.unity.pipeline`):**
+   - Write a `.cs` script **outside `Assets/`** (e.g., `<scratch>\slice_sprite.cs`) that calls `AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate)` and uses **`UnityEditor.U2D.Sprites.SpriteDataProviderFactories`** (Unity 6 canonical API) to set `TextureImporterType.Sprite`, `SpriteImportMode.Multiple`, `spritePixelsPerUnit = 32`, `FilterMode.Point`, `TextureImporterCompression.Uncompressed` on **BOTH** `"DefaultTexturePlatform"` **and** `"Android"`, `mipmapEnabled = false`, `alphaIsTransparency = true`, uniform `WxH` rects (`y = 0`, `x = i * W`, `pivot = (0.5f, 0.5f)`, `spriteID = GUID.Generate()`, `<sheetName>_<i>`), `dataProvider.Apply()`, and `importer.SaveAndReimport()`.
+   - Run `unity command --project-path "D:\UnityProjects\Fruited_To_Fight" script eval --file "<scratch>\slice_sprite.cs"`.
+   - Run `unity command --project-path "D:\UnityProjects\Fruited_To_Fight" console status` verifying `consoleErrors: 0` and `compilationFailed: false`.
+3. **`unityMCP` / Manual `.meta` Fallback (when Unity CLI / Pipeline is unavailable)** per [`ftf-2d-pixel-art` § 3](../ftf-2d-pixel-art/SKILL.md):
    - `TextureType = Sprite (2D and UI)`, `SpriteMode = Multiple` (uniform cell slicing, bottom-left origin rects, pivot `(0.5, 0.5)`), `spritePixelsToUnits = 32`, `filterMode = 0 (Point)`, `textureCompression = 0 (Uncompressed on DefaultTexturePlatform & Android)`, `alphaIsTransparency = 1`, `mipmaps = 0`.
 4. Confirm explicitly with the user before modifying Unity **Animator Controllers**, **Prefabs**, **AnimationClips**, **ScriptableObjects**, or **C# scripts**. *(Note: `Eurango_Idle_Sheet_64x64.png` and `Eurango_Run_Sheet_64x64.png` are already active in Unity; Attack sheet remains outside `Assets/` until approved.)*
 
