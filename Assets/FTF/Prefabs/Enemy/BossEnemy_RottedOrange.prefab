@@ -116,11 +116,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Controllers.BossController
   _activeEnemyCount: {fileID: 11400000, guid: a2f91ca57845bbd44a373ab4e7140224, type: 2}
   _defendingController: {fileID: 0}
+  _enemyCollider: {fileID: 0}
+  _deathFallbackDelay: 1.1
   _enemyHealth: {fileID: -5032086874097659599}
   _enemyStats: {fileID: 7962268647316641130}
   _enemyMovement: {fileID: 929409443057207700}
   _enemyVisuals: {fileID: 1552363768024556943}
   _enemyAfflictionHandler: {fileID: 3278901153623807790}
+  _enrageAuraObject: {fileID: 0}
+  _bossCollider: {fileID: 0}
 --- !u!95 &1779643901948791470
 Animator:
   serializedVersion: 7
@@ -131,7 +135,7 @@ Animator:
   m_GameObject: {fileID: 4191412059391474361}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 2ad415c1b2981044e845165a611e892a, type: 2}
+  m_Controller: {fileID: 9100000, guid: b2b7da9c544e46941951830fc19dd30b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -228,7 +232,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d38a15796d24dbd4eb534c00b49a2e54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Enemies.EnemyHealth
-  _deathAudioClip: {fileID: 8300000, guid: 2fa393a65a257194b9480846fe0de7b5, type: 3}
 --- !u!114 &7962268647316641130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273,7 +276,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Enemies.EnemyVisuals
   _hitMaterial: {fileID: 2100000, guid: f6fc82d52acb33e4f93cf7004c6be449, type: 2}
   _defaultMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  _hitAudioClip: {fileID: 8300000, guid: 559c4182b25e92c4885555ae5153643e, type: 3}
   _animator: {fileID: 1779643901948791470}
   _spriteRenderer: {fileID: 4090929272528799532}
 --- !u!114 &3278901153623807790

@@ -1,3 +1,5 @@
+using System;
+using System.Threading;
 using Collection.EnemyStateMachine;
 using Collection.StateMachine;
 using Cysharp.Threading.Tasks;
@@ -18,12 +20,14 @@ namespace Controllers
     [RequireComponent(typeof(EnemyAfflictionHandler))]
     public class EnemyController : MonoBehaviour
     {
+        protected static readonly int DeathTriggerHash = Animator.StringToHash("Death");
+
         public float CurrentHealth => _enemyHealth != null ? _enemyHealth.CurrentHealth : 0f;
         public float MaxHealth => _enemyHealth != null ? _enemyHealth.MaxHealth : 0f;
         public bool IsDead => _enemyHealth != null && _enemyHealth.IsDead;
         protected bool IsFrozen => StateMachine != null && StateMachine.CurrentState == FrozenState;
-        protected virtual bool CanBeKnockedBack => true;
-        protected virtual bool CanBeFrozen => true;
+        protected virtual bool CanBeKnockedBack => !IsDying;
+        protected virtual bool CanBeFrozen => !IsDying;
         protected virtual bool IsInCustomBossState => false;
 
         public EnemyChaseState ChaseState { get; private set; }
@@ -33,6 +37,8 @@ namespace Controllers
         [Header("Enemy References")]
         [SerializeField] private IntVariable _activeEnemyCount;
         [SerializeField] private DefendingController _defendingController;
+        [SerializeField] private Collider2D _enemyCollider;
+        [SerializeField] private float _deathFallbackDelay = 1.1f;
 
         [Header("Components")]
         [SerializeField] protected EnemyHealth _enemyHealth;
@@ -44,7 +50,15 @@ namespace Controllers
         // State Machine
         protected StateMachine StateMachine;
         protected PlayerController TargetPlayer;
+        protected bool IsDying;
+        protected bool HasDeathAnimation;
 
+        private bool _hasCachedDeathAnimation;
+        private CancellationTokenSource _deathFallbackCts;
+
+        /// <summary>
+        /// Initializes state machine, caches optional collider, and initializes enemy components.
+        /// </summary>
         private void Awake()
         {
             StateMachine = new StateMachine();
@@ -67,11 +81,26 @@ namespace Controllers
                 }
             }
 
+            if (_enemyCollider == null)
+            {
+                _enemyCollider = GetComponent<Collider2D>();
+            }
+
             OnBossAwake();
         }
 
+        /// <summary>
+        /// Resets pooled enemy lifecycle state, health, collider, and death trigger when re-enabled.
+        /// </summary>
         protected virtual void OnEnable()
         {
+            IsDying = false;
+
+            if (_enemyCollider != null)
+            {
+                _enemyCollider.enabled = true;
+            }
+
             if (_enemyHealth != null)
             {
                 _enemyHealth.OnHitEvent += HandleHit;
@@ -83,18 +112,38 @@ namespace Controllers
             if (_enemyStats != null)
             {
                 _enemyStats.ResetStatsFromConfig();
-                if (_enemyHealth != null && _enemyHealth.CurrentHealth <= 0)
+                if (_enemyHealth != null && (_enemyHealth.CurrentHealth <= 0f || _enemyHealth.IsDead))
                 {
                     _enemyHealth.InitializeHealth(_enemyStats.MaxHealth);
                 }
+            }
+
+            if (!_hasCachedDeathAnimation && _enemyVisuals != null)
+            {
+                HasDeathAnimation = _enemyVisuals.HasAnimatorParameter(DeathTriggerHash);
+                _hasCachedDeathAnimation = true;
+            }
+
+            if (HasDeathAnimation && _enemyVisuals != null)
+            {
+                _enemyVisuals.ResetTrigger(DeathTriggerHash);
+            }
+
+            if (_enemyHealth != null)
+            {
+                _enemyHealth.DeferDeactivationOnDeath = HasDeathAnimation;
             }
 
             StateMachine.ChangeState(ChaseState);
             OnBossEnable();
         }
 
+        /// <summary>
+        /// Cancels pending death fallback, clears afflictions, unsubscribes events, and decrements active count.
+        /// </summary>
         protected virtual void OnDisable()
         {
+            CancelDeathFallback();
             OnBossDisable();
 
             if (_enemyAfflictionHandler != null)
@@ -111,21 +160,29 @@ namespace Controllers
             if (_activeEnemyCount != null) _activeEnemyCount.Value--;
         }
 
+        /// <summary>
+        /// Steps boss hooks and executes the enemy state machine while alive and outside custom boss states.
+        /// </summary>
+        private void FixedUpdate()
+        {
+            OnBossFixedUpdate();
+            if (!IsInCustomBossState && !IsDying)
+            {
+                StateMachine.Execute();
+            }
+        }
+
+        /// <summary>
+        /// Cancels pending death fallback and ensures event unsubscription on destruction.
+        /// </summary>
         protected virtual void OnDestroy()
         {
+            CancelDeathFallback();
+
             if (_enemyHealth != null)
             {
                 _enemyHealth.OnHitEvent -= HandleHit;
                 _enemyHealth.OnDeathEvent -= HandleDeath;
-            }
-        }
-
-        private void FixedUpdate()
-        {
-            OnBossFixedUpdate();
-            if (!IsInCustomBossState)
-            {
-                StateMachine.Execute();
             }
         }
 
@@ -171,13 +228,86 @@ namespace Controllers
         }
 
         /// <summary>
-        /// Clears active pooled affliction visuals when the enemy dies.
+        /// Extension hook called after clearing afflictions/stopping movement and before triggering the Death clip.
+        /// </summary>
+        protected virtual void OnBeforeDeathAnimation() { }
+
+        /// <summary>
+        /// Starts a safety delay that finalizes deactivation if the Death Animation Event never fires.
+        /// </summary>
+        private void StartDeathFallback()
+        {
+            CancelDeathFallback();
+            _deathFallbackCts = new CancellationTokenSource();
+            DeathFallbackAsync(_deathFallbackCts.Token).Forget();
+        }
+
+        /// <summary>
+        /// Waits for the fallback timeout before forcing enemy deactivation back to the pool.
+        /// </summary>
+        private async UniTask DeathFallbackAsync(CancellationToken token)
+        {
+            try
+            {
+                await UniTask.Delay(TimeSpan.FromSeconds(_deathFallbackDelay), cancellationToken: token);
+                if (this != null && gameObject.activeSelf && _enemyHealth != null)
+                {
+                    _enemyHealth.FinalizeDeactivation();
+                }
+            }
+            catch (OperationCanceledException)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Cancels and disposes the active death fallback token source.
+        /// </summary>
+        private void CancelDeathFallback()
+        {
+            if (_deathFallbackCts != null)
+            {
+                _deathFallbackCts.Cancel();
+                _deathFallbackCts.Dispose();
+                _deathFallbackCts = null;
+            }
+        }
+
+        /// <summary>
+        /// Clears active pooled affliction visuals, stops combat movement, plays Death clip if present,
+        /// and defers deactivation until completion (or timeout fallback).
         /// </summary>
         protected virtual void HandleDeath()
         {
+            if (IsDying)
+            {
+                return;
+            }
+
+            IsDying = true;
+
             if (_enemyAfflictionHandler != null)
             {
                 _enemyAfflictionHandler.ClearAllAfflictions();
+            }
+
+            if (_enemyCollider != null)
+            {
+                _enemyCollider.enabled = false;
+            }
+
+            ResetVelocity();
+            SetAnimationSpeed(1f);
+            OnBeforeDeathAnimation();
+
+            if (HasDeathAnimation && _enemyVisuals != null)
+            {
+                _enemyVisuals.SetTrigger(DeathTriggerHash);
+                StartDeathFallback();
+            }
+            else if (_enemyHealth != null && _enemyHealth.DeferDeactivationOnDeath)
+            {
+                _enemyHealth.FinalizeDeactivation();
             }
         }
 
@@ -389,6 +519,23 @@ namespace Controllers
         }
 
         /// <summary>
+        /// Animation Event callback invoked on the final frame of the Death clip.
+        /// </summary>
+        public void OnDeathAnimationCompleteEvent()
+        {
+            if (!IsDying)
+            {
+                return;
+            }
+
+            CancelDeathFallback();
+            if (_enemyHealth != null)
+            {
+                _enemyHealth.FinalizeDeactivation();
+            }
+        }
+
+        /// <summary>
         /// Updates the enemy Animator playback speed.
         /// </summary>
         public void SetAnimationSpeed(float speed)
@@ -403,13 +550,20 @@ namespace Controllers
         /// <summary>
         /// Wires required component references from Editor builder scripts.
         /// </summary>
-        public void EditorSetupComponents(EnemyHealth h, EnemyStats s, EnemyMovement m, EnemyVisuals v, EnemyAfflictionHandler a)
+        public void EditorSetupComponents(
+            EnemyHealth enemyHealth,
+            EnemyStats enemyStats,
+            EnemyMovement enemyMovement,
+            EnemyVisuals enemyVisuals,
+            EnemyAfflictionHandler enemyAfflictionHandler,
+            Collider2D enemyCollider = null)
         {
-            _enemyHealth = h;
-            _enemyStats = s;
-            _enemyMovement = m;
-            _enemyVisuals = v;
-            _enemyAfflictionHandler = a;
+            _enemyHealth = enemyHealth;
+            _enemyStats = enemyStats;
+            _enemyMovement = enemyMovement;
+            _enemyVisuals = enemyVisuals;
+            _enemyAfflictionHandler = enemyAfflictionHandler;
+            _enemyCollider = enemyCollider != null ? enemyCollider : GetComponent<Collider2D>();
         }
 #endif
     }

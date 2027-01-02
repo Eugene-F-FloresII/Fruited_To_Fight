@@ -36,7 +36,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8143752793364716913}
@@ -92,7 +92,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -9007293694909985775, guid: 3d1f61396e6907d458be01f7161309c6, type: 3}
+  m_Sprite: {fileID: -8556288895701500747, guid: fb52d240cbc70be47bd63f9c92f453f1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -116,6 +116,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Controllers.EnemyController
   _activeEnemyCount: {fileID: 11400000, guid: a2f91ca57845bbd44a373ab4e7140224, type: 2}
   _defendingController: {fileID: 0}
+  _enemyCollider: {fileID: 6170445283240097834}
+  _deathFallbackDelay: 1.1
   _enemyHealth: {fileID: -2558120190023452774}
   _enemyStats: {fileID: -3615961976298920492}
   _enemyMovement: {fileID: -1675097748666295440}
@@ -274,17 +276,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.011424005, y: 0.007615939}
+  m_Offset: {x: 0, y: -0.05}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.5, y: 1.5}
     newSize: {x: 1, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.3145584, y: 0.2612463}
+  m_Size: {x: 0.64, y: 0.56}
   m_EdgeRadius: 0
 --- !u!1001 &957394094437133984
 PrefabInstance:
@@ -294,6 +296,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8642704902383617352}
     m_Modifications:
+    - target: {fileID: 2431170635763373190, guid: 055672c49cfe9cd4c9197a239850b2bf, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2431170635763373190, guid: 055672c49cfe9cd4c9197a239850b2bf, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2431170635763373190, guid: 055672c49cfe9cd4c9197a239850b2bf, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2431170635763373190, guid: 055672c49cfe9cd4c9197a239850b2bf, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -367,6 +381,18 @@ PrefabInstance:
     - target: {fileID: 1501896106332578477, guid: 2fbb95db9b0005940b50e937c6980256, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5051767354666546004, guid: 2fbb95db9b0005940b50e937c6980256, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5051767354666546004, guid: 2fbb95db9b0005940b50e937c6980256, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5051767354666546004, guid: 2fbb95db9b0005940b50e937c6980256, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5051767354666546004, guid: 2fbb95db9b0005940b50e937c6980256, type: 3}
       propertyPath: m_LocalPosition.x

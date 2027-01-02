@@ -13,13 +13,13 @@ namespace Gameplay.Enemies
 
         public bool DeferDeactivationOnDeath { get; set; }
 
-        public Action OnDeathEvent { get; set; }
-        public Action OnHitEvent { get; set; }
-
         private EnemyStats _enemyStats;
         private float _currentHealth;
         private float _maxHealth;
         private bool _isDead;
+
+        public Action OnDeathEvent { get; set; }
+        public Action OnHitEvent { get; set; }
 
         /// <summary>
         /// Initializes the reference to EnemyStats for config-driven audio.
@@ -70,6 +70,7 @@ namespace Gameplay.Enemies
                 return;
             }
 
+            _currentHealth = 0f;
             _isDead = true;
 
             if (_enemyStats != null && _enemyStats.Config != null && _enemyStats.Config.DeathSFX != null)
@@ -92,7 +93,7 @@ namespace Gameplay.Enemies
         }
 
         /// <summary>
-        /// Completes deferred deactivation after a boss death animation finishes.
+        /// Completes deferred deactivation after an enemy or boss death animation finishes.
         /// </summary>
         public void FinalizeDeactivation()
         {
