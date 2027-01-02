@@ -1,10 +1,13 @@
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
+using Gameplay.Weapons;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Obvious.Soap;
 using Data;
 using Collection;
 using Managers;
+using Shared.Constants;
 using Shared.Enums;
 using Shared.Events;
 
@@ -27,6 +30,7 @@ namespace Controllers
         [SerializeField] private List<IntVariable> _permaUpgradeVariables = new List<IntVariable>();
 
         private bool _isOpen;
+        private bool _isEquippingThunderHawk;
 
         private struct DevConsoleCommand
         {
@@ -111,6 +115,12 @@ namespace Controllers
             _commands.Add(new DevConsoleCommand("Show Results Panel (5k/100/20)", "Show", TriggerResultPanelCheat));
             _commands.Add(new DevConsoleCommand("Spawn Lightning Wisp", "Spawn", SpawnLightningWisp));
             _commands.Add(new DevConsoleCommand("Play Fire Hawk Showcase", "Play", PlayFireHawkShowcase));
+            _commands.Add(new DevConsoleCommand("Play Thunder Hawk Showcase", "Play", PlayThunderHawkShowcase));
+            _commands.Add(new DevConsoleCommand("Play Death Hawk Showcase", "Play", PlayDeathHawkShowcase));
+            _commands.Add(new DevConsoleCommand("Equip Thunder Hawk", "Equip", EquipThunderHawk));
+            _commands.Add(new DevConsoleCommand("Trigger Tomahawk Special", "Cast", TriggerTomahawkSpecial));
+            _commands.Add(new DevConsoleCommand("Spawn Blightcore Boss", "Spawn", SpawnBlightcoreBoss));
+            _commands.Add(new DevConsoleCommand("Damage Boss -25% HP", "Hit", DamageActiveBossQuarter));
         }
 
         private void PopulateConsoleUI()
@@ -320,13 +330,188 @@ namespace Controllers
         /// </summary>
         private void PlayFireHawkShowcase()
         {
+            PlayTomahawkShowcasePreview(AfflictionType.Burn, "Fire Hawk");
+        }
+
+        /// <summary>
+        /// Closes the Dev Console and previews the Base Tomahawk to Thunder Hawk transformation showcase.
+        /// </summary>
+        private void PlayThunderHawkShowcase()
+        {
+            PlayTomahawkShowcasePreview(AfflictionType.Lightning, "Thunder Hawk");
+        }
+
+        /// <summary>
+        /// Closes the Dev Console and previews the non-elemental Base Tomahawk to Death Hawk transformation showcase.
+        /// </summary>
+        private void PlayDeathHawkShowcase()
+        {
             SetConsoleActive(false);
 
-            bool played = Events_Upgrades.TryPlayWeaponTransformPreview(WeaponClass.Tomahawk, AfflictionType.Burn);
+            bool played = Events_Upgrades.TryPlayWeaponTransformPreviewById(ShowcaseIds.DeathHawk);
             if (!played)
             {
-                Debug.LogWarning("[DevConsole] Fire Hawk Showcase could not start. Make sure you are in Gameplay (UICanvas loaded) and no showcase is currently playing.");
+                Debug.LogWarning("[DevConsole] Death Hawk Showcase could not start. Make sure you are in Gameplay (UICanvas loaded) and no showcase is currently playing.");
             }
+        }
+
+        /// <summary>
+        /// Closes the Dev Console and requests a transformation showcase preview for the given Tomahawk affliction variant.
+        /// </summary>
+        /// <param name="afflictionType">Target affliction preview variant.</param>
+        /// <param name="variantLabel">Human-readable label for warning logs.</param>
+        private void PlayTomahawkShowcasePreview(AfflictionType afflictionType, string variantLabel)
+        {
+            SetConsoleActive(false);
+
+            bool played = Events_Upgrades.TryPlayWeaponTransformPreview(WeaponClass.Tomahawk, afflictionType);
+            if (!played)
+            {
+                Debug.LogWarning($"[DevConsole] {variantLabel} Showcase could not start. Make sure you are in Gameplay (UICanvas loaded) and no showcase is currently playing.");
+            }
+        }
+
+        /// <summary>
+        /// Attempts to find the currently active Tomahawk WeaponConfig registered in UpgradesManager.
+        /// </summary>
+        /// <param name="tomahawkConfig">Active Tomahawk configuration when found; otherwise null.</param>
+        private bool TryGetActiveTomahawkConfig(out WeaponConfig tomahawkConfig)
+        {
+            tomahawkConfig = null;
+            UpgradesManager upgradesManager = ServiceLocator.TryGet<UpgradesManager>();
+            if (upgradesManager == null)
+            {
+                return false;
+            }
+
+            if (upgradesManager.FirstWeaponConfig != null && upgradesManager.FirstWeaponConfig.WeaponClass == WeaponClass.Tomahawk)
+            {
+                tomahawkConfig = upgradesManager.FirstWeaponConfig;
+                return true;
+            }
+
+            if (upgradesManager.SecondWeaponConfig != null && upgradesManager.SecondWeaponConfig.WeaponClass == WeaponClass.Tomahawk)
+            {
+                tomahawkConfig = upgradesManager.SecondWeaponConfig;
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Closes the Dev Console and applies the Lightning affliction to the active Tomahawk to equip Thunder Hawk.
+        /// </summary>
+        private void EquipThunderHawk()
+        {
+            SetConsoleActive(false);
+
+            if (_isEquippingThunderHawk)
+            {
+                return;
+            }
+
+            if (!TryGetActiveTomahawkConfig(out WeaponConfig tomahawkConfig))
+            {
+                Debug.LogWarning("[DevConsole] Active Tomahawk not found in UpgradesManager. Equip Tomahawk in Gameplay first.");
+                return;
+            }
+
+            if (tomahawkConfig.Afflictions == null)
+            {
+                tomahawkConfig.Afflictions = new List<AfflictionConfig>();
+            }
+            else if (tomahawkConfig.Afflictions.Count == 1
+                     && tomahawkConfig.Afflictions[0] != null
+                     && tomahawkConfig.Afflictions[0].Type == AfflictionType.Lightning)
+            {
+                Debug.Log("[DevConsole] Thunder Hawk (LightningAffliction) is already equipped on active Tomahawk.");
+                return;
+            }
+
+            EquipThunderHawkAsyncAddress(tomahawkConfig).Forget();
+        }
+
+        /// <summary>
+        /// Resets active Tomahawk afflictions and loads LightningAffliction via Addressables without overlapping requests.
+        /// </summary>
+        /// <param name="tomahawkConfig">Active Tomahawk WeaponConfig to mutate.</param>
+        private async UniTaskVoid EquipThunderHawkAsyncAddress(WeaponConfig tomahawkConfig)
+        {
+            _isEquippingThunderHawk = true;
+            try
+            {
+                tomahawkConfig.ResetAfflictions();
+                await tomahawkConfig.AddAffliction(AddressableLabels.LightningAffliction);
+                Debug.Log("[DevConsole] Equipped Thunder Hawk (LightningAffliction) on active Tomahawk.");
+            }
+            finally
+            {
+                _isEquippingThunderHawk = false;
+            }
+        }
+
+        /// <summary>
+        /// Closes the Dev Console and triggers the Tomahawk Special Ability (base, Fire Hawk, or Thunder Hawk).
+        /// </summary>
+        private void TriggerTomahawkSpecial()
+        {
+            SetConsoleActive(false);
+
+            TomahawkAbilityState abilityState = ServiceLocator.TryGet<TomahawkAbilityState>();
+            if (abilityState != null)
+            {
+                abilityState.UseWeaponAbility();
+                Debug.Log("[DevConsole] Triggered Tomahawk Special via TomahawkAbilityState.");
+                return;
+            }
+
+            Events_Weapons.OnUsedSpecialAbility?.Invoke(WeaponClass.Tomahawk);
+            Debug.Log("[DevConsole] TomahawkAbilityState not found directly; invoked Events_Weapons.OnUsedSpecialAbility(Tomahawk).");
+        }
+
+        /// <summary>
+        /// Closes the Dev Console and spawns the Rot-Apple Zombie Boss ("Blightcore") near the player.
+        /// </summary>
+        private void SpawnBlightcoreBoss()
+        {
+            SetConsoleActive(false);
+
+            EnemyBossSpawnManager bossManager = ServiceLocator.TryGet<EnemyBossSpawnManager>();
+            if (bossManager == null)
+            {
+                Debug.LogWarning("[DevConsole] EnemyBossSpawnManager not found in current scene.");
+                return;
+            }
+
+            if (bossManager.SpawnBossByName("Blightcore"))
+            {
+                Debug.Log("[DevConsole] Spawned Blightcore Boss near player.");
+            }
+        }
+
+        /// <summary>
+        /// Deals 25% max health damage to the first active alive BossController to step through boss phases.
+        /// </summary>
+        private void DamageActiveBossQuarter()
+        {
+            EnemyBossSpawnManager bossManager = ServiceLocator.TryGet<EnemyBossSpawnManager>();
+            if (bossManager == null)
+            {
+                Debug.LogWarning("[DevConsole] EnemyBossSpawnManager not found in current scene.");
+                return;
+            }
+
+            BossController boss = bossManager.GetFirstActiveAliveBoss();
+            if (boss == null)
+            {
+                Debug.LogWarning("[DevConsole] No active alive BossController found in current scene.");
+                return;
+            }
+
+            float chunk = Mathf.Ceil(boss.MaxHealth * 0.25f);
+            boss.TakeDamage(chunk);
+            Debug.Log($"[DevConsole] Dealt {chunk} damage to {boss.name}. HP now: {boss.CurrentHealth}/{boss.MaxHealth}");
         }
 
         // --- AUTOMATIC INSTANTIATION ---

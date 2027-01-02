@@ -1,0 +1,811 @@
+fileFormatVersion: 2
+guid: 197d846e09ca133448b0eaa1b3348262
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8968762760703653673
+    second: Tomahawk_Transform_Death_Sheet_96x96_0
+  - first:
+      213: -5212015627335467360
+    second: Tomahawk_Transform_Death_Sheet_96x96_1
+  - first:
+      213: -8912213875125124720
+    second: Tomahawk_Transform_Death_Sheet_96x96_2
+  - first:
+      213: 5747873036631965067
+    second: Tomahawk_Transform_Death_Sheet_96x96_3
+  - first:
+      213: -8005415645778772102
+    second: Tomahawk_Transform_Death_Sheet_96x96_4
+  - first:
+      213: -8577858474920526036
+    second: Tomahawk_Transform_Death_Sheet_96x96_5
+  - first:
+      213: 3549369733037529173
+    second: Tomahawk_Transform_Death_Sheet_96x96_6
+  - first:
+      213: 769924374226893934
+    second: Tomahawk_Transform_Death_Sheet_96x96_7
+  - first:
+      213: -5065511952127735148
+    second: Tomahawk_Transform_Death_Sheet_96x96_8
+  - first:
+      213: 6153328863791535232
+    second: Tomahawk_Transform_Death_Sheet_96x96_9
+  - first:
+      213: 2600224957955096356
+    second: Tomahawk_Transform_Death_Sheet_96x96_10
+  - first:
+      213: 5694836258876600145
+    second: Tomahawk_Transform_Death_Sheet_96x96_11
+  - first:
+      213: -7390140818882197246
+    second: Tomahawk_Transform_Death_Sheet_96x96_12
+  - first:
+      213: -186530704772877627
+    second: Tomahawk_Transform_Death_Sheet_96x96_13
+  - first:
+      213: 4535735164810054891
+    second: Tomahawk_Transform_Death_Sheet_96x96_14
+  - first:
+      213: 5313381516754595705
+    second: Tomahawk_Transform_Death_Sheet_96x96_15
+  - first:
+      213: 7822810486583311841
+    second: Tomahawk_Transform_Death_Sheet_96x96_16
+  - first:
+      213: 6052085690680312456
+    second: Tomahawk_Transform_Death_Sheet_96x96_17
+  - first:
+      213: 2575142816277179876
+    second: Tomahawk_Transform_Death_Sheet_96x96_18
+  - first:
+      213: 6521307648393079157
+    second: Tomahawk_Transform_Death_Sheet_96x96_19
+  - first:
+      213: 8950674055023523828
+    second: Tomahawk_Transform_Death_Sheet_96x96_20
+  - first:
+      213: -584093575329474739
+    second: Tomahawk_Transform_Death_Sheet_96x96_21
+  - first:
+      213: 1195848151071472918
+    second: Tomahawk_Transform_Death_Sheet_96x96_22
+  - first:
+      213: -2370864359156757724
+    second: Tomahawk_Transform_Death_Sheet_96x96_23
+  - first:
+      213: 1414124965461891527
+    second: Tomahawk_Transform_Death_Sheet_96x96_24
+  - first:
+      213: -6557181738141857977
+    second: Tomahawk_Transform_Death_Sheet_96x96_25
+  - first:
+      213: -472200768836043869
+    second: Tomahawk_Transform_Death_Sheet_96x96_26
+  - first:
+      213: 5410075644423502413
+    second: Tomahawk_Transform_Death_Sheet_96x96_27
+  - first:
+      213: 7670153494112929845
+    second: Tomahawk_Transform_Death_Sheet_96x96_28
+  - first:
+      213: 842342026082341006
+    second: Tomahawk_Transform_Death_Sheet_96x96_29
+  - first:
+      213: -2744001103007668560
+    second: Tomahawk_Transform_Death_Sheet_96x96_30
+  - first:
+      213: 1571143467038736376
+    second: Tomahawk_Transform_Death_Sheet_96x96_31
+  - first:
+      213: -5752420173434436949
+    second: Tomahawk_Transform_Death_Sheet_96x96_32
+  - first:
+      213: -6914050647888733304
+    second: Tomahawk_Transform_Death_Sheet_96x96_33
+  - first:
+      213: 1711957314771555198
+    second: Tomahawk_Transform_Death_Sheet_96x96_34
+  - first:
+      213: 339675950234523458
+    second: Tomahawk_Transform_Death_Sheet_96x96_35
+  - first:
+      213: -3076044090898938345
+    second: Tomahawk_Transform_Death_Sheet_96x96_36
+  - first:
+      213: -4894698984822184391
+    second: Tomahawk_Transform_Death_Sheet_96x96_37
+  - first:
+      213: -9221722207309328413
+    second: Tomahawk_Transform_Death_Sheet_96x96_38
+  - first:
+      213: 2030656231581424049
+    second: Tomahawk_Transform_Death_Sheet_96x96_39
+  - first:
+      213: 6974416738556222611
+    second: Tomahawk_Transform_Death_Sheet_96x96_40
+  - first:
+      213: -2191386001402574961
+    second: Tomahawk_Transform_Death_Sheet_96x96_41
+  - first:
+      213: -3253028398799419030
+    second: Tomahawk_Transform_Death_Sheet_96x96_42
+  - first:
+      213: 3293282926705353880
+    second: Tomahawk_Transform_Death_Sheet_96x96_43
+  - first:
+      213: -2366307930807803111
+    second: Tomahawk_Transform_Death_Sheet_96x96_44
+  - first:
+      213: 4324258201895870879
+    second: Tomahawk_Transform_Death_Sheet_96x96_45
+  - first:
+      213: 8515309615356866897
+    second: Tomahawk_Transform_Death_Sheet_96x96_46
+  - first:
+      213: -8908044138699220680
+    second: Tomahawk_Transform_Death_Sheet_96x96_47
+  - first:
+      213: 5269112632661346425
+    second: Tomahawk_Transform_Death_Sheet_96x96_48
+  - first:
+      213: -3679956242235232283
+    second: Tomahawk_Transform_Death_Sheet_96x96_49
+  - first:
+      213: -638210113870806551
+    second: Tomahawk_Transform_Death_Sheet_96x96_50
+  - first:
+      213: 8632601491848629084
+    second: Tomahawk_Transform_Death_Sheet_96x96_51
+  - first:
+      213: 9050786028072075503
+    second: Tomahawk_Transform_Death_Sheet_96x96_52
+  - first:
+      213: -1301978006728607271
+    second: Tomahawk_Transform_Death_Sheet_96x96_53
+  - first:
+      213: 1877991586064036550
+    second: Tomahawk_Transform_Death_Sheet_96x96_54
+  - first:
+      213: 4714391100841496155
+    second: Tomahawk_Transform_Death_Sheet_96x96_55
+  - first:
+      213: -2929360547854230035
+    second: Tomahawk_Transform_Death_Sheet_96x96_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4ab36096eefcc94cadcc4d963404b72
+      internalID: -8968762760703653673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c44c5d24c0068c4687c85e5ddd6b57b
+      internalID: -5212015627335467360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ead5c8b1522d8c40a1c76e9d334c11f
+      internalID: -8912213875125124720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 365c42c69e71b6f458853d6be0898351
+      internalID: 5747873036631965067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a17750cc0102beb4389e2d711b5abc1c
+      internalID: -8005415645778772102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85da6fad832db8d45a1b12a2ccefba4f
+      internalID: -8577858474920526036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6a7ef76009daec4c8237b172da0a45f
+      internalID: 3549369733037529173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fed75fac4b68da74dae35f54e53ecffd
+      internalID: 769924374226893934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67ae3ab939677ba43bcabedcd61f27f3
+      internalID: -5065511952127735148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 710ff170166224d4e99827cbd1bd3a0e
+      internalID: 6153328863791535232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91c98c4a6e8ed104a9644a55c7e22635
+      internalID: 2600224957955096356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a22880a932b7e7940bee0023528cabcc
+      internalID: 5694836258876600145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b140804c8f7ebce42b33d7777c922f7f
+      internalID: -7390140818882197246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa1450f27ef7a55438dac0ec4faa52f5
+      internalID: -186530704772877627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c9ddd6802f12b040aa1ba02bb3310d5
+      internalID: 4535735164810054891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86c135fad1542474fbc9c34b7ebf4fcc
+      internalID: 5313381516754595705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c4c40ca9097548479060ddc8a303c00
+      internalID: 7822810486583311841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74e6400bed9bc4c4284cba34f17fbd74
+      internalID: 6052085690680312456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8c4a4fc07a14b945904e7060cbc7b18
+      internalID: 2575142816277179876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tomahawk_Transform_Death_Sheet_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1965d8bca96383d4e9ce4b21b43da256
+      internalID: 6521307648393079157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 852179aa4bf1b6245aa5b9fea8921d09
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Tomahawk_Transform_Death_Sheet_96x96_0: -8968762760703653673
+      Tomahawk_Transform_Death_Sheet_96x96_1: -5212015627335467360
+      Tomahawk_Transform_Death_Sheet_96x96_10: 2600224957955096356
+      Tomahawk_Transform_Death_Sheet_96x96_11: 5694836258876600145
+      Tomahawk_Transform_Death_Sheet_96x96_12: -7390140818882197246
+      Tomahawk_Transform_Death_Sheet_96x96_13: -186530704772877627
+      Tomahawk_Transform_Death_Sheet_96x96_14: 4535735164810054891
+      Tomahawk_Transform_Death_Sheet_96x96_15: 5313381516754595705
+      Tomahawk_Transform_Death_Sheet_96x96_16: 7822810486583311841
+      Tomahawk_Transform_Death_Sheet_96x96_17: 6052085690680312456
+      Tomahawk_Transform_Death_Sheet_96x96_18: 2575142816277179876
+      Tomahawk_Transform_Death_Sheet_96x96_19: 6521307648393079157
+      Tomahawk_Transform_Death_Sheet_96x96_2: -8912213875125124720
+      Tomahawk_Transform_Death_Sheet_96x96_20: 8950674055023523828
+      Tomahawk_Transform_Death_Sheet_96x96_21: -584093575329474739
+      Tomahawk_Transform_Death_Sheet_96x96_22: 1195848151071472918
+      Tomahawk_Transform_Death_Sheet_96x96_23: -2370864359156757724
+      Tomahawk_Transform_Death_Sheet_96x96_24: 1414124965461891527
+      Tomahawk_Transform_Death_Sheet_96x96_25: -6557181738141857977
+      Tomahawk_Transform_Death_Sheet_96x96_26: -472200768836043869
+      Tomahawk_Transform_Death_Sheet_96x96_27: 5410075644423502413
+      Tomahawk_Transform_Death_Sheet_96x96_28: 7670153494112929845
+      Tomahawk_Transform_Death_Sheet_96x96_29: 842342026082341006
+      Tomahawk_Transform_Death_Sheet_96x96_3: 5747873036631965067
+      Tomahawk_Transform_Death_Sheet_96x96_30: -2744001103007668560
+      Tomahawk_Transform_Death_Sheet_96x96_31: 1571143467038736376
+      Tomahawk_Transform_Death_Sheet_96x96_32: -5752420173434436949
+      Tomahawk_Transform_Death_Sheet_96x96_33: -6914050647888733304
+      Tomahawk_Transform_Death_Sheet_96x96_34: 1711957314771555198
+      Tomahawk_Transform_Death_Sheet_96x96_35: 339675950234523458
+      Tomahawk_Transform_Death_Sheet_96x96_36: -3076044090898938345
+      Tomahawk_Transform_Death_Sheet_96x96_37: -4894698984822184391
+      Tomahawk_Transform_Death_Sheet_96x96_38: -9221722207309328413
+      Tomahawk_Transform_Death_Sheet_96x96_39: 2030656231581424049
+      Tomahawk_Transform_Death_Sheet_96x96_4: -8005415645778772102
+      Tomahawk_Transform_Death_Sheet_96x96_40: 6974416738556222611
+      Tomahawk_Transform_Death_Sheet_96x96_41: -2191386001402574961
+      Tomahawk_Transform_Death_Sheet_96x96_42: -3253028398799419030
+      Tomahawk_Transform_Death_Sheet_96x96_43: 3293282926705353880
+      Tomahawk_Transform_Death_Sheet_96x96_44: -2366307930807803111
+      Tomahawk_Transform_Death_Sheet_96x96_45: 4324258201895870879
+      Tomahawk_Transform_Death_Sheet_96x96_46: 8515309615356866897
+      Tomahawk_Transform_Death_Sheet_96x96_47: -8908044138699220680
+      Tomahawk_Transform_Death_Sheet_96x96_48: 5269112632661346425
+      Tomahawk_Transform_Death_Sheet_96x96_49: -3679956242235232283
+      Tomahawk_Transform_Death_Sheet_96x96_5: -8577858474920526036
+      Tomahawk_Transform_Death_Sheet_96x96_50: -638210113870806551
+      Tomahawk_Transform_Death_Sheet_96x96_51: 8632601491848629084
+      Tomahawk_Transform_Death_Sheet_96x96_52: 9050786028072075503
+      Tomahawk_Transform_Death_Sheet_96x96_53: -1301978006728607271
+      Tomahawk_Transform_Death_Sheet_96x96_54: 1877991586064036550
+      Tomahawk_Transform_Death_Sheet_96x96_55: 4714391100841496155
+      Tomahawk_Transform_Death_Sheet_96x96_56: -2929360547854230035
+      Tomahawk_Transform_Death_Sheet_96x96_6: 3549369733037529173
+      Tomahawk_Transform_Death_Sheet_96x96_7: 769924374226893934
+      Tomahawk_Transform_Death_Sheet_96x96_8: -5065511952127735148
+      Tomahawk_Transform_Death_Sheet_96x96_9: 6153328863791535232
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -23,6 +23,7 @@ namespace Shared.Events
 
         public static event Func<WeaponConfig, UpgradeAfflictionData, bool> OnTryPlayWeaponTransformShowcase;
         public static event Func<WeaponClass, AfflictionType, bool> OnTryPlayWeaponTransformPreview;
+        public static event Func<string, bool> OnTryPlayWeaponTransformPreviewById;
 
         /// <summary>
         /// Resets static showcase state and delegates when Domain Reload is disabled.
@@ -31,8 +32,16 @@ namespace Shared.Events
         private static void ResetStaticState()
         {
             IsWeaponTransformShowcaseActive = false;
+            OnHoveredUpgrade = null;
+            OnActiveUpgradeWeaponSlotChanged = null;
+            OnUpgradeDataChanged = null;
+            OnChosenWeapon = null;
+            OnActivateUpgradePanel = null;
+            OnActivateUpgradeAfflictionPanel = null;
+            OnRoundStarted = null;
             OnTryPlayWeaponTransformShowcase = null;
             OnTryPlayWeaponTransformPreview = null;
+            OnTryPlayWeaponTransformPreviewById = null;
         }
 
         /// <summary>
@@ -86,6 +95,30 @@ namespace Shared.Events
             for (int handlerIndex = 0; handlerIndex < invocationList.Length; handlerIndex++)
             {
                 if (invocationList[handlerIndex] is Func<WeaponClass, AfflictionType, bool> handler && handler(weaponClass, afflictionType))
+                {
+                    handled = true;
+                }
+            }
+
+            return handled;
+        }
+
+        /// <summary>
+        /// Notifies showcase listeners to preview a transformation sequence by its non-elemental ShowcaseId.
+        /// </summary>
+        /// <param name="showcaseId">Configured ShowcaseId key (e.g., ShowcaseIds.DeathHawk).</param>
+        public static bool TryPlayWeaponTransformPreviewById(string showcaseId)
+        {
+            if (string.IsNullOrWhiteSpace(showcaseId) || OnTryPlayWeaponTransformPreviewById == null)
+            {
+                return false;
+            }
+
+            bool handled = false;
+            Delegate[] invocationList = OnTryPlayWeaponTransformPreviewById.GetInvocationList();
+            for (int handlerIndex = 0; handlerIndex < invocationList.Length; handlerIndex++)
+            {
+                if (invocationList[handlerIndex] is Func<string, bool> handler && handler(showcaseId))
                 {
                     handled = true;
                 }

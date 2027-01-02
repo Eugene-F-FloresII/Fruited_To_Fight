@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Data.WeaponTransformConfig
   WeaponClass: 2
   AfflictionType: 1
+  ShowcaseId: 
   TransformAnimatorRef:
     m_AssetGUID: 2ba143535ec9d0a4e862b7c3372ab15d
     m_SubObjectName: 
@@ -32,10 +33,56 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+  IntroBoltAnimatorRef:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  FloorStripAnimatorRef:
+    m_AssetGUID: 3020ab92ed2bf864fbab2e3eb32252c2
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  UseInvertedTopCanopy: 0
+  FloorSkirtColor: {r: 1, g: 0.9137255, b: 0.28627452, a: 1}
+  CanopySkirtColor: {r: 0.09411765, g: 0.078431375, b: 0.14509805, a: 1}
+  SwarmWispAnimatorRef:
+    m_AssetGUID: 3931dec83b28dfc4c8985e44038f384b
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  WispsRiseFromFloor: 1
+  FullScreenSpanBolts: 0
+  EnableExecutionerScytheAct: 0
+  ScytheAnimatorRef:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  CleaveSlashAnimatorRef:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  ScytheShardAnimatorRef:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  IntroStrikeBeatsList: []
   ShockwaveTintColor: {r: 1, g: 1, b: 1, a: 1}
   RevealTitle: FIRE HAWK!
   RevealTitleColor: {r: 1, g: 0.9137255, b: 0.28627452, a: 1}
+  RevealSubtitle: INFERNO-FORGED EVOLUTION
+  RevealSubtitleColor: {r: 1, g: 0.99215686, b: 0.8745098, a: 1}
   ScreenFlashColor: {r: 1, g: 0.9490196, b: 0.69803923, a: 1}
+  ImpactColor2: {r: 0.23921569, g: 0.20784314, b: 0.30980393, a: 1}
   PlaybackSpeed: 1
   RevealHoldSeconds: 1
   ExitZoomScale: 1.65

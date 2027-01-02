@@ -58,6 +58,12 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+  _thunderSpecialPrefabRef:
+    m_AssetGUID: 10240540ea0a3aa4fb564ce5759e8973
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
   _target: {fileID: 0}
   _projectileScale: 2
   _minOrbitRadius: 1.6

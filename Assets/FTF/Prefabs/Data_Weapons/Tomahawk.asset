@@ -37,4 +37,5 @@ MonoBehaviour:
   AbilityRadius: 6
   AbilitySpawnCount: 7
   AbilitySpeed: 300
-  Afflictions: []
+  Afflictions:
+  - {fileID: 11400000, guid: 1db174a37fc01bb41a7ea04f481dabdd, type: 2}

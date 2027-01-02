@@ -25260,6 +25260,14 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     SpawnRound: 5
     SpawnOnDivisibleRound: 1
+  - ConfigReference:
+      m_AssetGUID: 523dfb529b1d6b541a1bfefdccfe2eb6
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    SpawnRound: 3
+    SpawnOnDivisibleRound: 0
   _camera: {fileID: 519420031}
   _activeEnemyCount: {fileID: 11400000, guid: a2f91ca57845bbd44a373ab4e7140224, type: 2}
   _spawnMode: 0

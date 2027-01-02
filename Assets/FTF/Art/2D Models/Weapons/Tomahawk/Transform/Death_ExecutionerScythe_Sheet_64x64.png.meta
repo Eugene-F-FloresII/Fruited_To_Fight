@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: 79467b5001a92534cb32242e0f0d0e5c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7449398776652265381
+    second: Death_ExecutionerScythe_Sheet_64x64_0
+  - first:
+      213: -1461696572732775629
+    second: Death_ExecutionerScythe_Sheet_64x64_1
+  - first:
+      213: -6662096881523426916
+    second: Death_ExecutionerScythe_Sheet_64x64_2
+  - first:
+      213: -2192865809648863044
+    second: Death_ExecutionerScythe_Sheet_64x64_3
+  - first:
+      213: 2158651251925445464
+    second: Death_ExecutionerScythe_Sheet_64x64_4
+  - first:
+      213: 1524054671920319978
+    second: Death_ExecutionerScythe_Sheet_64x64_5
+  - first:
+      213: -6741296695248969321
+    second: Death_ExecutionerScythe_Sheet_64x64_6
+  - first:
+      213: -4023754886610111693
+    second: Death_ExecutionerScythe_Sheet_64x64_7
+  - first:
+      213: -2502124413434909675
+    second: Death_ExecutionerScythe_Sheet_64x64_8
+  - first:
+      213: 5923411239781870893
+    second: Death_ExecutionerScythe_Sheet_64x64_9
+  - first:
+      213: -4317565348313176460
+    second: Death_ExecutionerScythe_Sheet_64x64_10
+  - first:
+      213: -4178746869333553651
+    second: Death_ExecutionerScythe_Sheet_64x64_11
+  - first:
+      213: -571212646346970979
+    second: Death_ExecutionerScythe_Sheet_64x64_12
+  - first:
+      213: 7803144561533422405
+    second: Death_ExecutionerScythe_Sheet_64x64_13
+  - first:
+      213: -4537106540786307451
+    second: Death_ExecutionerScythe_Sheet_64x64_14
+  - first:
+      213: 4998049188826012361
+    second: Death_ExecutionerScythe_Sheet_64x64_15
+  - first:
+      213: 5458948482902913171
+    second: Death_ExecutionerScythe_Sheet_64x64_16
+  - first:
+      213: -7753854428954323645
+    second: Death_ExecutionerScythe_Sheet_64x64_17
+  - first:
+      213: -5725412426476588722
+    second: Death_ExecutionerScythe_Sheet_64x64_18
+  - first:
+      213: -6219515958199097321
+    second: Death_ExecutionerScythe_Sheet_64x64_19
+  - first:
+      213: -5210142010068737565
+    second: Death_ExecutionerScythe_Sheet_64x64_20
+  - first:
+      213: 3583634486723619434
+    second: Death_ExecutionerScythe_Sheet_64x64_21
+  - first:
+      213: -1085564758335785354
+    second: Death_ExecutionerScythe_Sheet_64x64_22
+  - first:
+      213: 1687757516562373833
+    second: Death_ExecutionerScythe_Sheet_64x64_23
+  - first:
+      213: -6123260838140257640
+    second: Death_ExecutionerScythe_Sheet_64x64_24
+  - first:
+      213: -2016282825396970210
+    second: Death_ExecutionerScythe_Sheet_64x64_25
+  - first:
+      213: -9106400279362763662
+    second: Death_ExecutionerScythe_Sheet_64x64_26
+  - first:
+      213: -1501555267258233600
+    second: Death_ExecutionerScythe_Sheet_64x64_27
+  - first:
+      213: 6578436532435101367
+    second: Death_ExecutionerScythe_Sheet_64x64_28
+  - first:
+      213: -1888916280432545766
+    second: Death_ExecutionerScythe_Sheet_64x64_29
+  - first:
+      213: -958259562503888363
+    second: Death_ExecutionerScythe_Sheet_64x64_30
+  - first:
+      213: -2632348276117747938
+    second: Death_ExecutionerScythe_Sheet_64x64_31
+  - first:
+      213: 7762210005581944864
+    second: Death_ExecutionerScythe_Sheet_64x64_32
+  - first:
+      213: 5569413397162994108
+    second: Death_ExecutionerScythe_Sheet_64x64_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Death_ExecutionerScythe_Sheet_64x64_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c878fc7509a479049b2b29451e05b284
+      internalID: -7449398776652265381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_ExecutionerScythe_Sheet_64x64_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eea4d425ea66bbe439d250ba37fa6b49
+      internalID: -1461696572732775629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_ExecutionerScythe_Sheet_64x64_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ad30dc09a9e21d419c2acba05b764c8
+      internalID: -6662096881523426916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_ExecutionerScythe_Sheet_64x64_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f442723d289bc4046a7645587cd61395
+      internalID: -2192865809648863044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_ExecutionerScythe_Sheet_64x64_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5c3a947c4409124e81f66e186c10914
+      internalID: 2158651251925445464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_ExecutionerScythe_Sheet_64x64_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d15bc2f3a4d83e45b2a890718cbb466
+      internalID: 1524054671920319978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_ExecutionerScythe_Sheet_64x64_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5832a5b2db7a5404f9d3f667ba928494
+      internalID: -6741296695248969321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_ExecutionerScythe_Sheet_64x64_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d4b0997d3938514b912c651a055a0a0
+      internalID: -4023754886610111693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 584598dd6a565314d96c0e11925d90ee
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Death_ExecutionerScythe_Sheet_64x64_0: -7449398776652265381
+      Death_ExecutionerScythe_Sheet_64x64_1: -1461696572732775629
+      Death_ExecutionerScythe_Sheet_64x64_10: -4317565348313176460
+      Death_ExecutionerScythe_Sheet_64x64_11: -4178746869333553651
+      Death_ExecutionerScythe_Sheet_64x64_12: -571212646346970979
+      Death_ExecutionerScythe_Sheet_64x64_13: 7803144561533422405
+      Death_ExecutionerScythe_Sheet_64x64_14: -4537106540786307451
+      Death_ExecutionerScythe_Sheet_64x64_15: 4998049188826012361
+      Death_ExecutionerScythe_Sheet_64x64_16: 5458948482902913171
+      Death_ExecutionerScythe_Sheet_64x64_17: -7753854428954323645
+      Death_ExecutionerScythe_Sheet_64x64_18: -5725412426476588722
+      Death_ExecutionerScythe_Sheet_64x64_19: -6219515958199097321
+      Death_ExecutionerScythe_Sheet_64x64_2: -6662096881523426916
+      Death_ExecutionerScythe_Sheet_64x64_20: -5210142010068737565
+      Death_ExecutionerScythe_Sheet_64x64_21: 3583634486723619434
+      Death_ExecutionerScythe_Sheet_64x64_22: -1085564758335785354
+      Death_ExecutionerScythe_Sheet_64x64_23: 1687757516562373833
+      Death_ExecutionerScythe_Sheet_64x64_24: -6123260838140257640
+      Death_ExecutionerScythe_Sheet_64x64_25: -2016282825396970210
+      Death_ExecutionerScythe_Sheet_64x64_26: -9106400279362763662
+      Death_ExecutionerScythe_Sheet_64x64_27: -1501555267258233600
+      Death_ExecutionerScythe_Sheet_64x64_28: 6578436532435101367
+      Death_ExecutionerScythe_Sheet_64x64_29: -1888916280432545766
+      Death_ExecutionerScythe_Sheet_64x64_3: -2192865809648863044
+      Death_ExecutionerScythe_Sheet_64x64_30: -958259562503888363
+      Death_ExecutionerScythe_Sheet_64x64_31: -2632348276117747938
+      Death_ExecutionerScythe_Sheet_64x64_32: 7762210005581944864
+      Death_ExecutionerScythe_Sheet_64x64_33: 5569413397162994108
+      Death_ExecutionerScythe_Sheet_64x64_4: 2158651251925445464
+      Death_ExecutionerScythe_Sheet_64x64_5: 1524054671920319978
+      Death_ExecutionerScythe_Sheet_64x64_6: -6741296695248969321
+      Death_ExecutionerScythe_Sheet_64x64_7: -4023754886610111693
+      Death_ExecutionerScythe_Sheet_64x64_8: -2502124413434909675
+      Death_ExecutionerScythe_Sheet_64x64_9: 5923411239781870893
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

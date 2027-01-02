@@ -28,6 +28,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Tomahawk
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3020ab92ed2bf864fbab2e3eb32252c2
+    m_Address: Assets/FTF/Animations/UI/Fire_GroundInferno.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 31a7e3e5b249e5d499f3e9d9823033af
     m_Address: Assets/FTF/Prefabs/Weapon/Tomahawk.prefab
     m_ReadOnly: 0
@@ -38,6 +44,62 @@ MonoBehaviour:
     m_Address: Assets/FTF/Prefabs/WeaponPrefabs/TomahawkSpawner.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 348193657072e18489ca5d896809d693
+    m_Address: Assets/FTF/Prefabs/Data_Transform/Tomahawk_DeathTransformConfig.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    - WeaponTransformConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3931dec83b28dfc4c8985e44038f384b
+    m_Address: Assets/FTF/Animations/UI/Fire_FlameWisp.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5c0bcfe189686514c86baf5801e2551e
+    m_Address: Assets/FTF/Animations/UI/Death_ScytheShards.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6434145955714e37e5c60ea8178cdd66
+    m_Address: Assets/FTF/Animations/UI/Thunder_LightningBolt.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7728cbaa4db32e505ee50d6a708b67dd
+    m_Address: Assets/FTF/Prefabs/Data_Transform/Tomahawk_ThunderTransformConfig.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    - WeaponTransformConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 790163a7119fc9a41bb7107e3f8e6152
+    m_Address: Assets/FTF/Animations/UI/Thunder_ArcWisp.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7bf7cf2217cc67b4389712189533e89d
+    m_Address: Assets/FTF/Animations/UI/Thunder_StormFloor.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 964cc8aa1bc3ca845a6ef44532dd783f
+    m_Address: Assets/FTF/Animations/UI/Death_AshShockwave.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 970b3305822a3794993b65bca56fdf1f
+    m_Address: Assets/FTF/Animations/UI/Death_ExecutionerScythe.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: acebfcc2305e2de4c894bbc6e157cfb9
     m_Address: Assets/FTF/Prefabs/Data_Transform/Tomahawk_FireTransformConfig.asset
@@ -60,6 +122,30 @@ MonoBehaviour:
     - Tomahawk
     - TomahawkConfig
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8faf4300e3bdf746a2be118bd0ab85a
+    m_Address: Assets/FTF/Animations/UI/Death_SoulWraith.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ce3a956709b387be0533878804f99b1f
+    m_Address: Assets/FTF/Animations/UI/Thunder_ShockwaveRing.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d88a8c4380b72a4458b6f3ad40663a8d
+    m_Address: Assets/FTF/Animations/UI/Death_CleaveSlash.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: deccb7da9145ac54994cfffeb6924268
+    m_Address: Assets/FTF/Animations/UI/Tomahawk_Transform_Death.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e25e6241b0aceac4c9b816e19d8c1f7b
     m_Address: Assets/FTF/Prefabs/Data_Weapons/Tomahawk.asset
     m_ReadOnly: 0
@@ -68,6 +154,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eb7f2f77f43c29945b7741309dece18d
     m_Address: Assets/FTF/Animations/UI/Fire_ShockwaveRing.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7fb84c89c48ba80084a86567a2e18de
+    m_Address: Assets/FTF/Animations/UI/Tomahawk_Transform_Thunder.controller
     m_ReadOnly: 0
     m_SerializedLabels:
     - Tomahawk

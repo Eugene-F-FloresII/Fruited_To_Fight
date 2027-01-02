@@ -1,0 +1,335 @@
+fileFormatVersion: 2
+guid: 5b7ced2cc15f5ed47a7d83a8614bba61
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5836450161777737953
+    second: Death_AshShockwave_Sheet_96x96_0
+  - first:
+      213: -1699693786907087208
+    second: Death_AshShockwave_Sheet_96x96_1
+  - first:
+      213: -3991674964641323573
+    second: Death_AshShockwave_Sheet_96x96_2
+  - first:
+      213: 2681426942279624687
+    second: Death_AshShockwave_Sheet_96x96_3
+  - first:
+      213: -342400188902585091
+    second: Death_AshShockwave_Sheet_96x96_4
+  - first:
+      213: 2656353899194551033
+    second: Death_AshShockwave_Sheet_96x96_5
+  - first:
+      213: 8070319092831971757
+    second: Death_AshShockwave_Sheet_96x96_6
+  - first:
+      213: -8860030180698727349
+    second: Death_AshShockwave_Sheet_96x96_7
+  - first:
+      213: -6381637489397913710
+    second: Death_AshShockwave_Sheet_96x96_8
+  - first:
+      213: -6304323846528680106
+    second: Death_AshShockwave_Sheet_96x96_9
+  - first:
+      213: -7980553660745098120
+    second: Death_AshShockwave_Sheet_96x96_10
+  - first:
+      213: 8536065770842420568
+    second: Death_AshShockwave_Sheet_96x96_11
+  - first:
+      213: -55128240373203911
+    second: Death_AshShockwave_Sheet_96x96_12
+  - first:
+      213: 464801004999168006
+    second: Death_AshShockwave_Sheet_96x96_13
+  - first:
+      213: -5375885199718339846
+    second: Death_AshShockwave_Sheet_96x96_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Death_AshShockwave_Sheet_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68646b1a53d6fd7428bae8bbdb5ce602
+      internalID: -5836450161777737953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_AshShockwave_Sheet_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7f1c148518b43e4e942fed3575e2c0d
+      internalID: -1699693786907087208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_AshShockwave_Sheet_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ce1bed372b2b8748bda0e4f45e7a256
+      internalID: -3991674964641323573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_AshShockwave_Sheet_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06cb13529396ecb4cbf7762c57d6bca4
+      internalID: 2681426942279624687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_AshShockwave_Sheet_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc38c93d8e089a34a96a6069a53f0e89
+      internalID: -342400188902585091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_AshShockwave_Sheet_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 152f1b48befed964a8ceb32f1ba0f8a0
+      internalID: 2656353899194551033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4d6439bec88ece14893b513a837635a2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Death_AshShockwave_Sheet_96x96_0: -5836450161777737953
+      Death_AshShockwave_Sheet_96x96_1: -1699693786907087208
+      Death_AshShockwave_Sheet_96x96_10: -7980553660745098120
+      Death_AshShockwave_Sheet_96x96_11: 8536065770842420568
+      Death_AshShockwave_Sheet_96x96_12: -55128240373203911
+      Death_AshShockwave_Sheet_96x96_13: 464801004999168006
+      Death_AshShockwave_Sheet_96x96_14: -5375885199718339846
+      Death_AshShockwave_Sheet_96x96_2: -3991674964641323573
+      Death_AshShockwave_Sheet_96x96_3: 2681426942279624687
+      Death_AshShockwave_Sheet_96x96_4: -342400188902585091
+      Death_AshShockwave_Sheet_96x96_5: 2656353899194551033
+      Death_AshShockwave_Sheet_96x96_6: 8070319092831971757
+      Death_AshShockwave_Sheet_96x96_7: -8860030180698727349
+      Death_AshShockwave_Sheet_96x96_8: -6381637489397913710
+      Death_AshShockwave_Sheet_96x96_9: -6304323846528680106
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

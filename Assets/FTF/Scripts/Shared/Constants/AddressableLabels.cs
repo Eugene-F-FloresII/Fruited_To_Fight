@@ -6,5 +6,6 @@ namespace Shared.Constants
     public static class AddressableLabels
     {
         public const string WeaponTransformConfig = "WeaponTransformConfig";
+        public const string LightningAffliction = "LightningAffliction";
     }
 }

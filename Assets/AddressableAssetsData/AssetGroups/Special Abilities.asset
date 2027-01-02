@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Special Abilities
   m_GUID: 51a0e17ac7f01ad4885fa1872faaca2f
   m_SerializeEntries:
+  - m_GUID: 10240540ea0a3aa4fb564ce5759e8973
+    m_Address: Assets/FTF/Prefabs/Weapon/SpecialAbilities/ThunderHawkSpecialProjectile.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tomahawk
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4218c4e6bfdd1a8488fc486703e05e1b
     m_Address: Assets/FTF/Prefabs/Weapon/SpecialAbilities/FireHawkSpecialProjectile.prefab
     m_ReadOnly: 0

@@ -1,0 +1,371 @@
+fileFormatVersion: 2
+guid: 4bbee8c6d2ed90b4c8644b5222427f30
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2593944373334525384
+    second: RotAppleHazard_Explode_Sheet_48x48_0
+  - first:
+      213: 8532264341211058398
+    second: RotAppleHazard_Explode_Sheet_48x48_1
+  - first:
+      213: -7344936328372575811
+    second: RotAppleHazard_Explode_Sheet_48x48_2
+  - first:
+      213: -136870467497189511
+    second: RotAppleHazard_Explode_Sheet_48x48_3
+  - first:
+      213: -3680166002572039158
+    second: RotAppleHazard_Explode_Sheet_48x48_4
+  - first:
+      213: -5970124032076589357
+    second: RotAppleHazard_Explode_Sheet_48x48_5
+  - first:
+      213: 4935808353473586060
+    second: RotAppleHazard_Explode_Sheet_48x48_6
+  - first:
+      213: 1840069655150713942
+    second: RotAppleHazard_Explode_Sheet_48x48_7
+  - first:
+      213: 4754466363117861334
+    second: RotAppleHazard_Explode_Sheet_48x48_8
+  - first:
+      213: -4298546080373890662
+    second: RotAppleHazard_Explode_Sheet_48x48_9
+  - first:
+      213: -8280720910362287999
+    second: RotAppleHazard_Explode_Sheet_48x48_10
+  - first:
+      213: 1653416581824677355
+    second: RotAppleHazard_Explode_Sheet_48x48_11
+  - first:
+      213: 4368243443901749329
+    second: RotAppleHazard_Explode_Sheet_48x48_12
+  - first:
+      213: 7379916390526059669
+    second: RotAppleHazard_Explode_Sheet_48x48_13
+  - first:
+      213: -5684369343973426569
+    second: RotAppleHazard_Explode_Sheet_48x48_14
+  - first:
+      213: 2763973170426357558
+    second: RotAppleHazard_Explode_Sheet_48x48_15
+  - first:
+      213: 4600545477436551594
+    second: RotAppleHazard_Explode_Sheet_48x48_16
+  - first:
+      213: 2483605023453590955
+    second: RotAppleHazard_Explode_Sheet_48x48_17
+  - first:
+      213: 8513907818165452727
+    second: RotAppleHazard_Explode_Sheet_48x48_18
+  - first:
+      213: 6617405638925930588
+    second: RotAppleHazard_Explode_Sheet_48x48_19
+  - first:
+      213: 3286990604642351906
+    second: RotAppleHazard_Explode_Sheet_48x48_20
+  - first:
+      213: 7840587907774724726
+    second: RotAppleHazard_Explode_Sheet_48x48_21
+  - first:
+      213: -3851809002712341224
+    second: RotAppleHazard_Explode_Sheet_48x48_22
+  - first:
+      213: -3201858405790474704
+    second: RotAppleHazard_Explode_Sheet_48x48_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RotAppleHazard_Explode_Sheet_48x48_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8947c353caae373498009441d5c6d7a0
+      internalID: -2593944373334525384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RotAppleHazard_Explode_Sheet_48x48_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6156c7473729c0f48b61c715188dc06a
+      internalID: 8532264341211058398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RotAppleHazard_Explode_Sheet_48x48_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaae18adb61eb5a4a8cf5bf86c37c8d5
+      internalID: -7344936328372575811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RotAppleHazard_Explode_Sheet_48x48_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28c118e0eaf3f834c9860f4f0df08f60
+      internalID: -136870467497189511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RotAppleHazard_Explode_Sheet_48x48_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaf92758d17f8ce44a12ab27ad130373
+      internalID: -3680166002572039158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RotAppleHazard_Explode_Sheet_48x48_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50f37b295209a284992aa00055d8c893
+      internalID: -5970124032076589357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8ca7480e41e897e4283d02c1e4ad6862
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RotAppleHazard_Explode_Sheet_48x48_0: -2593944373334525384
+      RotAppleHazard_Explode_Sheet_48x48_1: 8532264341211058398
+      RotAppleHazard_Explode_Sheet_48x48_10: -8280720910362287999
+      RotAppleHazard_Explode_Sheet_48x48_11: 1653416581824677355
+      RotAppleHazard_Explode_Sheet_48x48_12: 4368243443901749329
+      RotAppleHazard_Explode_Sheet_48x48_13: 7379916390526059669
+      RotAppleHazard_Explode_Sheet_48x48_14: -5684369343973426569
+      RotAppleHazard_Explode_Sheet_48x48_15: 2763973170426357558
+      RotAppleHazard_Explode_Sheet_48x48_16: 4600545477436551594
+      RotAppleHazard_Explode_Sheet_48x48_17: 2483605023453590955
+      RotAppleHazard_Explode_Sheet_48x48_18: 8513907818165452727
+      RotAppleHazard_Explode_Sheet_48x48_19: 6617405638925930588
+      RotAppleHazard_Explode_Sheet_48x48_2: -7344936328372575811
+      RotAppleHazard_Explode_Sheet_48x48_20: 3286990604642351906
+      RotAppleHazard_Explode_Sheet_48x48_21: 7840587907774724726
+      RotAppleHazard_Explode_Sheet_48x48_22: -3851809002712341224
+      RotAppleHazard_Explode_Sheet_48x48_23: -3201858405790474704
+      RotAppleHazard_Explode_Sheet_48x48_3: -136870467497189511
+      RotAppleHazard_Explode_Sheet_48x48_4: -3680166002572039158
+      RotAppleHazard_Explode_Sheet_48x48_5: -5970124032076589357
+      RotAppleHazard_Explode_Sheet_48x48_6: 4935808353473586060
+      RotAppleHazard_Explode_Sheet_48x48_7: 1840069655150713942
+      RotAppleHazard_Explode_Sheet_48x48_8: 4754466363117861334
+      RotAppleHazard_Explode_Sheet_48x48_9: -4298546080373890662
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

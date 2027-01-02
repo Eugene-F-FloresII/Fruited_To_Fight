@@ -38,23 +38,55 @@ namespace Controllers
         [SerializeField] private Animator _weaponTransformAnimator;
         [SerializeField] private WeaponTransformEventRelay _eventRelay;
 
+        [Header("Intro Bolt VFX Pool (Optional)")]
+        [SerializeField] private List<Image> _introBoltImagesList = new List<Image>();
+        [SerializeField] private List<Animator> _introBoltAnimatorsList = new List<Animator>();
+
+        [Header("Full-Screen Modular Layer References (Optional)")]
+        [SerializeField] private RectTransform _floorStripContainer;
+        [SerializeField] private List<Image> _floorTileImagesList = new List<Image>();
+        [SerializeField] private List<Animator> _floorTileAnimatorsList = new List<Animator>();
+        [SerializeField] private Image _floorSkirtImage;
+        [SerializeField] private RectTransform _canopyStripContainer;
+        [SerializeField] private List<Image> _canopyTileImagesList = new List<Image>();
+        [SerializeField] private List<Animator> _canopyTileAnimatorsList = new List<Animator>();
+        [SerializeField] private Image _canopySkirtImage;
+        [SerializeField] private List<Image> _swarmWispImagesList = new List<Image>();
+        [SerializeField] private List<Animator> _swarmWispAnimatorsList = new List<Animator>();
+        [SerializeField] private Image _scytheImage;
+        [SerializeField] private Animator _scytheAnimator;
+        [SerializeField] private Image _cleaveSlashImage;
+        [SerializeField] private Animator _cleaveSlashAnimator;
+        [SerializeField] private List<Image> _scytheShardImagesList = new List<Image>();
+        [SerializeField] private List<Animator> _scytheShardAnimatorsList = new List<Animator>();
+
         [Header("Reveal Banner")]
         [SerializeField] private TMP_Text _revealTitleText;
+        [SerializeField] private TMP_Text _revealSubtitleText;
 
         private static readonly int _playTransformStateHash = Animator.StringToHash("PlayTransform");
         private static readonly int _playIdleStateHash = Animator.StringToHash("PlayIdle");
         private static readonly int _idleHiddenStateHash = Animator.StringToHash("Idle_Hidden");
         private static readonly int _playRingStateHash = Animator.StringToHash("PlayRing");
+        private static readonly int _playBoltStateHash = Animator.StringToHash("PlayBolt");
+        private static readonly int _playLoopStateHash = Animator.StringToHash("PlayLoop");
+        private static readonly int _playScytheStateHash = Animator.StringToHash("PlayScythe");
+        private static readonly int _playCleaveStateHash = Animator.StringToHash("PlayCleave");
+        private static readonly int _playShardStateHash = Animator.StringToHash("PlayShard");
         private static readonly Color _backdropBaseColor = new Color(0.0784f, 0.0549f, 0.1098f, 0f);
-        private static readonly Color _impactColor1 = new Color(0.0941f, 0.0784f, 0.1451f, 0.94f);
-        private static readonly Color _impactColor2 = new Color(0.2392f, 0.2078f, 0.3098f, 0.94f);
+        private static readonly Color _impactColor1 = new Color(0.0941f, 0.0784f, 0.1451f, 1f);
+        private static readonly Color _impactColor2 = new Color(0.2392f, 0.2078f, 0.3098f, 1f);
+        private static readonly List<float> _floorWispOrbitAnglesList = new List<float> { -2.55f, -2.05f, 2.55f, 2.05f, -0.58f, -1.08f, 0.58f, 1.08f };
+        private static readonly List<float> _floorWispStartXsList = new List<float> { -420f, -300f, -180f, -70f, 70f, 180f, 300f, 420f };
 
         private readonly List<WeaponTransformConfig> _configsList = new List<WeaponTransformConfig>();
         private readonly List<AsyncOperationHandle> _activeRunHandlesList = new List<AsyncOperationHandle>();
         private readonly List<Tween> _activeTweensList = new List<Tween>();
+        private readonly List<Tween> _modularTweensList = new List<Tween>();
 
         private AsyncOperationHandle<IList<WeaponTransformConfig>> _configsHandle;
         private CancellationTokenSource _showcaseCts;
+        private CancellationTokenSource _preImpactCts;
         private UniTaskCompletionSource _transformCompleteTcs;
         private UniTaskCompletionSource _tapDismissTcs;
 
@@ -69,9 +101,24 @@ namespace Controllers
         private Vector3 _cameraShakeOrigin;
         private Vector3 _weaponRestLocalPos;
         private Vector2 _weaponRestSizeDelta;
+        private Vector2 _introBoltRestSizeDelta = new Vector2(256f, 384f);
+        private Vector2 _introBoltRestAnchoredPos = new Vector2(0f, 68f);
         private float _previousTimeScale = 1f;
         private float _activePlaybackSpeed = 1f;
         private float _activeShockwaveClipLength = 0.54f;
+        private float _activeIntroBoltClipLength = 0.36f;
+        private float _activeScytheClipLength = 0.56f;
+        private float _activeCleaveClipLength = 0.22f;
+        private float _activeShardClipLength = 0.48f;
+        private bool _hasFloorLayerLoaded;
+        private bool _hasCanopyLayerLoaded;
+        private bool _hasWispLayerLoaded;
+        private bool _hasScytheLayerLoaded;
+        private bool _hasCleaveLayerLoaded;
+        private bool _hasShardLayerLoaded;
+        private bool _hasStartedFloorWisps;
+        private bool _hasStartedScytheAct;
+        private bool _wasInterruptedOnDisable;
         private bool _resetToNormalTimeScale;
         private bool _isPlaying;
         private bool _canTapDismiss;
@@ -92,6 +139,12 @@ namespace Controllers
                 _weaponRestLocalPos = _weaponTransformImage.rectTransform.localPosition;
                 _weaponRestSizeDelta = _weaponTransformImage.rectTransform.sizeDelta;
             }
+
+            if (_introBoltImagesList != null && _introBoltImagesList.Count > 0 && _introBoltImagesList[0] != null)
+            {
+                _introBoltRestSizeDelta = _introBoltImagesList[0].rectTransform.sizeDelta;
+                _introBoltRestAnchoredPos = _introBoltImagesList[0].rectTransform.anchoredPosition;
+            }
         }
 
         /// <summary>
@@ -101,6 +154,7 @@ namespace Controllers
         {
             Events_Upgrades.OnTryPlayWeaponTransformShowcase += HandleTryPlayShowcase;
             Events_Upgrades.OnTryPlayWeaponTransformPreview += HandleTryPlayPreview;
+            Events_Upgrades.OnTryPlayWeaponTransformPreviewById += HandleTryPlayPreviewById;
             Events_Game.OnGameRestarted += HandleGameExitOrRestart;
             Events_Game.OnGameExited += HandleGameExitOrRestart;
 
@@ -126,6 +180,7 @@ namespace Controllers
         {
             Events_Upgrades.OnTryPlayWeaponTransformShowcase -= HandleTryPlayShowcase;
             Events_Upgrades.OnTryPlayWeaponTransformPreview -= HandleTryPlayPreview;
+            Events_Upgrades.OnTryPlayWeaponTransformPreviewById -= HandleTryPlayPreviewById;
             Events_Game.OnGameRestarted -= HandleGameExitOrRestart;
             Events_Game.OnGameExited -= HandleGameExitOrRestart;
 
@@ -145,8 +200,10 @@ namespace Controllers
 
             if (_isPlaying)
             {
+                _wasInterruptedOnDisable = true;
                 ApplyAfflictionOnce();
                 CancelShowcase();
+                Events_Upgrades.SetWeaponTransformShowcaseActive(false);
                 Time.timeScale = _resetToNormalTimeScale ? 1f : _previousTimeScale;
             }
         }
@@ -170,11 +227,12 @@ namespace Controllers
             _pendingAfflictionData = null;
             CancelShowcase();
 
-            if (_isPlaying || Events_Upgrades.IsWeaponTransformShowcaseActive)
+            if (_isPlaying || _wasInterruptedOnDisable || Events_Upgrades.IsWeaponTransformShowcaseActive)
             {
                 Time.timeScale = 1f;
                 Events_Upgrades.SetWeaponTransformShowcaseActive(false);
                 _isPlaying = false;
+                _wasInterruptedOnDisable = false;
             }
 
             ReleaseActiveRunHandlesAddress();
@@ -303,22 +361,88 @@ namespace Controllers
         }
 
         /// <summary>
+        /// Attempts to start a preview-only showcase for the given non-elemental ShowcaseId without mutating WeaponConfig.
+        /// </summary>
+        /// <param name="showcaseId">Configured ShowcaseId key (e.g., ShowcaseIds.DeathHawk).</param>
+        private bool HandleTryPlayPreviewById(string showcaseId)
+        {
+            if (_isPlaying || string.IsNullOrWhiteSpace(showcaseId))
+            {
+                return false;
+            }
+
+            WeaponTransformConfig matchingConfig = FindMatchingConfigById(showcaseId);
+            if (matchingConfig == null)
+            {
+                return false;
+            }
+
+            PlayShowcaseAsyncAddress(matchingConfig, null, null).Forget();
+            return true;
+        }
+
+        /// <summary>
         /// Looks up a loaded WeaponTransformConfig matching the weapon class and affliction type.
         /// </summary>
         /// <param name="weaponClass">Weapon class being evolved.</param>
         /// <param name="afflictionType">Target elemental affliction.</param>
         private WeaponTransformConfig FindMatchingConfig(WeaponClass weaponClass, AfflictionType afflictionType)
         {
+            if (afflictionType == AfflictionType.None)
+            {
+                return null;
+            }
+
             for (int configIndex = 0; configIndex < _configsList.Count; configIndex++)
             {
                 WeaponTransformConfig config = _configsList[configIndex];
-                if (config != null && config.WeaponClass == weaponClass && config.AfflictionType == afflictionType)
+                if (config != null
+                    && string.IsNullOrWhiteSpace(config.ShowcaseId)
+                    && config.WeaponClass == weaponClass
+                    && config.AfflictionType == afflictionType)
                 {
                     return config;
                 }
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// Looks up a loaded WeaponTransformConfig matching the given non-elemental ShowcaseId.
+        /// </summary>
+        /// <param name="showcaseId">Configured ShowcaseId key.</param>
+        private WeaponTransformConfig FindMatchingConfigById(string showcaseId)
+        {
+            for (int configIndex = 0; configIndex < _configsList.Count; configIndex++)
+            {
+                WeaponTransformConfig config = _configsList[configIndex];
+                if (config != null && string.Equals(config.ShowcaseId, showcaseId, StringComparison.OrdinalIgnoreCase))
+                {
+                    return config;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Loads an optional RuntimeAnimatorController Addressables reference and tracks its handle for release.
+        /// </summary>
+        /// <param name="reference">Optional Addressables controller reference.</param>
+        /// <param name="token">Cancellation token for the current showcase run.</param>
+        private async UniTask<RuntimeAnimatorController> LoadOptionalControllerAsyncAddress(
+            AssetReferenceT<RuntimeAnimatorController> reference,
+            CancellationToken token)
+        {
+            if (reference == null || !reference.RuntimeKeyIsValid())
+            {
+                return null;
+            }
+
+            AsyncOperationHandle<RuntimeAnimatorController> handle = reference.LoadAssetAsync<RuntimeAnimatorController>();
+            _activeRunHandlesList.Add(handle);
+            return await handle.ToUniTask(cancellationToken: token);
         }
 
         /// <summary>
@@ -334,9 +458,11 @@ namespace Controllers
         {
             CancelShowcase();
             _showcaseCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
+            _preImpactCts = CancellationTokenSource.CreateLinkedTokenSource(_showcaseCts.Token);
             CancellationToken token = _showcaseCts.Token;
 
             _isPlaying = true;
+            _wasInterruptedOnDisable = false;
             _canTapDismiss = false;
             _hasAppliedAffliction = false;
             _activeConfig = config;
@@ -377,14 +503,8 @@ namespace Controllers
                     return;
                 }
 
-                RuntimeAnimatorController shockwaveController = null;
-                if (config.ShockwaveAnimatorRef != null && config.ShockwaveAnimatorRef.RuntimeKeyIsValid())
-                {
-                    AsyncOperationHandle<RuntimeAnimatorController> shockwaveCtrlHandle =
-                        config.ShockwaveAnimatorRef.LoadAssetAsync<RuntimeAnimatorController>();
-                    _activeRunHandlesList.Add(shockwaveCtrlHandle);
-                    shockwaveController = await shockwaveCtrlHandle.ToUniTask(cancellationToken: token);
-                }
+                RuntimeAnimatorController shockwaveController =
+                    await LoadOptionalControllerAsyncAddress(config.ShockwaveAnimatorRef, token);
 
                 Material shockwaveMaterial = null;
                 if (config.ShockwaveMaterialRef != null && config.ShockwaveMaterialRef.RuntimeKeyIsValid())
@@ -395,14 +515,54 @@ namespace Controllers
                     shockwaveMaterial = await shockwaveMatHandle.ToUniTask(cancellationToken: token);
                 }
 
+                RuntimeAnimatorController introBoltController =
+                    await LoadOptionalControllerAsyncAddress(config.IntroBoltAnimatorRef, token);
+                RuntimeAnimatorController floorStripController =
+                    await LoadOptionalControllerAsyncAddress(config.FloorStripAnimatorRef, token);
+                RuntimeAnimatorController swarmWispController =
+                    await LoadOptionalControllerAsyncAddress(config.SwarmWispAnimatorRef, token);
+                RuntimeAnimatorController scytheController =
+                    await LoadOptionalControllerAsyncAddress(config.ScytheAnimatorRef, token);
+                RuntimeAnimatorController cleaveSlashController =
+                    await LoadOptionalControllerAsyncAddress(config.CleaveSlashAnimatorRef, token);
+                RuntimeAnimatorController scytheShardController =
+                    await LoadOptionalControllerAsyncAddress(config.ScytheShardAnimatorRef, token);
+
                 _activeShockwaveClipLength = GetMaxClipLength(shockwaveController, 0.54f);
+                _activeIntroBoltClipLength = GetMaxClipLength(introBoltController, 0.36f);
+                _activeScytheClipLength = GetMaxClipLength(scytheController, 0.56f);
+                _activeCleaveClipLength = GetMaxClipLength(cleaveSlashController, 0.22f);
+                _activeShardClipLength = GetMaxClipLength(scytheShardController, 0.48f);
+
+                _hasFloorLayerLoaded = floorStripController != null && _floorStripContainer != null;
+                _hasCanopyLayerLoaded = _hasFloorLayerLoaded && config.UseInvertedTopCanopy && _canopyStripContainer != null;
+                _hasWispLayerLoaded = swarmWispController != null
+                    && _swarmWispImagesList != null && _swarmWispImagesList.Count > 0
+                    && _swarmWispAnimatorsList != null && _swarmWispAnimatorsList.Count > 0;
+                _hasScytheLayerLoaded = scytheController != null && _scytheImage != null && _scytheAnimator != null;
+                _hasCleaveLayerLoaded = cleaveSlashController != null && _cleaveSlashImage != null && _cleaveSlashAnimator != null;
+                _hasShardLayerLoaded = scytheShardController != null
+                    && _scytheShardImagesList != null && _scytheShardImagesList.Count > 0
+                    && _scytheShardAnimatorsList != null && _scytheShardAnimatorsList.Count > 0;
+                _hasStartedFloorWisps = false;
+                _hasStartedScytheAct = false;
 
                 if (token.IsCancellationRequested)
                 {
                     return;
                 }
 
-                PrepareVisualsForStart(config, transformController, shockwaveController, shockwaveMaterial);
+                PrepareVisualsForStart(
+                    config,
+                    transformController,
+                    shockwaveController,
+                    shockwaveMaterial,
+                    introBoltController,
+                    floorStripController,
+                    swarmWispController,
+                    scytheController,
+                    cleaveSlashController,
+                    scytheShardController);
 
                 if (_canvasGroup != null)
                 {
@@ -413,8 +573,10 @@ namespace Controllers
 
                 if (_backdropDimmerImage != null)
                 {
-                    TrackTween(Tween.Alpha(_backdropDimmerImage, 0f, 0.72f, 0.15f, Ease.OutQuad, useUnscaledTime: true));
+                    TrackTween(Tween.Alpha(_backdropDimmerImage, 0f, 0.86f, 0.15f, Ease.OutQuad, useUnscaledTime: true));
                 }
+
+                StartModularIntroLayers(config);
 
                 if (_weaponTransformAnimator != null)
                 {
@@ -426,6 +588,11 @@ namespace Controllers
                 {
                     ApplyAfflictionOnce();
                     _transformCompleteTcs.TrySetResult();
+                }
+
+                if (introBoltController != null && config.IntroStrikeBeatsList != null && config.IntroStrikeBeatsList.Count > 0 && _preImpactCts != null)
+                {
+                    PlayIntroStrikesAsync(config, _preImpactCts.Token).Forget();
                 }
 
                 float transformClipLength = GetMaxClipLength(transformController, 5.265f);
@@ -499,6 +666,15 @@ namespace Controllers
                 _tapDismissTcs = null;
                 _activePlaybackSpeed = 1f;
                 _activeShockwaveClipLength = 0.54f;
+                _activeIntroBoltClipLength = 0.36f;
+                _hasFloorLayerLoaded = false;
+                _hasCanopyLayerLoaded = false;
+                _hasWispLayerLoaded = false;
+                _hasScytheLayerLoaded = false;
+                _hasCleaveLayerLoaded = false;
+                _hasShardLayerLoaded = false;
+                _hasStartedFloorWisps = false;
+                _hasStartedScytheAct = false;
                 _canTapDismiss = false;
                 _isPlaying = false;
 
@@ -516,7 +692,13 @@ namespace Controllers
             WeaponTransformConfig config,
             RuntimeAnimatorController transformController,
             RuntimeAnimatorController shockwaveController,
-            Material shockwaveMaterial)
+            Material shockwaveMaterial,
+            RuntimeAnimatorController introBoltController,
+            RuntimeAnimatorController floorStripController,
+            RuntimeAnimatorController swarmWispController,
+            RuntimeAnimatorController scytheController,
+            RuntimeAnimatorController cleaveSlashController,
+            RuntimeAnimatorController scytheShardController)
         {
             if (_cameraShakeContainer != null)
             {
@@ -557,8 +739,11 @@ namespace Controllers
                 _weaponTransformAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
                 _weaponTransformAnimator.speed = _activePlaybackSpeed;
                 _weaponTransformAnimator.runtimeAnimatorController = transformController;
-                _weaponTransformAnimator.Rebind();
-                _weaponTransformAnimator.Update(0f);
+                if (_weaponTransformAnimator.isActiveAndEnabled)
+                {
+                    _weaponTransformAnimator.Rebind();
+                    _weaponTransformAnimator.Update(0f);
+                }
             }
 
             if (_shockwaveRingImage != null)
@@ -576,6 +761,14 @@ namespace Controllers
                 _shockwaveRingAnimator.runtimeAnimatorController = shockwaveController;
             }
 
+            PrepareIntroBoltSlots(introBoltController);
+            PrepareTileStripSlots(_floorStripContainer, _floorTileImagesList, _floorTileAnimatorsList, _floorSkirtImage, _hasFloorLayerLoaded ? floorStripController : null, config.FloorSkirtColor, -256f);
+            PrepareTileStripSlots(_canopyStripContainer, _canopyTileImagesList, _canopyTileAnimatorsList, _canopySkirtImage, _hasCanopyLayerLoaded ? floorStripController : null, config.CanopySkirtColor, 0f);
+            PrepareSlotPool(_swarmWispImagesList, _swarmWispAnimatorsList, _hasWispLayerLoaded ? swarmWispController : null);
+            PrepareSingleOverlaySlot(_scytheImage, _scytheAnimator, _hasScytheLayerLoaded ? scytheController : null);
+            PrepareSingleOverlaySlot(_cleaveSlashImage, _cleaveSlashAnimator, _hasCleaveLayerLoaded ? cleaveSlashController : null);
+            PrepareSlotPool(_scytheShardImagesList, _scytheShardAnimatorsList, _hasShardLayerLoaded ? scytheShardController : null);
+
             if (_revealTitleText != null)
             {
                 _revealTitleText.text = config.RevealTitle;
@@ -583,6 +776,15 @@ namespace Controllers
                 titleHiddenColor.a = 0f;
                 _revealTitleText.color = titleHiddenColor;
                 _revealTitleText.rectTransform.localScale = Vector3.one * 0.6f;
+            }
+
+            if (_revealSubtitleText != null)
+            {
+                _revealSubtitleText.text = config.RevealSubtitle ?? string.Empty;
+                Color subtitleHiddenColor = config.RevealSubtitleColor;
+                subtitleHiddenColor.a = 0f;
+                _revealSubtitleText.color = subtitleHiddenColor;
+                _revealSubtitleText.rectTransform.localScale = Vector3.one;
             }
         }
 
@@ -631,6 +833,9 @@ namespace Controllers
                 _shockwaveRingImage.rectTransform.localScale = Vector3.one;
             }
 
+            HideAllIntroBoltsImmediate();
+            HideAllModularLayersImmediate();
+
             if (_weaponTransformImage != null)
             {
                 _weaponTransformImage.enabled = false;
@@ -646,6 +851,13 @@ namespace Controllers
                 titleColor.a = 0f;
                 _revealTitleText.color = titleColor;
                 _revealTitleText.rectTransform.localScale = Vector3.one * 0.6f;
+            }
+
+            if (_revealSubtitleText != null)
+            {
+                Color subtitleColor = _revealSubtitleText.color;
+                subtitleColor.a = 0f;
+                _revealSubtitleText.color = subtitleColor;
             }
         }
 
@@ -680,10 +892,198 @@ namespace Controllers
                 _shockwaveRingImage.material = null;
             }
 
+            DetachIntroBoltAssets();
+            DetachTileStripAssets(_floorStripContainer, _floorTileImagesList, _floorTileAnimatorsList);
+            DetachTileStripAssets(_canopyStripContainer, _canopyTileImagesList, _canopyTileAnimatorsList);
+            DetachSlotPoolAssets(_swarmWispImagesList, _swarmWispAnimatorsList);
+            DetachSingleOverlayAssets(_scytheImage, _scytheAnimator);
+            DetachSingleOverlayAssets(_cleaveSlashImage, _cleaveSlashAnimator);
+            DetachSlotPoolAssets(_scytheShardImagesList, _scytheShardAnimatorsList);
+
             if (_weaponTransformImage != null)
             {
                 _weaponTransformImage.sprite = null;
                 _weaponTransformImage.enabled = false;
+            }
+        }
+
+        /// <summary>
+        /// Configures optional pre-wired intro bolt slots with the loaded bolt AnimatorController.
+        /// </summary>
+        /// <param name="introBoltController">Optional loaded intro bolt controller.</param>
+        private void PrepareIntroBoltSlots(RuntimeAnimatorController introBoltController)
+        {
+            int imageCount = _introBoltImagesList != null ? _introBoltImagesList.Count : 0;
+            int animatorCount = _introBoltAnimatorsList != null ? _introBoltAnimatorsList.Count : 0;
+            int slotCount = Mathf.Max(imageCount, animatorCount);
+
+            for (int slotIndex = 0; slotIndex < slotCount; slotIndex++)
+            {
+                if (slotIndex < imageCount && _introBoltImagesList[slotIndex] != null)
+                {
+                    Image boltImage = _introBoltImagesList[slotIndex];
+                    boltImage.enabled = false;
+                    boltImage.sprite = null;
+                    boltImage.rectTransform.sizeDelta = _introBoltRestSizeDelta;
+                    boltImage.rectTransform.anchoredPosition = _introBoltRestAnchoredPos;
+                    boltImage.rectTransform.localScale = Vector3.one;
+                }
+
+                if (slotIndex < animatorCount && _introBoltAnimatorsList[slotIndex] != null)
+                {
+                    Animator boltAnimator = _introBoltAnimatorsList[slotIndex];
+                    boltAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
+                    boltAnimator.speed = _activePlaybackSpeed;
+                    boltAnimator.runtimeAnimatorController = introBoltController;
+                    if (introBoltController != null && boltAnimator.isActiveAndEnabled)
+                    {
+                        boltAnimator.Rebind();
+                        boltAnimator.Update(0f);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Immediately hides all pre-wired intro bolt images and clears their sprites.
+        /// </summary>
+        private void HideAllIntroBoltsImmediate()
+        {
+            if (_introBoltImagesList == null)
+            {
+                return;
+            }
+
+            for (int slotIndex = 0; slotIndex < _introBoltImagesList.Count; slotIndex++)
+            {
+                Image boltImage = _introBoltImagesList[slotIndex];
+                if (boltImage != null)
+                {
+                    boltImage.enabled = false;
+                    boltImage.sprite = null;
+                    boltImage.rectTransform.sizeDelta = _introBoltRestSizeDelta;
+                    boltImage.rectTransform.anchoredPosition = _introBoltRestAnchoredPos;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Resets intro bolt Animators to Idle_Hidden and detaches their dynamically loaded controller.
+        /// </summary>
+        private void DetachIntroBoltAssets()
+        {
+            if (_introBoltAnimatorsList != null)
+            {
+                for (int slotIndex = 0; slotIndex < _introBoltAnimatorsList.Count; slotIndex++)
+                {
+                    Animator boltAnimator = _introBoltAnimatorsList[slotIndex];
+                    if (boltAnimator != null)
+                    {
+                        if (boltAnimator.isActiveAndEnabled && boltAnimator.runtimeAnimatorController != null)
+                        {
+                            boltAnimator.Play(_idleHiddenStateHash, 0, 0f);
+                        }
+                        boltAnimator.speed = 1f;
+                        boltAnimator.runtimeAnimatorController = null;
+                    }
+                }
+            }
+
+            HideAllIntroBoltsImmediate();
+        }
+
+        /// <summary>
+        /// Plays optional timed intro VFX strikes (e.g. Thunder Hawk's 5-strike storm intro) across pre-wired bolt slots.
+        /// </summary>
+        /// <param name="config">Active transformation config supplying strike beats and flash color.</param>
+        /// <param name="token">Cancellation token for the current showcase run.</param>
+        private async UniTaskVoid PlayIntroStrikesAsync(WeaponTransformConfig config, CancellationToken token)
+        {
+            if (_introBoltImagesList == null || _introBoltAnimatorsList == null)
+            {
+                return;
+            }
+
+            int slotCount = Mathf.Min(_introBoltImagesList.Count, _introBoltAnimatorsList.Count);
+            if (slotCount == 0 || config == null || config.IntroStrikeBeatsList == null)
+            {
+                return;
+            }
+
+            try
+            {
+                float speedScale = Mathf.Max(0.25f, _activePlaybackSpeed);
+                float startUnscaledTime = Time.unscaledTime;
+
+                for (int beatIndex = 0; beatIndex < config.IntroStrikeBeatsList.Count; beatIndex++)
+                {
+                    IntroStrikeBeat beat = config.IntroStrikeBeatsList[beatIndex];
+                    if (beat == null)
+                    {
+                        continue;
+                    }
+
+                    float targetUnscaledTime = startUnscaledTime + (beat.DelaySeconds / speedScale);
+                    float waitSeconds = targetUnscaledTime - Time.unscaledTime;
+                    if (waitSeconds > 0f)
+                    {
+                        await UniTask.Delay(TimeSpan.FromSeconds(waitSeconds), DelayType.UnscaledDeltaTime, cancellationToken: token);
+                    }
+
+                    if (token.IsCancellationRequested)
+                    {
+                        return;
+                    }
+
+                    int slotIndex = beatIndex % slotCount;
+                    Image boltImage = _introBoltImagesList[slotIndex];
+                    Animator boltAnimator = _introBoltAnimatorsList[slotIndex];
+                    if (boltImage == null || boltAnimator == null || !boltAnimator.isActiveAndEnabled || boltAnimator.runtimeAnimatorController == null)
+                    {
+                        continue;
+                    }
+
+                    if (config.FullScreenSpanBolts)
+                    {
+                        float panelHeight = _cameraShakeContainer != null ? _cameraShakeContainer.rect.height : 1920f;
+                        float targetHeight = Mathf.Max(960f, panelHeight - 120f);
+                        float aspect = _introBoltRestSizeDelta.x / Mathf.Max(1f, _introBoltRestSizeDelta.y);
+                        boltImage.rectTransform.sizeDelta = new Vector2(targetHeight * aspect, targetHeight);
+                        boltImage.rectTransform.anchoredPosition = new Vector2(beat.OffsetX, 0f);
+                    }
+                    else
+                    {
+                        boltImage.rectTransform.sizeDelta = _introBoltRestSizeDelta;
+                        boltImage.rectTransform.anchoredPosition = new Vector2(beat.OffsetX, beat.OffsetY);
+                    }
+                    boltImage.enabled = true;
+                    boltAnimator.speed = speedScale;
+                    boltAnimator.Play(_playBoltStateHash, 0, 0f);
+                    boltAnimator.Update(0f);
+
+                    HideImageAfterDelayAsync(boltImage, _activeIntroBoltClipLength / speedScale, token).Forget();
+
+                    if (beat.ShakeStrength > 0f)
+                    {
+                        StartCameraShake(new Vector3(beat.ShakeStrength, beat.ShakeStrength * 0.65f, 0f), 0.14f, 30f);
+                    }
+
+                    if (beat.FlashAlpha > 0f && _screenFlashOverlayImage != null)
+                    {
+                        Color flashStart = config.ScreenFlashColor;
+                        flashStart.a = beat.FlashAlpha;
+                        _screenFlashOverlayImage.color = flashStart;
+                        TrackModularTween(Tween.Alpha(_screenFlashOverlayImage, 0f, 0.16f / speedScale, Ease.OutQuad, useUnscaledTime: true));
+                    }
+
+                    if (beat.PlayShatterSfx)
+                    {
+                        PlaySFX(config.ShatterSfx, 0.55f);
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
             }
         }
 
@@ -700,8 +1100,10 @@ namespace Controllers
                 return;
             }
 
+            _weaponScaleTween.Stop();
             if (_weaponTransformImage != null)
             {
+                _weaponTransformImage.rectTransform.localScale = Vector3.one;
                 _weaponTransformImage.rectTransform.sizeDelta = _weaponRestSizeDelta * (64f / 96f);
             }
 
@@ -798,6 +1200,718 @@ namespace Controllers
             }
 
             _activeTweensList.Clear();
+            StopAllModularTweens();
+        }
+
+        /// <summary>
+        /// Stops every tracked modular layer tween so impact frames stay 100% pure monochrome.
+        /// </summary>
+        private void StopAllModularTweens()
+        {
+            for (int tweenIndex = 0; tweenIndex < _modularTweensList.Count; tweenIndex++)
+            {
+                _modularTweensList[tweenIndex].Stop();
+            }
+
+            _modularTweensList.Clear();
+        }
+
+        /// <summary>
+        /// Tracks a modular layer tween so it can be cleanly cancelled before F10* monochrome impact.
+        /// </summary>
+        /// <param name="tween">Tween instance driving a modular overlay layer.</param>
+        private void TrackModularTween(Tween tween)
+        {
+            _modularTweensList.Add(tween);
+        }
+
+        /// <summary>
+        /// Prepares a tiled floor or canopy strip container before showcase start.
+        /// </summary>
+        private void PrepareTileStripSlots(
+            RectTransform container,
+            List<Image> tileImagesList,
+            List<Animator> tileAnimatorsList,
+            Image skirtImage,
+            RuntimeAnimatorController controller,
+            Color skirtColor,
+            float hiddenAnchoredY)
+        {
+            if (container == null)
+            {
+                return;
+            }
+
+            bool hasController = controller != null;
+            container.anchoredPosition = new Vector2(0f, hiddenAnchoredY);
+            container.gameObject.SetActive(hasController);
+
+            if (skirtImage != null)
+            {
+                skirtImage.color = skirtColor;
+                skirtImage.enabled = hasController;
+            }
+
+            if (tileImagesList == null || tileAnimatorsList == null)
+            {
+                return;
+            }
+
+            int slotCount = Mathf.Min(tileImagesList.Count, tileAnimatorsList.Count);
+            for (int slotIndex = 0; slotIndex < slotCount; slotIndex++)
+            {
+                Image tileImage = tileImagesList[slotIndex];
+                Animator tileAnimator = tileAnimatorsList[slotIndex];
+                if (tileImage != null)
+                {
+                    tileImage.enabled = hasController;
+                    Color tileColor = Color.white;
+                    tileColor.a = hasController ? 1f : 0f;
+                    tileImage.color = tileColor;
+                }
+
+                if (tileAnimator != null)
+                {
+                    tileAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
+                    tileAnimator.speed = _activePlaybackSpeed;
+                    tileAnimator.runtimeAnimatorController = controller;
+                    if (hasController && tileAnimator.isActiveAndEnabled)
+                    {
+                        tileAnimator.Rebind();
+                        tileAnimator.Update(0f);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Prepares a pool of modular sprite slots (wisps or shards) with an optional AnimatorController.
+        /// </summary>
+        private void PrepareSlotPool(
+            List<Image> imagesList,
+            List<Animator> animatorsList,
+            RuntimeAnimatorController controller)
+        {
+            int imageCount = imagesList != null ? imagesList.Count : 0;
+            int animatorCount = animatorsList != null ? animatorsList.Count : 0;
+            int slotCount = Mathf.Max(imageCount, animatorCount);
+
+            for (int slotIndex = 0; slotIndex < slotCount; slotIndex++)
+            {
+                if (slotIndex < imageCount && imagesList[slotIndex] != null)
+                {
+                    Image slotImage = imagesList[slotIndex];
+                    slotImage.enabled = false;
+                    slotImage.sprite = null;
+                    slotImage.color = Color.white;
+                    slotImage.rectTransform.localRotation = Quaternion.identity;
+                    slotImage.rectTransform.localScale = Vector3.one;
+                }
+
+                if (slotIndex < animatorCount && animatorsList[slotIndex] != null)
+                {
+                    Animator slotAnimator = animatorsList[slotIndex];
+                    slotAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
+                    slotAnimator.speed = _activePlaybackSpeed;
+                    slotAnimator.runtimeAnimatorController = controller;
+                    if (controller != null && slotAnimator.isActiveAndEnabled)
+                    {
+                        slotAnimator.Rebind();
+                        slotAnimator.Update(0f);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Prepares a single optional overlay slot (scythe or cleave slash).
+        /// </summary>
+        private void PrepareSingleOverlaySlot(Image overlayImage, Animator overlayAnimator, RuntimeAnimatorController controller)
+        {
+            if (overlayImage != null)
+            {
+                overlayImage.enabled = false;
+                overlayImage.sprite = null;
+                overlayImage.color = Color.white;
+                overlayImage.rectTransform.localPosition = _weaponRestLocalPos;
+                overlayImage.rectTransform.localRotation = Quaternion.identity;
+                overlayImage.rectTransform.localScale = Vector3.one;
+            }
+
+            if (overlayAnimator != null)
+            {
+                overlayAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
+                overlayAnimator.speed = _activePlaybackSpeed;
+                overlayAnimator.runtimeAnimatorController = controller;
+                if (controller != null && overlayAnimator.isActiveAndEnabled)
+                {
+                    overlayAnimator.Rebind();
+                    overlayAnimator.Update(0f);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Starts floor/canopy slide-in and Death Soul Wraith perimeter swarm at showcase start.
+        /// </summary>
+        /// <param name="config">Active transformation configuration.</param>
+        private void StartModularIntroLayers(WeaponTransformConfig config)
+        {
+            float speedScale = Mathf.Max(0.25f, _activePlaybackSpeed);
+
+            if (_hasFloorLayerLoaded && _floorStripContainer != null)
+            {
+                PlayLoopOnAnimators(_floorTileAnimatorsList, _playLoopStateHash, speedScale);
+                TrackModularTween(Tween.UIAnchoredPositionY(
+                    _floorStripContainer,
+                    -256f,
+                    -42f,
+                    0.34f / speedScale,
+                    Ease.OutQuad,
+                    useUnscaledTime: true));
+            }
+
+            if (_hasCanopyLayerLoaded && _canopyStripContainer != null)
+            {
+                PlayLoopOnAnimators(_canopyTileAnimatorsList, _playLoopStateHash, speedScale);
+                TrackModularTween(Tween.UIAnchoredPositionY(
+                    _canopyStripContainer,
+                    0f,
+                    -214f,
+                    0.34f / speedScale,
+                    Ease.OutQuad,
+                    useUnscaledTime: true));
+            }
+
+            if (config.EnableExecutionerScytheAct && _hasWispLayerLoaded)
+            {
+                StartPerimeterWispSwarm(speedScale);
+            }
+        }
+
+        /// <summary>
+        /// Plays a looping state in exact frame lockstep across tiled strip Animators (zero tile-joint seams).
+        /// </summary>
+        private void PlayLoopOnAnimators(List<Animator> animatorsList, int stateHash, float speedScale)
+        {
+            if (animatorsList == null)
+            {
+                return;
+            }
+
+            for (int index = 0; index < animatorsList.Count; index++)
+            {
+                Animator tileAnimator = animatorsList[index];
+                if (tileAnimator != null && tileAnimator.isActiveAndEnabled && tileAnimator.runtimeAnimatorController != null)
+                {
+                    tileAnimator.speed = speedScale;
+                    tileAnimator.Play(stateHash, 0, 0f);
+                    tileAnimator.Update(0f);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Spawns Death Soul Wraiths emerging around the viewport perimeter into a clean staggered orbit.
+        /// </summary>
+        /// <param name="speedScale">Playback speed multiplier.</param>
+        private void StartPerimeterWispSwarm(float speedScale)
+        {
+            int count = Mathf.Min(_swarmWispImagesList.Count, _swarmWispAnimatorsList.Count);
+            for (int index = 0; index < count; index++)
+            {
+                Image wispImage = _swarmWispImagesList[index];
+                Animator wispAnimator = _swarmWispAnimatorsList[index];
+                if (wispImage == null || wispAnimator == null || !wispAnimator.isActiveAndEnabled || wispAnimator.runtimeAnimatorController == null)
+                {
+                    continue;
+                }
+
+                float angle = (Mathf.PI * 2f * index) / Mathf.Max(1, count);
+                float startRadiusX = 520f;
+                float startRadiusY = 480f;
+                float orbitRadiusX = index % 2 == 0 ? 250f : 205f;
+                float orbitRadiusY = index % 2 == 0 ? 175f : 140f;
+
+                Vector3 startPos = new Vector3(
+                    _weaponRestLocalPos.x + Mathf.Cos(angle) * startRadiusX,
+                    _weaponRestLocalPos.y + Mathf.Sin(angle) * startRadiusY,
+                    0f);
+                Vector3 orbitPos = new Vector3(
+                    _weaponRestLocalPos.x + Mathf.Cos(angle) * orbitRadiusX,
+                    _weaponRestLocalPos.y + Mathf.Sin(angle) * orbitRadiusY,
+                    0f);
+
+                wispImage.rectTransform.localPosition = startPos;
+                wispImage.rectTransform.localRotation = startPos.x > _weaponRestLocalPos.x ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity;
+                Color startColor = Color.white;
+                startColor.a = 0f;
+                wispImage.color = startColor;
+                wispImage.enabled = true;
+
+                wispAnimator.speed = speedScale;
+                wispAnimator.Play(_playLoopStateHash, 0, (index % 6) / 6f);
+                wispAnimator.Update(0f);
+
+                TrackModularTween(Tween.Alpha(wispImage, 1f, 0.22f / speedScale, Ease.OutQuad, useUnscaledTime: true));
+                TrackModularTween(Tween.LocalPosition(wispImage.rectTransform, orbitPos, 0.42f / speedScale, Ease.OutQuad, useUnscaledTime: true));
+            }
+        }
+
+        /// <summary>
+        /// Surges the floor/canopy strips upward and launches 8 wisps rising from the floor into orbit around the cracked gem.
+        /// </summary>
+        private void StartFloorWispsRise()
+        {
+            if (_hasStartedFloorWisps || !_hasWispLayerLoaded)
+            {
+                return;
+            }
+
+            _hasStartedFloorWisps = true;
+            float speedScale = Mathf.Max(0.25f, _activePlaybackSpeed);
+
+            if (_hasFloorLayerLoaded && _floorStripContainer != null)
+            {
+                TrackModularTween(Tween.UIAnchoredPositionY(
+                    _floorStripContainer,
+                    0f,
+                    0.24f / speedScale,
+                    Ease.OutQuad,
+                    useUnscaledTime: true));
+            }
+
+            if (_hasCanopyLayerLoaded && _canopyStripContainer != null)
+            {
+                TrackModularTween(Tween.UIAnchoredPositionY(
+                    _canopyStripContainer,
+                    -256f,
+                    0.24f / speedScale,
+                    Ease.OutQuad,
+                    useUnscaledTime: true));
+            }
+
+            float panelHalfHeight = _cameraShakeContainer != null ? _cameraShakeContainer.rect.height * 0.5f : 540f;
+            float spawnY = -panelHalfHeight + 120f;
+            int count = Mathf.Min(_swarmWispImagesList.Count, _swarmWispAnimatorsList.Count);
+
+            for (int index = 0; index < count; index++)
+            {
+                Image wispImage = _swarmWispImagesList[index];
+                Animator wispAnimator = _swarmWispAnimatorsList[index];
+                if (wispImage == null || wispAnimator == null || !wispAnimator.isActiveAndEnabled || wispAnimator.runtimeAnimatorController == null)
+                {
+                    continue;
+                }
+
+                float startX = _floorWispStartXsList[index % _floorWispStartXsList.Count];
+                float angle = _floorWispOrbitAnglesList[index % _floorWispOrbitAnglesList.Count];
+                float orbitRadiusX = index % 2 == 0 ? 255f : 210f;
+                float orbitRadiusY = index % 2 == 0 ? 175f : 140f;
+                Vector3 orbitPos = new Vector3(
+                    _weaponRestLocalPos.x + Mathf.Cos(angle) * orbitRadiusX,
+                    _weaponRestLocalPos.y + Mathf.Sin(angle) * orbitRadiusY,
+                    0f);
+
+                wispImage.rectTransform.localPosition = new Vector3(startX, spawnY, 0f);
+                wispImage.rectTransform.localRotation = startX > 0f ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity;
+                wispImage.color = Color.white;
+                wispImage.enabled = true;
+
+                wispAnimator.speed = speedScale;
+                wispAnimator.Play(_playLoopStateHash, 0, (index % 6) / 6f);
+                wispAnimator.Update(0f);
+
+                TrackModularTween(Tween.LocalPosition(
+                    wispImage.rectTransform,
+                    orbitPos,
+                    0.30f / speedScale,
+                    Ease.OutQuad,
+                    startDelay: (index * 0.02f) / speedScale,
+                    useUnscaledTime: true));
+            }
+        }
+
+        /// <summary>
+        /// Runs Death Hawk's Executioner Scythe swoop, full-viewport Cleave Slash, and 6-shard scatter beat.
+        /// </summary>
+        /// <param name="token">Cancellation token for the current showcase run.</param>
+        private async UniTaskVoid PlayDeathScytheActAsync(CancellationToken token)
+        {
+            if (!_hasScytheLayerLoaded || _scytheImage == null || _scytheAnimator == null || !_scytheAnimator.isActiveAndEnabled)
+            {
+                return;
+            }
+
+            try
+            {
+                float speedScale = Mathf.Max(0.25f, _activePlaybackSpeed);
+                Vector3 startPos = _weaponRestLocalPos + new Vector3(520f, 220f, 0f);
+                Vector3 strikePos = _weaponRestLocalPos + new Vector3(-20f, 10f, 0f);
+
+                _scytheImage.rectTransform.localPosition = startPos;
+                _scytheImage.rectTransform.localRotation = Quaternion.identity;
+                _scytheImage.color = Color.white;
+                _scytheImage.enabled = true;
+                _scytheAnimator.speed = speedScale;
+                _scytheAnimator.Play(_playScytheStateHash, 0, 0f);
+                _scytheAnimator.Update(0f);
+
+                Tween swoopTween = Tween.LocalPosition(
+                    _scytheImage.rectTransform,
+                    strikePos,
+                    0.18f / speedScale,
+                    Ease.InCubic,
+                    useUnscaledTime: true);
+                TrackModularTween(swoopTween);
+
+                await UniTask.Delay(TimeSpan.FromSeconds(0.18f / speedScale), DelayType.UnscaledDeltaTime, cancellationToken: token);
+
+                if (token.IsCancellationRequested)
+                {
+                    return;
+                }
+
+                // Hide the unbroken scythe at the exact moment it shatters into the 6 flying shards
+                _scytheImage.enabled = false;
+
+                if (_hasCleaveLayerLoaded && _cleaveSlashImage != null && _cleaveSlashAnimator != null && _cleaveSlashAnimator.isActiveAndEnabled)
+                {
+                    _cleaveSlashImage.rectTransform.localPosition = _weaponRestLocalPos;
+                    _cleaveSlashImage.color = Color.white;
+                    _cleaveSlashImage.enabled = true;
+                    _cleaveSlashAnimator.speed = speedScale;
+                    _cleaveSlashAnimator.Play(_playCleaveStateHash, 0, 0f);
+                    _cleaveSlashAnimator.Update(0f);
+                    HideImageAfterDelayAsync(_cleaveSlashImage, _activeCleaveClipLength / speedScale, token).Forget();
+                }
+
+                StartCameraShake(new Vector3(14f, 12f, 0f), 0.22f, 30f);
+
+                if (_screenFlashOverlayImage != null && _activeConfig != null)
+                {
+                    Color slashFlash = _activeConfig.ScreenFlashColor;
+                    slashFlash.a = 0.55f;
+                    _screenFlashOverlayImage.color = slashFlash;
+                    TrackModularTween(Tween.Alpha(_screenFlashOverlayImage, 0f, 0.16f / speedScale, Ease.OutQuad, useUnscaledTime: true));
+                }
+
+                if (_hasShardLayerLoaded)
+                {
+                    int shardCount = Mathf.Min(_scytheShardImagesList.Count, _scytheShardAnimatorsList.Count);
+                    for (int index = 0; index < shardCount; index++)
+                    {
+                        Image shardImage = _scytheShardImagesList[index];
+                        Animator shardAnimator = _scytheShardAnimatorsList[index];
+                        if (shardImage == null || shardAnimator == null || !shardAnimator.isActiveAndEnabled || shardAnimator.runtimeAnimatorController == null)
+                        {
+                            continue;
+                        }
+
+                        float angle = (Mathf.PI * 2f * index) / Mathf.Max(1, shardCount) + 0.35f;
+                        Vector3 scatterPos = _weaponRestLocalPos + new Vector3(Mathf.Cos(angle) * 210f, Mathf.Sin(angle) * 165f, 0f);
+
+                        shardImage.rectTransform.localPosition = _weaponRestLocalPos;
+                        shardImage.color = Color.white;
+                        shardImage.enabled = true;
+                        shardAnimator.speed = speedScale;
+                        shardAnimator.Play(_playShardStateHash, 0, 0f);
+                        shardAnimator.Update(0f);
+
+                        TrackModularTween(Tween.LocalPosition(shardImage.rectTransform, scatterPos, 0.24f / speedScale, Ease.OutQuad, useUnscaledTime: true));
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Stops in-flight rise/scatter tweens and pulls all active wisps (and scythe shards) straight into the gem center before F10*.
+        /// </summary>
+        private void DrainModularLayersIntoGem()
+        {
+            StopAllModularTweens();
+            if (_scytheImage != null)
+            {
+                _scytheImage.enabled = false;
+            }
+
+            float speedScale = Mathf.Max(0.25f, _activePlaybackSpeed);
+
+            if (_hasWispLayerLoaded)
+            {
+                for (int index = 0; index < _swarmWispImagesList.Count; index++)
+                {
+                    Image wispImage = _swarmWispImagesList[index];
+                    if (wispImage != null && wispImage.enabled)
+                    {
+                        TrackModularTween(Tween.LocalPosition(
+                            wispImage.rectTransform,
+                            _weaponRestLocalPos,
+                            0.24f / speedScale,
+                            Ease.InCubic,
+                            startDelay: (index * 0.015f) / speedScale,
+                            useUnscaledTime: true));
+                        TrackModularTween(Tween.Alpha(
+                            wispImage,
+                            0f,
+                            0.24f / speedScale,
+                            Ease.InQuad,
+                            startDelay: (index * 0.015f) / speedScale,
+                            useUnscaledTime: true));
+                    }
+                }
+            }
+
+            if (_hasShardLayerLoaded)
+            {
+                for (int index = 0; index < _scytheShardImagesList.Count; index++)
+                {
+                    Image shardImage = _scytheShardImagesList[index];
+                    if (shardImage != null && shardImage.enabled)
+                    {
+                        TrackModularTween(Tween.LocalPosition(
+                            shardImage.rectTransform,
+                            _weaponRestLocalPos,
+                            0.22f / speedScale,
+                            Ease.InCubic,
+                            useUnscaledTime: true));
+                        TrackModularTween(Tween.Alpha(
+                            shardImage,
+                            0f,
+                            0.22f / speedScale,
+                            Ease.InQuad,
+                            useUnscaledTime: true));
+                    }
+                }
+            }
+
+            if (_hasFloorLayerLoaded && _floorStripContainer != null)
+            {
+                TrackModularTween(Tween.UIAnchoredPositionY(
+                    _floorStripContainer,
+                    -220f,
+                    0.28f / speedScale,
+                    Ease.InCubic,
+                    useUnscaledTime: true));
+            }
+
+            if (_hasCanopyLayerLoaded && _canopyStripContainer != null)
+            {
+                TrackModularTween(Tween.UIAnchoredPositionY(
+                    _canopyStripContainer,
+                    -36f,
+                    0.28f / speedScale,
+                    Ease.InCubic,
+                    useUnscaledTime: true));
+            }
+        }
+
+        /// <summary>
+        /// Immediately hides all secondary modular layers and clears any screen flash alpha so F10*–F11* remain 100% pure monochrome.
+        /// </summary>
+        private void HideAllModularLayersImmediate()
+        {
+            StopAllModularTweens();
+            HideAllIntroBoltsImmediate();
+
+            if (_screenFlashOverlayImage != null)
+            {
+                Color flashClear = _screenFlashOverlayImage.color;
+                flashClear.a = 0f;
+                _screenFlashOverlayImage.color = flashClear;
+            }
+
+            if (_floorStripContainer != null)
+            {
+                _floorStripContainer.gameObject.SetActive(false);
+            }
+
+            if (_canopyStripContainer != null)
+            {
+                _canopyStripContainer.gameObject.SetActive(false);
+            }
+
+            DisableImagesList(_swarmWispImagesList);
+            DisableImagesList(_scytheShardImagesList);
+
+            if (_scytheImage != null)
+            {
+                _scytheImage.enabled = false;
+            }
+
+            if (_cleaveSlashImage != null)
+            {
+                _cleaveSlashImage.enabled = false;
+            }
+        }
+
+        /// <summary>
+        /// Disables all non-null Images inside the provided list.
+        /// </summary>
+        private void DisableImagesList(List<Image> imagesList)
+        {
+            if (imagesList == null)
+            {
+                return;
+            }
+
+            for (int index = 0; index < imagesList.Count; index++)
+            {
+                if (imagesList[index] != null)
+                {
+                    imagesList[index].enabled = false;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Detaches runtime AnimatorControllers and hides a tile strip container.
+        /// </summary>
+        private void DetachTileStripAssets(RectTransform container, List<Image> imagesList, List<Animator> animatorsList)
+        {
+            DetachSlotPoolAssets(imagesList, animatorsList);
+            if (container != null)
+            {
+                container.gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>
+        /// Resets Animators in a slot pool to Idle_Hidden, clears controllers, and hides sprites.
+        /// </summary>
+        private void DetachSlotPoolAssets(List<Image> imagesList, List<Animator> animatorsList)
+        {
+            if (animatorsList != null)
+            {
+                for (int index = 0; index < animatorsList.Count; index++)
+                {
+                    Animator slotAnimator = animatorsList[index];
+                    if (slotAnimator != null)
+                    {
+                        if (slotAnimator.isActiveAndEnabled && slotAnimator.runtimeAnimatorController != null)
+                        {
+                            slotAnimator.Play(_idleHiddenStateHash, 0, 0f);
+                        }
+                        slotAnimator.speed = 1f;
+                        slotAnimator.runtimeAnimatorController = null;
+                    }
+                }
+            }
+
+            if (imagesList != null)
+            {
+                for (int index = 0; index < imagesList.Count; index++)
+                {
+                    Image slotImage = imagesList[index];
+                    if (slotImage != null)
+                    {
+                        slotImage.enabled = false;
+                        slotImage.sprite = null;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Resets a single optional overlay Animator and hides its Image.
+        /// </summary>
+        private void DetachSingleOverlayAssets(Image overlayImage, Animator overlayAnimator)
+        {
+            if (overlayAnimator != null)
+            {
+                if (overlayAnimator.isActiveAndEnabled && overlayAnimator.runtimeAnimatorController != null)
+                {
+                    overlayAnimator.Play(_idleHiddenStateHash, 0, 0f);
+                }
+                overlayAnimator.speed = 1f;
+                overlayAnimator.runtimeAnimatorController = null;
+            }
+
+            if (overlayImage != null)
+            {
+                overlayImage.enabled = false;
+                overlayImage.sprite = null;
+            }
+        }
+
+        /// <summary>
+        /// Hides an optional Image slot after a scaled unscaled-time delay.
+        /// </summary>
+        private async UniTaskVoid HideImageAfterDelayAsync(Image targetImage, float delaySeconds, CancellationToken token)
+        {
+            try
+            {
+                await UniTask.Delay(TimeSpan.FromSeconds(Mathf.Max(0.05f, delaySeconds)), DelayType.UnscaledDeltaTime, cancellationToken: token);
+                if (targetImage != null)
+                {
+                    targetImage.enabled = false;
+                }
+            }
+            catch (OperationCanceledException)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Smoothly restores a subtle lingering floor/canopy glow after the F15* explosion beat.
+        /// </summary>
+        private void RestoreLingeringFloorAndCanopy()
+        {
+            float speedScale = Mathf.Max(0.25f, _activePlaybackSpeed);
+
+            if (_hasFloorLayerLoaded && _floorStripContainer != null)
+            {
+                _floorStripContainer.gameObject.SetActive(true);
+                _floorStripContainer.anchoredPosition = new Vector2(0f, -240f);
+                SetImagesAlpha(_floorTileImagesList, 0.6f);
+                PlayLoopOnAnimators(_floorTileAnimatorsList, _playLoopStateHash, speedScale);
+                TrackModularTween(Tween.UIAnchoredPositionY(
+                    _floorStripContainer,
+                    -140f,
+                    0.35f / speedScale,
+                    Ease.OutQuad,
+                    useUnscaledTime: true));
+            }
+
+            if (_hasCanopyLayerLoaded && _canopyStripContainer != null)
+            {
+                _canopyStripContainer.gameObject.SetActive(true);
+                _canopyStripContainer.anchoredPosition = new Vector2(0f, -16f);
+                SetImagesAlpha(_canopyTileImagesList, 0.65f);
+                PlayLoopOnAnimators(_canopyTileAnimatorsList, _playLoopStateHash, speedScale);
+                TrackModularTween(Tween.UIAnchoredPositionY(
+                    _canopyStripContainer,
+                    -116f,
+                    0.35f / speedScale,
+                    Ease.OutQuad,
+                    useUnscaledTime: true));
+            }
+        }
+
+        /// <summary>
+        /// Sets alpha across all enabled Images in a list.
+        /// </summary>
+        private void SetImagesAlpha(List<Image> imagesList, float alpha)
+        {
+            if (imagesList == null)
+            {
+                return;
+            }
+
+            for (int index = 0; index < imagesList.Count; index++)
+            {
+                Image tileImage = imagesList[index];
+                if (tileImage != null)
+                {
+                    tileImage.enabled = true;
+                    Color tileColor = Color.white;
+                    tileColor.a = alpha;
+                    tileImage.color = tileColor;
+                }
+            }
         }
 
         /// <summary>
@@ -854,6 +1968,7 @@ namespace Controllers
         /// </summary>
         private void CancelShowcase()
         {
+            DisposePreImpactCts();
             if (_showcaseCts == null)
             {
                 return;
@@ -865,10 +1980,27 @@ namespace Controllers
         }
 
         /// <summary>
+        /// Cancels and disposes the linked pre-impact CancellationTokenSource so intro bolts/scythe never fire on or after F10*.
+        /// </summary>
+        private void DisposePreImpactCts()
+        {
+            if (_preImpactCts == null)
+            {
+                return;
+            }
+
+            CancellationTokenSource activePreImpactCts = _preImpactCts;
+            _preImpactCts = null;
+            activePreImpactCts.Cancel();
+            activePreImpactCts.Dispose();
+        }
+
+        /// <summary>
         /// Cancels and disposes the active showcase CancellationTokenSource so losing delays never outlive the run.
         /// </summary>
         private void DisposeShowcaseCts()
         {
+            DisposePreImpactCts();
             if (_showcaseCts == null)
             {
                 return;
@@ -903,26 +2035,6 @@ namespace Controllers
         }
 
         /// <summary>
-        /// Hides the shockwave ring after its scaled playback completes.
-        /// </summary>
-        /// <param name="token">Cancellation token for the current showcase run.</param>
-        private async UniTaskVoid HideShockwaveRingAfterDelayAsync(CancellationToken token)
-        {
-            try
-            {
-                float delaySeconds = _activeShockwaveClipLength / Mathf.Max(0.25f, _activePlaybackSpeed);
-                await UniTask.Delay(TimeSpan.FromSeconds(delaySeconds), DelayType.UnscaledDeltaTime, cancellationToken: token);
-                if (_shockwaveRingImage != null)
-                {
-                    _shockwaveRingImage.enabled = false;
-                }
-            }
-            catch (OperationCanceledException)
-            {
-            }
-        }
-
-        /// <summary>
         /// Plays the subtle fracture micro-tremor and shatter anticipation SFX (F1).
         /// </summary>
         private void HandleFractureStart()
@@ -936,7 +2048,7 @@ namespace Controllers
         }
 
         /// <summary>
-        /// Plays the shatter burst shake and stronger shatter SFX (F3).
+        /// Plays the shatter burst shake, stronger shatter SFX, and launches modular floor wisps or Death scythe act (F3).
         /// </summary>
         private void HandleShatterBurst()
         {
@@ -945,6 +2057,16 @@ namespace Controllers
             if (_activeConfig != null)
             {
                 PlaySFX(_activeConfig.ShatterSfx, 0.95f);
+
+                if (_activeConfig.EnableExecutionerScytheAct && !_hasStartedScytheAct && _preImpactCts != null)
+                {
+                    _hasStartedScytheAct = true;
+                    PlayDeathScytheActAsync(_preImpactCts.Token).Forget();
+                }
+                else if (_activeConfig.WispsRiseFromFloor)
+                {
+                    StartFloorWispsRise();
+                }
             }
         }
 
@@ -970,10 +2092,15 @@ namespace Controllers
                 cycleMode: CycleMode.Yoyo,
                 useUnscaledTime: true);
             TrackTween(_floatBobTween);
+
+            if (_activeConfig != null && _activeConfig.WispsRiseFromFloor)
+            {
+                StartFloorWispsRise();
+            }
         }
 
         /// <summary>
-        /// Stops shard hover bob and plays the elemental charge-up SFX as star wisps spiral inward (F5).
+        /// Stops shard hover bob, drains active modular layers into the gem, and plays charge SFX (F5).
         /// </summary>
         private void HandleChargeStart()
         {
@@ -987,6 +2114,8 @@ namespace Controllers
             {
                 PlaySFX(_activeConfig.ChargeSfx, 0.75f);
             }
+
+            DrainModularLayersIntoGem();
         }
 
         /// <summary>
@@ -1009,10 +2138,19 @@ namespace Controllers
         }
 
         /// <summary>
-        /// Flashes dark-slate backdrop #181425 with a sharp jolt on anime impact frame 1 (F10*).
+        /// Hides all secondary layers and flashes dark-slate backdrop #181425 on anime impact frame 1 (F10*).
         /// </summary>
         private void HandleImpactFrame1()
         {
+            DisposePreImpactCts();
+            HideAllModularLayersImmediate();
+
+            _weaponScaleTween.Stop();
+            if (_weaponTransformImage != null)
+            {
+                _weaponTransformImage.rectTransform.localScale = Vector3.one;
+            }
+
             if (_impactFlashOverlayImage != null)
             {
                 _impactFlashOverlayImage.color = _impactColor1;
@@ -1022,13 +2160,15 @@ namespace Controllers
         }
 
         /// <summary>
-        /// Shifts impact backdrop to #3D354F on impact frame 2 (F11*) and clears after 90ms.
+        /// Shifts impact backdrop to opaque config.ImpactColor2 on impact frame 2 (F11*) and clears after 90ms.
         /// </summary>
         private void HandleImpactFrame2()
         {
             if (_impactFlashOverlayImage != null)
             {
-                _impactFlashOverlayImage.color = _impactColor2;
+                Color impact2 = _activeConfig != null ? _activeConfig.ImpactColor2 : _impactColor2;
+                impact2.a = 1f;
+                _impactFlashOverlayImage.color = impact2;
             }
 
             if (_showcaseCts != null)
@@ -1038,7 +2178,7 @@ namespace Controllers
         }
 
         /// <summary>
-        /// Triggers the F15* impact blast, weapon swap, radial flash, elastic punch, heavy shake, and shockwave ring.
+        /// Triggers the F15* impact blast, weapon swap, radial flash, elastic punch, heavy shake, shockwave ring, and lingering floor glow.
         /// </summary>
         private void HandleShockwaveBlast()
         {
@@ -1073,8 +2213,9 @@ namespace Controllers
             }
 
             StartCameraShake(new Vector3(20f, 20f, 0f), 0.48f, 24f);
+            RestoreLingeringFloorAndCanopy();
 
-            if (_shockwaveRingImage != null && _shockwaveRingAnimator != null && _shockwaveRingAnimator.runtimeAnimatorController != null)
+            if (_shockwaveRingImage != null && _shockwaveRingAnimator != null && _shockwaveRingAnimator.isActiveAndEnabled && _shockwaveRingAnimator.runtimeAnimatorController != null)
             {
                 _shockwaveRingImage.enabled = true;
                 _shockwaveRingImage.rectTransform.localScale = Vector3.one * 1.05f;
@@ -1090,7 +2231,7 @@ namespace Controllers
 
                 if (_showcaseCts != null)
                 {
-                    HideShockwaveRingAfterDelayAsync(_showcaseCts.Token).Forget();
+                    HideImageAfterDelayAsync(_shockwaveRingImage, _activeShockwaveClipLength / speedScale, _showcaseCts.Token).Forget();
                 }
             }
         }
@@ -1126,6 +2267,19 @@ namespace Controllers
                     useUnscaledTime: true);
                 TrackTween(_revealScaleTween);
                 TrackTween(_revealAlphaTween);
+            }
+
+            if (_revealSubtitleText != null && _activeConfig != null && !string.IsNullOrEmpty(_activeConfig.RevealSubtitle))
+            {
+                float speedScale = Mathf.Max(0.25f, _activePlaybackSpeed);
+                TrackTween(Tween.Alpha(
+                    _revealSubtitleText,
+                    0f,
+                    1f,
+                    0.22f / speedScale,
+                    Ease.OutQuad,
+                    startDelay: 0.06f / speedScale,
+                    useUnscaledTime: true));
             }
         }
 

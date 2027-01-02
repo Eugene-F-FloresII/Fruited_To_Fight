@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 713c067dea9d1ad4e82a7aae39244dd1, type: 3}
+  m_Name: Tomahawk_ThunderTransformConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Data.WeaponTransformConfig
+  WeaponClass: 2
+  AfflictionType: 4
+  ShowcaseId: 
+  TransformAnimatorRef:
+    m_AssetGUID: f7fb84c89c48ba80084a86567a2e18de
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  ShockwaveAnimatorRef:
+    m_AssetGUID: ce3a956709b387be0533878804f99b1f
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  ShockwaveMaterialRef:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  IntroBoltAnimatorRef:
+    m_AssetGUID: 6434145955714e37e5c60ea8178cdd66
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  FloorStripAnimatorRef:
+    m_AssetGUID: 7bf7cf2217cc67b4389712189533e89d
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  UseInvertedTopCanopy: 1
+  FloorSkirtColor: {r: 0.16470589, g: 0.18431373, b: 0.2901961, a: 1}
+  CanopySkirtColor: {r: 0.09411765, g: 0.078431375, b: 0.14509805, a: 1}
+  SwarmWispAnimatorRef:
+    m_AssetGUID: 790163a7119fc9a41bb7107e3f8e6152
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  WispsRiseFromFloor: 1
+  FullScreenSpanBolts: 1
+  EnableExecutionerScytheAct: 0
+  ScytheAnimatorRef:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  CleaveSlashAnimatorRef:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  ScytheShardAnimatorRef:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  IntroStrikeBeatsList:
+  - DelaySeconds: 0.1
+    OffsetX: -320
+    OffsetY: 0
+    ShakeStrength: 5
+    FlashAlpha: 0.16
+    PlayShatterSfx: 0
+  - DelaySeconds: 0.34
+    OffsetX: 320
+    OffsetY: 0
+    ShakeStrength: 6
+    FlashAlpha: 0.18
+    PlayShatterSfx: 0
+  - DelaySeconds: 0.56
+    OffsetX: -440
+    OffsetY: 0
+    ShakeStrength: 7
+    FlashAlpha: 0.2
+    PlayShatterSfx: 0
+  - DelaySeconds: 0.78
+    OffsetX: 440
+    OffsetY: 0
+    ShakeStrength: 8
+    FlashAlpha: 0.22
+    PlayShatterSfx: 0
+  - DelaySeconds: 1.3
+    OffsetX: 0
+    OffsetY: 0
+    ShakeStrength: 16
+    FlashAlpha: 0.42
+    PlayShatterSfx: 1
+  ShockwaveTintColor: {r: 1, g: 1, b: 1, a: 1}
+  RevealTitle: THUNDER HAWK!
+  RevealTitleColor: {r: 0.9843137, g: 0.9490196, b: 0.21176471, a: 1}
+  RevealSubtitle: STORM-SURGED EVOLUTION
+  RevealSubtitleColor: {r: 1, g: 0.99215686, b: 0.8784314, a: 1}
+  ScreenFlashColor: {r: 1, g: 0.99215686, b: 0.8784314, a: 1}
+  ImpactColor2: {r: 0.13333334, g: 0.2509804, b: 0.47843137, a: 1}
+  PlaybackSpeed: 1
+  RevealHoldSeconds: 1
+  ExitZoomScale: 1.65
+  ExitFadeDuration: 0.45
+  ShatterSfx: {fileID: 8300000, guid: 559c4182b25e92c4885555ae5153643e, type: 3}
+  ChargeSfx: {fileID: 8300000, guid: 47be42555ce790a4983d5415ae64881a, type: 3}
+  ImpactBlastSfx: {fileID: 0}
+  RevealSfx: {fileID: 0}

@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6ad71cf4c49c044facbfeb688057eae, type: 3}
+  m_Name: Boss_RotApple
+  m_EditorClassIdentifier: Assembly-CSharp::Data.EnemyBossConfig
+  EnemyPrefab: {fileID: 3130993776942206652, guid: d4ad67c5bf8cb284a92844134b98b72f, type: 3}
+  EnemyID: 4
+  EnemyAmountToPool: 1
+  EnemyHealth: 600
+  EnemyDamage: 35
+  EnemyMoveSpeed: 4.2
+  EnemyAtkSpeed: 10
+  EnemyKnockbackForce: 20
+  DeathSFX: {fileID: 8300000, guid: 2fa393a65a257194b9480846fe0de7b5, type: 3}
+  DeathSFXVolume: 0.7
+  HitSFX: {fileID: 8300000, guid: 559c4182b25e92c4885555ae5153643e, type: 3}
+  HitSFXVolume: 0.7
+  DeathVFX:
+    m_AssetGUID: 3c402ec4cb3cc1e4086bd68642536f70
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  DeathVFXDuration: 0.8
+  BossName: Blightcore
+  BossLevel: 1
+  EnrageHealthPercent: 0.5
+  NearDeathHealthPercent: 0.25
+  EnrageMoveSpeedMultiplier: 1.35
+  EnrageAttackCooldownMultiplier: 0.7
+  EnrageTintColor: {r: 1, g: 0.85, b: 0.78, a: 1}
+  SlamTriggerRange: 3.2
+  SlamHitRadius: 3.8
+  SlamDamage: 35
+  SlamCooldown: 3
+  SlamShakeForce: 1.6
+  SlamSFX: {fileID: 8300000, guid: 559c4182b25e92c4885555ae5153643e, type: 3}
+  SlamSFXVolume: 0.9
+  ExplodingApplePrefab:
+    m_AssetGUID: 88805a3946e1cd943b1569b78ba08c7f
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  RootHoldDuration: 2.5
+  RootCooldown: 6
+  HazardMinCount: 4
+  HazardMaxCount: 6
+  HazardRingMinRadius: 2.6
+  HazardRingMaxRadius: 4.6
+  HazardPulseDuration: 0.6
+  HazardExplosionRadius: 2.2
+  HazardDamage: 25
+  HazardShakeForce: 0.9
+  HazardNextSpawnDelay: 0.15
+  EnrageSFX: {fileID: 0}
+  RootSFX: {fileID: 0}
+  HazardExplodeSFX: {fileID: 8300000, guid: 2fa393a65a257194b9480846fe0de7b5, type: 3}
+  HazardWarningSFX: {fileID: 0}
+  HazardWarningSFXVolume: 0.45
+  HazardWarningRingColor: {r: 1, g: 0.16, b: 0.22, a: 0.92}
+  HazardWarningFillColor: {r: 1, g: 0.18, b: 0.22, a: 0.38}
+  HazardWarningFlashColor: {r: 1, g: 0.95, b: 0.46, a: 0.95}

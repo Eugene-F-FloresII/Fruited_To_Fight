@@ -15,7 +15,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 namespace Gameplay.Weapons
 {
     /// <summary>
-    /// Executes the Tomahawk and Fire Hawk Special Abilities using Addressables-backed ObjectPools,
+    /// Executes the Tomahawk, Fire Hawk, and Thunder Hawk Special Abilities using Addressables-backed ObjectPools,
     /// spiral out-and-in orbit physics, safe hero-clearance dismissal, and elemental VFX routing.
     /// </summary>
     public class TomahawkAbilityState : WeaponAbilityState
@@ -27,6 +27,7 @@ namespace Gameplay.Weapons
         [Header("Addressables Special Prefabs")]
         [SerializeField] private AssetReferenceGameObject _baseSpecialPrefabRef;
         [SerializeField] private AssetReferenceGameObject _fireSpecialPrefabRef;
+        [SerializeField] private AssetReferenceGameObject _thunderSpecialPrefabRef;
 
         [Header("Orbit Settings")]
         [SerializeField] private Transform _target;
@@ -45,10 +46,10 @@ namespace Gameplay.Weapons
         private readonly Dictionary<TomahawkSpecialProjectile, float> _projectileAngleOffsetsDict =
             new Dictionary<TomahawkSpecialProjectile, float>();
 
-        private AsyncOperationHandle<GameObject> _baseTemplateHandle;
-        private AsyncOperationHandle<GameObject> _fireTemplateHandle;
-        private ObjectPool<TomahawkSpecialProjectile> _basePool;
-        private ObjectPool<TomahawkSpecialProjectile> _firePool;
+        private readonly Dictionary<AfflictionType, AsyncOperationHandle<GameObject>> _variantHandlesDict =
+            new Dictionary<AfflictionType, AsyncOperationHandle<GameObject>>();
+        private readonly Dictionary<AfflictionType, ObjectPool<TomahawkSpecialProjectile>> _variantPoolsDict =
+            new Dictionary<AfflictionType, ObjectPool<TomahawkSpecialProjectile>>();
         private Transform _poolParent;
         private bool _isExecuting;
 
@@ -107,30 +108,61 @@ namespace Gameplay.Weapons
         }
 
         /// <summary>
+        /// Normalizes an affliction type to its pooled Special projectile variant key so unmapped afflictions share the base pool.
+        /// </summary>
+        /// <param name="afflictionType">Active affliction type on the weapon config.</param>
+        private AfflictionType ResolvePoolVariantKey(AfflictionType afflictionType)
+        {
+            switch (afflictionType)
+            {
+                case AfflictionType.Burn:
+                    return AfflictionType.Burn;
+                case AfflictionType.Lightning:
+                    return AfflictionType.Lightning;
+                default:
+                    return AfflictionType.None;
+            }
+        }
+
+        /// <summary>
+        /// Resolves the Addressables prefab reference for the normalized Special projectile variant key.
+        /// </summary>
+        /// <param name="variantKey">Normalized variant key returned by ResolvePoolVariantKey.</param>
+        private AssetReferenceGameObject GetSpecialPrefabRef(AfflictionType variantKey)
+        {
+            switch (variantKey)
+            {
+                case AfflictionType.Burn:
+                    return _fireSpecialPrefabRef;
+                case AfflictionType.Lightning:
+                    return _thunderSpecialPrefabRef;
+                default:
+                    return _baseSpecialPrefabRef;
+            }
+        }
+
+        /// <summary>
         /// Loads the requested Special projectile template via Addressables and initializes its ObjectPool.
         /// </summary>
-        /// <param name="useFireVariant">True for FireHawkSpecialProjectile; false for Base/Lightning TomahawkSpecialProjectile.</param>
+        /// <param name="afflictionType">Active affliction type determining which Special prefab pool to load.</param>
         /// <param name="token">Cancellation token for the current activation.</param>
-        private async UniTask<ObjectPool<TomahawkSpecialProjectile>> GetOrCreatePoolAsyncOPAddress(bool useFireVariant, CancellationToken token)
+        private async UniTask<ObjectPool<TomahawkSpecialProjectile>> GetOrCreatePoolAsyncOPAddress(AfflictionType afflictionType, CancellationToken token)
         {
-            if (useFireVariant && _firePool != null)
+            AfflictionType variantKey = ResolvePoolVariantKey(afflictionType);
+
+            if (_variantPoolsDict.TryGetValue(variantKey, out ObjectPool<TomahawkSpecialProjectile> existingPool) && existingPool != null)
             {
-                return _firePool;
+                return existingPool;
             }
 
-            if (!useFireVariant && _basePool != null)
-            {
-                return _basePool;
-            }
-
-            AssetReferenceGameObject prefabRef = useFireVariant ? _fireSpecialPrefabRef : _baseSpecialPrefabRef;
+            AssetReferenceGameObject prefabRef = GetSpecialPrefabRef(variantKey);
             if (prefabRef == null || !prefabRef.RuntimeKeyIsValid())
             {
-                Debug.LogError($"[TomahawkAbilityState] Missing {(useFireVariant ? "Fire" : "Base")} Special prefab AssetReference.", this);
+                Debug.LogError($"[TomahawkAbilityState] Missing {variantKey} Special prefab AssetReference.", this);
                 return null;
             }
 
-            AsyncOperationHandle<GameObject> handle = prefabRef.LoadAssetAsync<GameObject>();
+            AsyncOperationHandle<GameObject> handle = Addressables.LoadAssetAsync<GameObject>(prefabRef);
             GameObject templatePrefab;
 
             try
@@ -161,7 +193,7 @@ namespace Gameplay.Weapons
                 {
                     Addressables.Release(handle);
                 }
-                Debug.LogError($"[TomahawkAbilityState] Failed to load {(useFireVariant ? "Fire" : "Base")} Special prefab.", this);
+                Debug.LogError($"[TomahawkAbilityState] Failed to load {variantKey} Special prefab.", this);
                 return null;
             }
 
@@ -170,6 +202,15 @@ namespace Gameplay.Weapons
                 Addressables.Release(handle);
                 Debug.LogError($"[TomahawkAbilityState] Loaded prefab '{templatePrefab.name}' lacks TomahawkSpecialProjectile.", this);
                 return null;
+            }
+
+            if (_variantPoolsDict.TryGetValue(variantKey, out ObjectPool<TomahawkSpecialProjectile> concurrentPool) && concurrentPool != null)
+            {
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+                return concurrentPool;
             }
 
             ObjectPool<TomahawkSpecialProjectile> pool = new ObjectPool<TomahawkSpecialProjectile>(
@@ -205,16 +246,8 @@ namespace Gameplay.Weapons
                 defaultCapacity: Mathf.Max(4, ProjectileCount),
                 maxSize: Mathf.Max(16, ProjectileCount * 2));
 
-            if (useFireVariant)
-            {
-                _fireTemplateHandle = handle;
-                _firePool = pool;
-            }
-            else
-            {
-                _baseTemplateHandle = handle;
-                _basePool = pool;
-            }
+            _variantHandlesDict[variantKey] = handle;
+            _variantPoolsDict[variantKey] = pool;
 
             return pool;
         }
@@ -304,27 +337,24 @@ namespace Gameplay.Weapons
         }
 
         /// <summary>
-        /// Clears both ObjectPools and releases their Addressables template handles.
+        /// Clears all variant ObjectPools and releases their Addressables template handles.
         /// </summary>
         private void ReleasePoolsOPAddress()
         {
-            _basePool?.Clear();
-            _basePool = null;
-
-            _firePool?.Clear();
-            _firePool = null;
-
-            if (_baseTemplateHandle.IsValid())
+            foreach (ObjectPool<TomahawkSpecialProjectile> pool in _variantPoolsDict.Values)
             {
-                Addressables.Release(_baseTemplateHandle);
-                _baseTemplateHandle = default;
+                pool?.Clear();
             }
+            _variantPoolsDict.Clear();
 
-            if (_fireTemplateHandle.IsValid())
+            foreach (AsyncOperationHandle<GameObject> handle in _variantHandlesDict.Values)
             {
-                Addressables.Release(_fireTemplateHandle);
-                _fireTemplateHandle = default;
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
             }
+            _variantHandlesDict.Clear();
         }
 
         /// <summary>
@@ -363,7 +393,7 @@ namespace Gameplay.Weapons
         }
 
         /// <summary>
-        /// Triggers the Tomahawk or Fire Hawk special ability sequence.
+        /// Triggers the Tomahawk, Fire Hawk, or Thunder Hawk special ability sequence.
         /// </summary>
         [Button("Test Weapon Ability")]
         public override void UseWeaponAbility()
@@ -407,9 +437,8 @@ namespace Gameplay.Weapons
             try
             {
                 AfflictionType activeAffliction = GetActiveAfflictionType();
-                bool useFireVariant = activeAffliction == AfflictionType.Burn;
 
-                ObjectPool<TomahawkSpecialProjectile> pool = await GetOrCreatePoolAsyncOPAddress(useFireVariant, token);
+                ObjectPool<TomahawkSpecialProjectile> pool = await GetOrCreatePoolAsyncOPAddress(activeAffliction, token);
                 if (pool == null)
                 {
                     return;
