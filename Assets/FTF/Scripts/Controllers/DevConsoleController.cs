@@ -119,6 +119,7 @@ namespace Controllers
             _commands.Add(new DevConsoleCommand("Play Death Hawk Showcase", "Play", PlayDeathHawkShowcase));
             _commands.Add(new DevConsoleCommand("Equip Thunder Hawk", "Equip", EquipThunderHawk));
             _commands.Add(new DevConsoleCommand("Trigger Tomahawk Special", "Cast", TriggerTomahawkSpecial));
+            _commands.Add(new DevConsoleCommand("Trigger Staff Special", "Cast", TriggerStaffSpecial));
             _commands.Add(new DevConsoleCommand("Spawn Blightcore Boss", "Spawn", SpawnBlightcoreBoss));
             _commands.Add(new DevConsoleCommand("Damage Boss -25% HP", "Hit", DamageActiveBossQuarter));
         }
@@ -468,6 +469,25 @@ namespace Controllers
 
             Events_Weapons.OnUsedSpecialAbility?.Invoke(WeaponClass.Tomahawk);
             Debug.Log("[DevConsole] TomahawkAbilityState not found directly; invoked Events_Weapons.OnUsedSpecialAbility(Tomahawk).");
+        }
+
+        /// <summary>
+        /// Closes the Dev Console and triggers the Base Staff +500% Arcane Shockwave Nova special ability.
+        /// </summary>
+        private void TriggerStaffSpecial()
+        {
+            SetConsoleActive(false);
+
+            StaffAbilityState abilityState = ServiceLocator.TryGet<StaffAbilityState>();
+            if (abilityState != null)
+            {
+                abilityState.UseWeaponAbility();
+                Debug.Log("[DevConsole] Triggered Staff Special via StaffAbilityState.");
+                return;
+            }
+
+            Events_Weapons.OnUsedSpecialAbility?.Invoke(WeaponClass.Staff);
+            Debug.Log("[DevConsole] StaffAbilityState not found directly; invoked Events_Weapons.OnUsedSpecialAbility(Staff).");
         }
 
         /// <summary>

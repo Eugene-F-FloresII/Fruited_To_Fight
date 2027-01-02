@@ -11,14 +11,14 @@ namespace Data.Upgrades
             if (GetSeedPriceUpgrade() > seed)
             {
                 Debug.Log("Not enough seeds");
-                return new UpgradeResult { Currency = seed, Value = initialValue};
+                return new UpgradeResult { Currency = seed, Value = 0f };
             }
 
             if (UpgradeLevel.Value >= MaxLevel)
             {
                 Debug.Log("Level Maxed");
                 IsMaxed = true;
-                return new UpgradeResult {Currency = seed, Value = initialValue};
+                return new UpgradeResult { Currency = seed, Value = 0f };
             }
             
             int currency = seed - GetSeedPriceUpgrade();
@@ -37,7 +37,7 @@ namespace Data.Upgrades
                 result = value - initialValue;
             }
             
-            return new UpgradeResult {Currency = currency, Value = Mathf.RoundToInt(result)};
+            return new UpgradeResult { Currency = currency, Value = result };
         }
 
         public override float GetMultiplier(int level = -1)

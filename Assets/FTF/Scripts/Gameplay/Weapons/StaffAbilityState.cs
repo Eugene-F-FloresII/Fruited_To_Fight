@@ -1,121 +1,462 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Collection;
 using Controllers;
 using Cysharp.Threading.Tasks;
 using Data;
 using NaughtyAttributes;
-using UnityEngine;
-using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
 using Shared.Enums;
 using Shared.Events;
-using Random = UnityEngine.Random;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.Pool;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Gameplay.Weapons
 {
     /// <summary>
-    /// Handles the Staff special ability: a meteor shower spawning meteors randomly in a radius around the player.
+    /// Handles the Base Staff special ability: a +500% (6x) 360-degree Arcane Shockwave Nova around the player.
+    /// Loads StaffSpecialNova via Addressables, pools instances cleanly, and syncs damage to detonation frame 0.32s.
     /// </summary>
     public class StaffAbilityState : WeaponAbilityState
     {
-        [Header("Meteor Settings")]
-        [SerializeField] private AssetReferenceGameObject _meteorPrefabReference;
+        private float NovaRadius
+        {
+            get
+            {
+                float baseRadius = _weaponConfig != null ? _weaponConfig.AbilityRadius : 8f;
+                int weaponLevel = (_weaponConfig != null && _weaponConfig.WeaponLevel != null)
+                    ? Mathf.Max(0, _weaponConfig.WeaponLevel.Value)
+                    : 0;
+                return baseRadius + (weaponLevel * _radiusPerLevel);
+            }
+        }
+
+        [Header("Special Nova (Addressables)")]
+        [SerializeField] private AssetReferenceGameObject _novaPrefabRef;
         [SerializeField] private Transform _target;
+        [SerializeField] private float _radiusPerLevel = 0.5f;
 
-        private float MeteorRadius => _weaponConfig != null ? _weaponConfig.AbilityRadius : 4.0f;
-        private float SpawnInterval => _weaponConfig != null ? (1.0f / Mathf.Max(0.01f, _weaponConfig.AbilitySpeed)) : 0.5f;
-        private int MeteorsPerSpawn => _weaponConfig != null ? _weaponConfig.AbilitySpawnCount : 1;
+        /// <summary>
+        /// Configured additional blast radius gained per Staff upgrade level.
+        /// </summary>
+        public float RadiusPerLevel => _radiusPerLevel;
 
+        [Header("Audio & Juice")]
+        [SerializeField] private AudioClip _chargeSFX;
+        [SerializeField] private AudioClip _detonateSFX;
+        [SerializeField] private float _knockbackMultiplier = 2f;
+        [SerializeField] private float _shakeIntensity = 0.35f;
+        [SerializeField] private LayerMask _enemyLayerMask;
+
+        private static readonly List<Collider2D> _overlapResultsList = new List<Collider2D>();
+
+        private readonly HashSet<EnemyController> _hitEnemiesSet = new HashSet<EnemyController>();
+
+        private ObjectPool<StaffSpecialNova> _novaPool;
+        private AsyncOperationHandle<GameObject> _novaHandle;
+        private Transform _poolParent;
+        private StaffSpecialNova _activeNova;
+        private bool _isExecuting;
+
+        /// <summary>
+        /// Registers this ability state and initializes its world-space pool root.
+        /// </summary>
         private void Awake()
         {
             ServiceLocator.Register(this);
+            GameObject poolRoot = new GameObject("StaffSpecialNova_Pool");
+            _poolParent = poolRoot.transform;
         }
 
+        /// <summary>
+        /// Cancels active ability and cooldown tasks and recalls any active world-space nova when disabled.
+        /// </summary>
+        private void OnDisable()
+        {
+            CancelAbilityAndCooldown();
+            ForceReturnActiveNovaOP();
+            _isExecuting = false;
+        }
+
+        /// <summary>
+        /// Unregisters safely, cancels running tasks, recalls any active nova, and releases Addressables handles.
+        /// </summary>
         private void OnDestroy()
         {
-            ServiceLocator.Unregister<StaffAbilityState>();
-            
-            _abilityCts?.Cancel();
-            _abilityCts?.Dispose();
-            _abilityCts = null;
-
-            _cooldownCts?.Cancel();
-            _cooldownCts?.Dispose();
-            _cooldownCts = null;
-            
-            if (_meteorPrefabReference != null && _meteorPrefabReference.IsValid())
+            if (ServiceLocator.TryGet<StaffAbilityState>() == this)
             {
-                _meteorPrefabReference.ReleaseAsset();
+                ServiceLocator.Unregister<StaffAbilityState>();
+            }
+
+            CancelAbilityAndCooldown();
+            ForceReturnActiveNovaOP();
+            ReleaseNovaPoolOPAddress();
+
+            if (_poolParent != null)
+            {
+                Destroy(_poolParent.gameObject);
+                _poolParent = null;
             }
         }
 
         /// <summary>
-        /// Triggers the execution of the staff's special ability.
+        /// Lazily loads the StaffSpecialNova prefab via Addressables and creates its ObjectPool.
+        /// </summary>
+        /// <param name="token">Cancellation token.</param>
+        private async UniTask<ObjectPool<StaffSpecialNova>> GetOrCreateNovaPoolAsyncOPAddress(CancellationToken token)
+        {
+            if (_novaPool != null)
+            {
+                return _novaPool;
+            }
+
+            if (_novaPrefabRef == null || !_novaPrefabRef.RuntimeKeyIsValid())
+            {
+                Debug.LogError("[StaffAbilityState] Missing _novaPrefabRef Addressable reference.", this);
+                return null;
+            }
+
+            AsyncOperationHandle<GameObject> handle = Addressables.LoadAssetAsync<GameObject>(_novaPrefabRef);
+            GameObject templatePrefab;
+
+            try
+            {
+                templatePrefab = await handle.ToUniTask(cancellationToken: token);
+            }
+            catch (OperationCanceledException)
+            {
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+                throw;
+            }
+            catch (Exception exception)
+            {
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+                Debug.LogException(exception, this);
+                return null;
+            }
+
+            if (handle.Status != AsyncOperationStatus.Succeeded || templatePrefab == null || !templatePrefab.TryGetComponent(out StaffSpecialNova novaTemplate))
+            {
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+                Debug.LogError("[StaffAbilityState] Failed to load StaffSpecialNova template prefab.", this);
+                return null;
+            }
+
+            if (_novaPool != null)
+            {
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+                return _novaPool;
+            }
+
+            _novaHandle = handle;
+            _novaPool = new ObjectPool<StaffSpecialNova>(
+                createFunc: () =>
+                {
+                    StaffSpecialNova instance = Instantiate(novaTemplate, _poolParent);
+                    instance.gameObject.SetActive(false);
+                    return instance;
+                },
+                actionOnRelease: nova =>
+                {
+                    if (nova != null)
+                    {
+                        nova.ForceResetOP();
+                        nova.gameObject.SetActive(false);
+                    }
+                },
+                actionOnDestroy: nova =>
+                {
+                    if (nova != null)
+                    {
+                        Destroy(nova.gameObject);
+                    }
+                },
+                collectionCheck: false,
+                defaultCapacity: 2,
+                maxSize: 4);
+
+            return _novaPool;
+        }
+
+        /// <summary>
+        /// Deals +500% (or configured _percentageIncrease) AoE damage and radial knockback to all enemies inside blastRadius.
+        /// </summary>
+        /// <param name="blastCenter">World-space detonation center.</param>
+        /// <param name="blastRadius">World-space blast radius captured when the nova started charging.</param>
+        private void DetonateArcaneNova(Vector3 blastCenter, float blastRadius)
+        {
+            if (_weaponConfig == null)
+            {
+                return;
+            }
+
+            if (_detonateSFX != null)
+            {
+                Events_Sound.PlaySound?.Invoke(_detonateSFX);
+            }
+
+            if (_shakeIntensity > 0f)
+            {
+                Events_Character.RequestShake(_shakeIntensity);
+            }
+
+            _overlapResultsList.Clear();
+            ContactFilter2D filter = new ContactFilter2D
+            {
+                useTriggers = true,
+                useLayerMask = _enemyLayerMask.value != 0,
+                layerMask = _enemyLayerMask
+            };
+            Physics2D.OverlapCircle(blastCenter, blastRadius, filter, _overlapResultsList);
+
+            _hitEnemiesSet.Clear();
+            float multiplier = Mathf.Max(1f, _percentageIncrease);
+            float damage = _weaponConfig.WeaponDamage * multiplier;
+            float knockback = _weaponConfig.WeaponKnockback * _knockbackMultiplier;
+
+            AfflictionType primaryAffliction = AfflictionType.None;
+            if (_weaponConfig.Afflictions != null && _weaponConfig.Afflictions.Count > 0 && _weaponConfig.Afflictions[0] != null)
+            {
+                primaryAffliction = _weaponConfig.Afflictions[0].Type;
+            }
+
+            for (int hitIndex = 0; hitIndex < _overlapResultsList.Count; hitIndex++)
+            {
+                Collider2D hitCollider = _overlapResultsList[hitIndex];
+                if (hitCollider == null || !hitCollider.TryGetComponent(out EnemyController enemy))
+                {
+                    continue;
+                }
+
+                if (enemy == null || enemy.IsDead || !enemy.gameObject.activeInHierarchy || !_hitEnemiesSet.Add(enemy))
+                {
+                    continue;
+                }
+
+                if (_weaponConfig.Afflictions != null)
+                {
+                    for (int afflictionIndex = 0; afflictionIndex < _weaponConfig.Afflictions.Count; afflictionIndex++)
+                    {
+                        AfflictionConfig affliction = _weaponConfig.Afflictions[afflictionIndex];
+                        if (affliction != null)
+                        {
+                            enemy.ApplyAffliction(affliction);
+                        }
+                    }
+                }
+
+                enemy.TakeDamage(
+                    damage,
+                    blastCenter,
+                    knockback,
+                    DamageSourceInfo.FromWeapon(WeaponClass.Staff, primaryAffliction));
+            }
+        }
+
+        /// <summary>
+        /// Immediately returns any active world-space nova back to its pool so it cannot detonate after cancellation.
+        /// </summary>
+        private void ForceReturnActiveNovaOP()
+        {
+            if (_activeNova == null)
+            {
+                return;
+            }
+
+            StaffSpecialNova activeInstance = _activeNova;
+            _activeNova = null;
+            ReleaseNovaOP(activeInstance);
+        }
+
+        /// <summary>
+        /// Releases a finished nova instance back to its pool.
+        /// </summary>
+        private void ReleaseNovaOP(StaffSpecialNova nova)
+        {
+            _novaPool?.Release(nova);
+        }
+
+        /// <summary>
+        /// Clears the nova pool and releases its Addressables template handle.
+        /// </summary>
+        private void ReleaseNovaPoolOPAddress()
+        {
+            _novaPool?.Clear();
+            _novaPool = null;
+
+            if (_novaHandle.IsValid())
+            {
+                Addressables.Release(_novaHandle);
+            }
+        }
+
+        /// <summary>
+        /// Cancels and disposes running ability and cooldown CancellationTokenSources.
+        /// </summary>
+        private void CancelAbilityAndCooldown()
+        {
+            if (_abilityCts != null)
+            {
+                CancellationTokenSource activeAbilityCts = _abilityCts;
+                _abilityCts = null;
+                activeAbilityCts.Cancel();
+                activeAbilityCts.Dispose();
+            }
+
+            if (_cooldownCts != null)
+            {
+                CancellationTokenSource activeCooldownCts = _cooldownCts;
+                _cooldownCts = null;
+                activeCooldownCts.Cancel();
+                activeCooldownCts.Dispose();
+            }
+        }
+
+        /// <summary>
+        /// Triggers the Base Staff +500% 360-degree Arcane Shockwave Nova special ability.
         /// </summary>
         [Button("Test Weapon Ability")]
         public override void UseWeaponAbility()
         {
             if (_weaponConfig == null)
             {
-                Debug.LogError("WeaponConfig is NULL on StaffAbilityState!", this);
+                Debug.LogError("[StaffAbilityState] WeaponConfig is NULL!", this);
                 return;
             }
 
-            _abilityCts?.Cancel();
-            _abilityCts?.Dispose();
-            _abilityCts = new CancellationTokenSource();
-            
+            if (_isExecuting)
+            {
+                return;
+            }
+
+            if (_abilityCts != null)
+            {
+                CancellationTokenSource previousCts = _abilityCts;
+                _abilityCts = null;
+                previousCts.Cancel();
+                previousCts.Dispose();
+            }
+
+            _abilityCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
             UseWeaponAbilityAsync(_abilityCts.Token).Forget();
         }
 
         /// <summary>
-        /// Asynchronously executes the meteor shower logic.
+        /// Asynchronously spawns the pooled StaffSpecialNova, plays Staff_SpecialCast, and detonates at 0.32s.
         /// </summary>
-        /// <param name="token">Cancellation token for the current execution.</param>
+        /// <param name="token">Cancellation token for this activation.</param>
         public override async UniTask UseWeaponAbilityAsync(CancellationToken token)
         {
+            if (_isExecuting)
+            {
+                return;
+            }
+
+            _isExecuting = true;
+
             try
             {
-                if (_meteorPrefabReference == null)
+                ObjectPool<StaffSpecialNova> pool = await GetOrCreateNovaPoolAsyncOPAddress(token);
+                if (pool == null)
                 {
-                    Debug.LogError("[StaffAbility] Meteor prefab reference is null!");
                     return;
                 }
 
-                GameObject meteorPrefab = await LoadMeteorPrefabAsyncAddress(token);
-                if (meteorPrefab == null)
+                Transform centerTarget = _target != null ? _target : transform;
+                ServiceLocator.TryGet<StaffSpawner>()?.PlaySpecialCastAnimation();
+
+                if (_chargeSFX != null)
                 {
-                    Debug.LogError("[StaffAbility] Failed to load meteor prefab!");
+                    Events_Sound.PlaySound?.Invoke(_chargeSFX);
+                }
+
+                StaffSpecialNova nova = pool.Get();
+                if (nova == null)
+                {
                     return;
                 }
 
-                await SpawnMeteorsLoopAsync(meteorPrefab, token);
+                _activeNova = nova;
+                float castRadius = NovaRadius;
+                bool completed = false;
+                nova.ActivateOP(
+                    centerTarget,
+                    castRadius,
+                    onDetonate: () =>
+                    {
+                        if (this == null || !isActiveAndEnabled)
+                        {
+                            return;
+                        }
+
+                        Vector3 center = centerTarget != null ? centerTarget.position : transform.position;
+                        DetonateArcaneNova(center, castRadius);
+                    },
+                    onComplete: instance =>
+                    {
+                        completed = true;
+                        if (_activeNova == instance)
+                        {
+                            _activeNova = null;
+                        }
+                        ReleaseNovaOP(instance);
+                    });
+
+                await UniTask.WaitUntil(() => completed || this == null, cancellationToken: token);
             }
             catch (OperationCanceledException)
             {
-                Debug.Log("[StaffAbility] Ability cancelled");
             }
-            catch (Exception ex)
+            catch (Exception exception)
             {
-                Debug.LogException(ex);
+                Debug.LogException(exception, this);
             }
             finally
             {
-                if (this != null)
+                ForceReturnActiveNovaOP();
+                _isExecuting = false;
+
+                if (_abilityCts != null && _abilityCts.Token == token)
                 {
-                    _cooldownCts?.Cancel();
-                    _cooldownCts?.Dispose();
-                    _cooldownCts = new CancellationTokenSource();
+                    CancellationTokenSource finishedCts = _abilityCts;
+                    _abilityCts = null;
+                    finishedCts.Dispose();
+                }
+
+                if (this != null && isActiveAndEnabled && _weaponConfig != null)
+                {
+                    if (_cooldownCts != null)
+                    {
+                        CancellationTokenSource previousCooldownCts = _cooldownCts;
+                        _cooldownCts = null;
+                        previousCooldownCts.Cancel();
+                        previousCooldownCts.Dispose();
+                    }
+
+                    _cooldownCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
                     WeaponAbilityCooldown(_cooldownCts.Token).Forget();
                 }
             }
         }
 
         /// <summary>
-        /// Handles the cooldown timer after the ability has completed.
+        /// Waits out the configured ability cooldown duration.
         /// </summary>
-        /// <param name="token">Cancellation token for the cooldown task.</param>
+        /// <param name="token">Cancellation token.</param>
         public override async UniTask WeaponAbilityCooldown(CancellationToken token)
         {
             try
@@ -128,128 +469,12 @@ namespace Gameplay.Weapons
         }
 
         /// <summary>
-        /// Initializes the Staff special ability with the target transform.
+        /// Initializes the target transform (player) that the Arcane Shockwave Nova centers on.
         /// </summary>
-        /// <param name="target">The player transform to center the meteor shower around.</param>
+        /// <param name="target">Player transform.</param>
         public override void Initialize(Transform target)
         {
             _target = target;
-        }
-
-        /// <summary>
-        /// Loads the meteor prefab asset using Addressables.
-        /// </summary>
-        /// <param name="token">Cancellation token.</param>
-        /// <returns>The loaded meteor prefab GameObject.</returns>
-        private async UniTask<GameObject> LoadMeteorPrefabAsyncAddress(CancellationToken token)
-        {
-            if (_meteorPrefabReference.Asset != null)
-            {
-                return _meteorPrefabReference.Asset as GameObject;
-            }
-
-            AsyncOperationHandle<GameObject> handle = _meteorPrefabReference.LoadAssetAsync<GameObject>();
-            await handle.ToUniTask(cancellationToken: token);
-
-            if (handle.Status == AsyncOperationStatus.Succeeded)
-            {
-                return handle.Result;
-            }
-
-            return null;
-        }
-
-        /// <summary>
-        /// Loops for the ability's duration, spawning meteors at regular intervals.
-        /// </summary>
-        /// <param name="meteorPrefab">The meteor prefab to instantiate.</param>
-        /// <param name="token">Cancellation token.</param>
-        private async UniTask SpawnMeteorsLoopAsync(GameObject meteorPrefab, CancellationToken token)
-        {
-            float duration = _weaponConfig.AbilityDuration;
-            float startTime = Time.time;
-            float lastSpawnTime = 0f;
-
-            while (Time.time - startTime < duration && !token.IsCancellationRequested)
-            {
-                if (Time.time - lastSpawnTime >= SpawnInterval)
-                {
-                    lastSpawnTime = Time.time;
-                    for (int spawnIndex = 0; spawnIndex < MeteorsPerSpawn; spawnIndex++)
-                    {
-                        SpawnMeteorAtRandomPosition(meteorPrefab);
-                    }
-                }
-
-                await UniTask.Yield(PlayerLoopTiming.Update, token);
-            }
-        }
-
-        /// <summary>
-        /// Instantiates a single meteor at a random position within the defined radius.
-        /// </summary>
-        /// <param name="meteorPrefab">The meteor prefab to instantiate.</param>
-        private void SpawnMeteorAtRandomPosition(GameObject meteorPrefab)
-        {
-            if (_target == null) return;
-
-            Vector2 randomCirclePoint = Random.insideUnitCircle * MeteorRadius;
-            Vector3 landingPosition = _target.position + new Vector3(randomCirclePoint.x, randomCirclePoint.y, 0f);
-
-            GameObject meteor = Instantiate(meteorPrefab, landingPosition, Quaternion.identity, null);
-            meteor.transform.SetParent(null); // Ensure the meteor is unparented from player hierarchy
-
-            var meteorComponent = meteor.GetComponentInChildren<Meteor>(true);
-            if (meteorComponent != null)
-            {
-                meteorComponent.Initialize(_weaponConfig, _percentageIncrease, landingPosition);
-            }
-            else
-            {
-                var handler = meteor.AddComponent<Meteor>();
-                handler.Initialize(_weaponConfig, _percentageIncrease, landingPosition);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Helper class to handle damage application for spawned meteors using Staff weapon stats.
-    /// </summary>
-    public class StaffAbilityDamageHandler : MonoBehaviour
-    {
-        private WeaponConfig _config;
-        private float _percentageIncrease;
-
-        /// <summary>
-        /// Initializes the damage handler with config and multiplier.
-        /// </summary>
-        public void Initialize(WeaponConfig config, float percentage)
-        {
-            _config = config;
-            _percentageIncrease = percentage;
-        }
-
-        private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (other.TryGetComponent(out EnemyController enemy))
-            {
-                if (_config.Afflictions != null)
-                {
-                    foreach (var affliction in _config.Afflictions)
-                    {
-                        enemy.ApplyAffliction(affliction);
-                    }
-                }
-
-                float damage = _config.WeaponDamage * _percentageIncrease;
-                AfflictionType afflictionType = AfflictionType.None;
-                if (_config.Afflictions != null && _config.Afflictions.Count > 0)
-                {
-                    afflictionType = _config.Afflictions[0].Type;
-                }
-
-                enemy.TakeDamage(damage, transform.position, _config.WeaponKnockback, DamageSourceInfo.FromWeapon(WeaponClass.Staff, afflictionType));
-            }
         }
     }
 }

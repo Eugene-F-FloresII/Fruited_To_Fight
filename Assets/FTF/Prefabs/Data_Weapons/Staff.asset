@@ -32,10 +32,9 @@ MonoBehaviour:
   WeaponSpeed: 15
   WeaponAtkSpeed: 1
   WeaponKnockback: 5
-  AbilityCooldown: 2
-  AbilityDuration: 5
-  AbilityRadius: 4
+  AbilityCooldown: 6
+  AbilityDuration: 0.8
+  AbilityRadius: 8
   AbilitySpawnCount: 1
   AbilitySpeed: 2
-  Afflictions:
-  - {fileID: 11400000, guid: 43ddac93c3704fb42b1d6995d7ab4909, type: 2}
+  Afflictions: []

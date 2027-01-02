@@ -45,14 +45,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Weapons.StaffAbilityState
   _weaponConfig: {fileID: 11400000, guid: 3cd373512670cf341824ec6a5281b3d8, type: 2}
-  _percentageIncrease: 1.5
-  _meteorPrefabReference:
-    m_AssetGUID: 4454c89532acd334d999f5dc1651ad8c
+  _percentageIncrease: 6
+  _novaPrefabRef:
+    m_AssetGUID: 39ca926c2b9e1964da3c3be007086091
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
-  _meteorRadius: 20
-  _spawnInterval: 0.5
-  _meteorsPerSpawn: 5
   _target: {fileID: 0}
+  _chargeSFX: {fileID: 0}
+  _detonateSFX: {fileID: 0}
+  _knockbackMultiplier: 2
+  _shakeIntensity: 0.35

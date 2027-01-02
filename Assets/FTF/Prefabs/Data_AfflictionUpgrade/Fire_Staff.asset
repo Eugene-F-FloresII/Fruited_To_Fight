@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Data.Upgrades.UpgradeAfflictionData
   WeaponClass: 3
   AfflictionType: 1
-  AfflictionKey: BurnConfig
+  AfflictionKey: BurnAffliction
   ButtonPrefab: {fileID: 3508360633243764648, guid: ce8ba51ced464d341af9a58ebe54b273, type: 3}

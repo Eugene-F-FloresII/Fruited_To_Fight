@@ -1,0 +1,415 @@
+fileFormatVersion: 2
+guid: ab8bbe00bc58be647b8e83e6dc8b966b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 903459753630037879
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_0
+  - first:
+      213: 1758169575171781247
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_1
+  - first:
+      213: -2796929421249514795
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_2
+  - first:
+      213: -4861364377298844747
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_3
+  - first:
+      213: 6596472641745435106
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_4
+  - first:
+      213: 6180992159846791659
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_5
+  - first:
+      213: 7107281100177933461
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_6
+  - first:
+      213: 1974043636516461321
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_7
+  - first:
+      213: -1050625874733998688
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_8
+  - first:
+      213: -7226038274325883003
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_9
+  - first:
+      213: -3774528079180743372
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_10
+  - first:
+      213: 193836452828487194
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_11
+  - first:
+      213: -8141447253333438558
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_12
+  - first:
+      213: -2950174987948776347
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_13
+  - first:
+      213: 354203109603210196
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_14
+  - first:
+      213: 1689871219843535469
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_15
+  - first:
+      213: 809749580427092930
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_16
+  - first:
+      213: -5833631112185685585
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_17
+  - first:
+      213: -3263147995227614228
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_18
+  - first:
+      213: 87580304146736601
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_19
+  - first:
+      213: -640232313327109005
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_20
+  - first:
+      213: -4656919041140655308
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_21
+  - first:
+      213: -5831936148493602220
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_22
+  - first:
+      213: -5140540522983046901
+    second: StaffSpecial_v1_Shockwave_Sheet_128x128_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Shockwave_Sheet_128x128_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33165889719e3e64ca6a2ce8abc7dc72
+      internalID: 903459753630037879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Shockwave_Sheet_128x128_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45a4b05505c544045a84f29a68edefca
+      internalID: 1758169575171781247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Shockwave_Sheet_128x128_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3247ed8013f658489802a69638d5418
+      internalID: -2796929421249514795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Shockwave_Sheet_128x128_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9633689cbb2f9747b9e462d23303450
+      internalID: -4861364377298844747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Shockwave_Sheet_128x128_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fb8d267cc3c29449b824c3f4f0143ec
+      internalID: 6596472641745435106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Shockwave_Sheet_128x128_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa1e23d3f7d04f5469bb9c24faeb8934
+      internalID: 6180992159846791659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Shockwave_Sheet_128x128_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7c27c67ea2ae774fa7d84a1eaf6c2d7
+      internalID: 7107281100177933461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Shockwave_Sheet_128x128_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42990d3ed78b1e74fb9af1d4baddbd56
+      internalID: 1974043636516461321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0792edc0111a98f459d1f39efddd1235
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      StaffSpecial_v1_Shockwave_Sheet_128x128_0: 903459753630037879
+      StaffSpecial_v1_Shockwave_Sheet_128x128_1: 1758169575171781247
+      StaffSpecial_v1_Shockwave_Sheet_128x128_10: -3774528079180743372
+      StaffSpecial_v1_Shockwave_Sheet_128x128_11: 193836452828487194
+      StaffSpecial_v1_Shockwave_Sheet_128x128_12: -8141447253333438558
+      StaffSpecial_v1_Shockwave_Sheet_128x128_13: -2950174987948776347
+      StaffSpecial_v1_Shockwave_Sheet_128x128_14: 354203109603210196
+      StaffSpecial_v1_Shockwave_Sheet_128x128_15: 1689871219843535469
+      StaffSpecial_v1_Shockwave_Sheet_128x128_16: 809749580427092930
+      StaffSpecial_v1_Shockwave_Sheet_128x128_17: -5833631112185685585
+      StaffSpecial_v1_Shockwave_Sheet_128x128_18: -3263147995227614228
+      StaffSpecial_v1_Shockwave_Sheet_128x128_19: 87580304146736601
+      StaffSpecial_v1_Shockwave_Sheet_128x128_2: -2796929421249514795
+      StaffSpecial_v1_Shockwave_Sheet_128x128_20: -640232313327109005
+      StaffSpecial_v1_Shockwave_Sheet_128x128_21: -4656919041140655308
+      StaffSpecial_v1_Shockwave_Sheet_128x128_22: -5831936148493602220
+      StaffSpecial_v1_Shockwave_Sheet_128x128_23: -5140540522983046901
+      StaffSpecial_v1_Shockwave_Sheet_128x128_3: -4861364377298844747
+      StaffSpecial_v1_Shockwave_Sheet_128x128_4: 6596472641745435106
+      StaffSpecial_v1_Shockwave_Sheet_128x128_5: 6180992159846791659
+      StaffSpecial_v1_Shockwave_Sheet_128x128_6: 7107281100177933461
+      StaffSpecial_v1_Shockwave_Sheet_128x128_7: 1974043636516461321
+      StaffSpecial_v1_Shockwave_Sheet_128x128_8: -1050625874733998688
+      StaffSpecial_v1_Shockwave_Sheet_128x128_9: -7226038274325883003
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

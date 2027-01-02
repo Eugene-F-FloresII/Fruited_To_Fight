@@ -27,6 +27,16 @@ MonoBehaviour:
     m_SerializedLabels:
     - Fireball
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9de606b3401b0a343aa7d3fc6a4ce30e
+    m_Address: StaffLaserBeam
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd9e52beb69e1c341a46fd7731eb57a1
+    m_Address: StaffBounceNode
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e732d01dbf9ae4945b393e07fc230965
     m_Address: StaffSpawner
     m_ReadOnly: 0

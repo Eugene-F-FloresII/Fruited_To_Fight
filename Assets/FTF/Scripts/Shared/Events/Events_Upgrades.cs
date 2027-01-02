@@ -17,6 +17,7 @@ namespace Shared.Events
         public static Action<UpgradesWeaponSlot> OnActiveUpgradeWeaponSlotChanged { get; set; }
         public static Action<UpgradesWeaponSlot, UpgradesCategoryType> OnUpgradeDataChanged { get; set; }
         public static Action<WeaponConfig, bool> OnChosenWeapon { get; set; }
+        public static event Action<WeaponConfig> OnWeaponStatsUpdated;
         public static Action OnActivateUpgradePanel { get; set; }
         public static Action OnActivateUpgradeAfflictionPanel { get; set; }
         public static Action OnRoundStarted { get; set; }
@@ -36,12 +37,22 @@ namespace Shared.Events
             OnActiveUpgradeWeaponSlotChanged = null;
             OnUpgradeDataChanged = null;
             OnChosenWeapon = null;
+            OnWeaponStatsUpdated = null;
             OnActivateUpgradePanel = null;
             OnActivateUpgradeAfflictionPanel = null;
             OnRoundStarted = null;
             OnTryPlayWeaponTransformShowcase = null;
             OnTryPlayWeaponTransformPreview = null;
             OnTryPlayWeaponTransformPreviewById = null;
+        }
+
+        /// <summary>
+        /// Notifies listeners that a WeaponConfig's effective stats were recalculated or reset.
+        /// </summary>
+        /// <param name="weaponConfig">WeaponConfig whose stats changed.</param>
+        public static void RaiseWeaponStatsUpdated(WeaponConfig weaponConfig)
+        {
+            OnWeaponStatsUpdated?.Invoke(weaponConfig);
         }
 
         /// <summary>

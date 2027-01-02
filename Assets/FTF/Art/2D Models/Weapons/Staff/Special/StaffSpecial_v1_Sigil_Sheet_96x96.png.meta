@@ -1,0 +1,451 @@
+fileFormatVersion: 2
+guid: 2f4b84d8ad2ce614e982f6ab49c7eac9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7279164939704489387
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_0
+  - first:
+      213: 7123898871203854531
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_1
+  - first:
+      213: -1435745439295350098
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_2
+  - first:
+      213: 7520318138037968410
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_3
+  - first:
+      213: 7781436572689085256
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_4
+  - first:
+      213: -2924496977924909544
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_5
+  - first:
+      213: 8896051435813495429
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_6
+  - first:
+      213: -1507595236364295679
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_7
+  - first:
+      213: -1458992673558291917
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_8
+  - first:
+      213: -7747845142254185239
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_9
+  - first:
+      213: -292432017606617941
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_10
+  - first:
+      213: 6447931927052815428
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_11
+  - first:
+      213: -4561664792377320227
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_12
+  - first:
+      213: 6416192118499212686
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_13
+  - first:
+      213: -2115890854327117820
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_14
+  - first:
+      213: -4224247100077876120
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_15
+  - first:
+      213: 7351593055068006719
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_16
+  - first:
+      213: -1934236156995583163
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_17
+  - first:
+      213: 4980571362260764205
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_18
+  - first:
+      213: -6244784362132111615
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_19
+  - first:
+      213: 4749320651832464993
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_20
+  - first:
+      213: -5010066007095387633
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_21
+  - first:
+      213: 8666371983876932467
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_22
+  - first:
+      213: -838579478602193587
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_23
+  - first:
+      213: -191666997416019527
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_24
+  - first:
+      213: 3767058995280717594
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_25
+  - first:
+      213: -6202864006617635366
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_26
+  - first:
+      213: -4401125103620929363
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_27
+  - first:
+      213: 5657388577965600321
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_28
+  - first:
+      213: -5785977825712461950
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_29
+  - first:
+      213: 7358716106544269643
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_30
+  - first:
+      213: 656158729561926817
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_31
+  - first:
+      213: -6404761761946545260
+    second: StaffSpecial_v1_Sigil_Sheet_96x96_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Sigil_Sheet_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60aaa450625172a4aab834fd849d3e88
+      internalID: 7279164939704489387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Sigil_Sheet_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f1158d1b5358eb4d94505a8c5b584c5
+      internalID: 7123898871203854531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Sigil_Sheet_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aac4e877fb593804c845955eddea4e8b
+      internalID: -1435745439295350098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Sigil_Sheet_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccbb67f0b9570724a9a47a9718ab76db
+      internalID: 7520318138037968410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Sigil_Sheet_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c524762b6effc10488024cccd5bc0a88
+      internalID: 7781436572689085256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Sigil_Sheet_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a08fcf2a2499804c8b016f913362e7a
+      internalID: -2924496977924909544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Sigil_Sheet_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1961b12e2ff7834db34b8284c10da6c
+      internalID: 8896051435813495429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffSpecial_v1_Sigil_Sheet_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53bbc82c461f24741b29d4665778f801
+      internalID: -1507595236364295679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 448895bc0b4b4284596a43251103f366
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      StaffSpecial_v1_Sigil_Sheet_96x96_0: 7279164939704489387
+      StaffSpecial_v1_Sigil_Sheet_96x96_1: 7123898871203854531
+      StaffSpecial_v1_Sigil_Sheet_96x96_10: -292432017606617941
+      StaffSpecial_v1_Sigil_Sheet_96x96_11: 6447931927052815428
+      StaffSpecial_v1_Sigil_Sheet_96x96_12: -4561664792377320227
+      StaffSpecial_v1_Sigil_Sheet_96x96_13: 6416192118499212686
+      StaffSpecial_v1_Sigil_Sheet_96x96_14: -2115890854327117820
+      StaffSpecial_v1_Sigil_Sheet_96x96_15: -4224247100077876120
+      StaffSpecial_v1_Sigil_Sheet_96x96_16: 7351593055068006719
+      StaffSpecial_v1_Sigil_Sheet_96x96_17: -1934236156995583163
+      StaffSpecial_v1_Sigil_Sheet_96x96_18: 4980571362260764205
+      StaffSpecial_v1_Sigil_Sheet_96x96_19: -6244784362132111615
+      StaffSpecial_v1_Sigil_Sheet_96x96_2: -1435745439295350098
+      StaffSpecial_v1_Sigil_Sheet_96x96_20: 4749320651832464993
+      StaffSpecial_v1_Sigil_Sheet_96x96_21: -5010066007095387633
+      StaffSpecial_v1_Sigil_Sheet_96x96_22: 8666371983876932467
+      StaffSpecial_v1_Sigil_Sheet_96x96_23: -838579478602193587
+      StaffSpecial_v1_Sigil_Sheet_96x96_24: -191666997416019527
+      StaffSpecial_v1_Sigil_Sheet_96x96_25: 3767058995280717594
+      StaffSpecial_v1_Sigil_Sheet_96x96_26: -6202864006617635366
+      StaffSpecial_v1_Sigil_Sheet_96x96_27: -4401125103620929363
+      StaffSpecial_v1_Sigil_Sheet_96x96_28: 5657388577965600321
+      StaffSpecial_v1_Sigil_Sheet_96x96_29: -5785977825712461950
+      StaffSpecial_v1_Sigil_Sheet_96x96_3: 7520318138037968410
+      StaffSpecial_v1_Sigil_Sheet_96x96_30: 7358716106544269643
+      StaffSpecial_v1_Sigil_Sheet_96x96_31: 656158729561926817
+      StaffSpecial_v1_Sigil_Sheet_96x96_32: -6404761761946545260
+      StaffSpecial_v1_Sigil_Sheet_96x96_4: 7781436572689085256
+      StaffSpecial_v1_Sigil_Sheet_96x96_5: -2924496977924909544
+      StaffSpecial_v1_Sigil_Sheet_96x96_6: 8896051435813495429
+      StaffSpecial_v1_Sigil_Sheet_96x96_7: -1507595236364295679
+      StaffSpecial_v1_Sigil_Sheet_96x96_8: -1458992673558291917
+      StaffSpecial_v1_Sigil_Sheet_96x96_9: -7747845142254185239
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

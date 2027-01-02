@@ -11,20 +11,19 @@ namespace Data.Upgrades
             if (GetSeedPriceUpgrade() > seed)
             {
                 Debug.Log("Not enough seeds");
-                return new UpgradeWeaponResult { Currency = seed, Damage = damageValue, Speed = speedValue, Range = rangeValue};
+                return new UpgradeWeaponResult { Currency = seed, Damage = 0f, Speed = 0f, Range = 0f };
             }
 
             if (UpgradeLevel.Value >= MaxLevel)
             {
                 Debug.Log("Level Maxed");
                 IsMaxed = true;
-                return new UpgradeWeaponResult {Currency = seed, Damage = damageValue, Speed =  speedValue, Range = rangeValue};
+                return new UpgradeWeaponResult { Currency = seed, Damage = 0f, Speed = 0f, Range = 0f };
             }
             
             int currency = seed - GetSeedPriceUpgrade();
             UpgradeLevel.Value++;
 
-            float value;
             float resultDamage;
             float resultSpeed;
             float resultRange;

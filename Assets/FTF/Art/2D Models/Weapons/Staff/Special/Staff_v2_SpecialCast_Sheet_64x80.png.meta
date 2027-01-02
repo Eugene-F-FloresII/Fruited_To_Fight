@@ -1,0 +1,447 @@
+fileFormatVersion: 2
+guid: 819c70cfcbf402240aa385d05a3919b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6445663704875769268
+    second: Staff_v2_SpecialCast_Sheet_64x80_0
+  - first:
+      213: 3247946107934497014
+    second: Staff_v2_SpecialCast_Sheet_64x80_1
+  - first:
+      213: -2548286683328999658
+    second: Staff_v2_SpecialCast_Sheet_64x80_2
+  - first:
+      213: 94453801507853612
+    second: Staff_v2_SpecialCast_Sheet_64x80_3
+  - first:
+      213: -5603683243960860937
+    second: Staff_v2_SpecialCast_Sheet_64x80_4
+  - first:
+      213: -6748854373270758349
+    second: Staff_v2_SpecialCast_Sheet_64x80_5
+  - first:
+      213: -2334096801875882372
+    second: Staff_v2_SpecialCast_Sheet_64x80_6
+  - first:
+      213: 2618352352665538114
+    second: Staff_v2_SpecialCast_Sheet_64x80_7
+  - first:
+      213: -1259461800227224117
+    second: Staff_v2_SpecialCast_Sheet_64x80_8
+  - first:
+      213: 5016704476891348330
+    second: Staff_v2_SpecialCast_Sheet_64x80_9
+  - first:
+      213: -8564166047221323293
+    second: Staff_v2_SpecialCast_Sheet_64x80_10
+  - first:
+      213: 1643170603598115829
+    second: Staff_v2_SpecialCast_Sheet_64x80_11
+  - first:
+      213: -4895487899653950245
+    second: Staff_v2_SpecialCast_Sheet_64x80_12
+  - first:
+      213: 5998955312565722891
+    second: Staff_v2_SpecialCast_Sheet_64x80_13
+  - first:
+      213: -162728297865167281
+    second: Staff_v2_SpecialCast_Sheet_64x80_14
+  - first:
+      213: -1734696691323403525
+    second: Staff_v2_SpecialCast_Sheet_64x80_15
+  - first:
+      213: 3347098780659417730
+    second: Staff_v2_SpecialCast_Sheet_64x80_16
+  - first:
+      213: 1459942001385513118
+    second: Staff_v2_SpecialCast_Sheet_64x80_17
+  - first:
+      213: 6760928368151419774
+    second: Staff_v2_SpecialCast_Sheet_64x80_18
+  - first:
+      213: 8159059231897323487
+    second: Staff_v2_SpecialCast_Sheet_64x80_19
+  - first:
+      213: -6018761717778219456
+    second: Staff_v2_SpecialCast_Sheet_64x80_20
+  - first:
+      213: -6651947353205687468
+    second: Staff_v2_SpecialCast_Sheet_64x80_21
+  - first:
+      213: -5270317718773155502
+    second: Staff_v2_SpecialCast_Sheet_64x80_22
+  - first:
+      213: 2889485405951001490
+    second: Staff_v2_SpecialCast_Sheet_64x80_23
+  - first:
+      213: 7908503671655662855
+    second: Staff_v2_SpecialCast_Sheet_64x80_24
+  - first:
+      213: -909107051442013137
+    second: Staff_v2_SpecialCast_Sheet_64x80_25
+  - first:
+      213: 5592186322539488476
+    second: Staff_v2_SpecialCast_Sheet_64x80_26
+  - first:
+      213: -192248967255057626
+    second: Staff_v2_SpecialCast_Sheet_64x80_27
+  - first:
+      213: 7177116645407596624
+    second: Staff_v2_SpecialCast_Sheet_64x80_28
+  - first:
+      213: 1313422264049315488
+    second: Staff_v2_SpecialCast_Sheet_64x80_29
+  - first:
+      213: 5037458879713752089
+    second: Staff_v2_SpecialCast_Sheet_64x80_30
+  - first:
+      213: 312697622451073284
+    second: Staff_v2_SpecialCast_Sheet_64x80_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Staff_v2_SpecialCast_Sheet_64x80_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2218784ca7aef24db5e01b772569b35
+      internalID: -6445663704875769268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Staff_v2_SpecialCast_Sheet_64x80_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73e6ab1ab47d6aa4e8d4164293fe0fcc
+      internalID: 3247946107934497014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Staff_v2_SpecialCast_Sheet_64x80_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53152ff06e15e8b4da55b40e9286dda8
+      internalID: -2548286683328999658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Staff_v2_SpecialCast_Sheet_64x80_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba36f43b22358764ba24987a7e7bbd76
+      internalID: 94453801507853612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Staff_v2_SpecialCast_Sheet_64x80_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cdfc1586267c8a41849ccddb00b3cb8
+      internalID: -5603683243960860937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Staff_v2_SpecialCast_Sheet_64x80_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1787e2bb51185ce40b9194327d183624
+      internalID: -6748854373270758349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Staff_v2_SpecialCast_Sheet_64x80_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5637ccaf1027dc4db610aac75d6d1fe
+      internalID: -2334096801875882372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Staff_v2_SpecialCast_Sheet_64x80_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38123a89181762f47a439999f74c5668
+      internalID: 2618352352665538114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 60a60207e61a54f45862c9463d0998c8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Staff_v2_SpecialCast_Sheet_64x80_0: -6445663704875769268
+      Staff_v2_SpecialCast_Sheet_64x80_1: 3247946107934497014
+      Staff_v2_SpecialCast_Sheet_64x80_10: -8564166047221323293
+      Staff_v2_SpecialCast_Sheet_64x80_11: 1643170603598115829
+      Staff_v2_SpecialCast_Sheet_64x80_12: -4895487899653950245
+      Staff_v2_SpecialCast_Sheet_64x80_13: 5998955312565722891
+      Staff_v2_SpecialCast_Sheet_64x80_14: -162728297865167281
+      Staff_v2_SpecialCast_Sheet_64x80_15: -1734696691323403525
+      Staff_v2_SpecialCast_Sheet_64x80_16: 3347098780659417730
+      Staff_v2_SpecialCast_Sheet_64x80_17: 1459942001385513118
+      Staff_v2_SpecialCast_Sheet_64x80_18: 6760928368151419774
+      Staff_v2_SpecialCast_Sheet_64x80_19: 8159059231897323487
+      Staff_v2_SpecialCast_Sheet_64x80_2: -2548286683328999658
+      Staff_v2_SpecialCast_Sheet_64x80_20: -6018761717778219456
+      Staff_v2_SpecialCast_Sheet_64x80_21: -6651947353205687468
+      Staff_v2_SpecialCast_Sheet_64x80_22: -5270317718773155502
+      Staff_v2_SpecialCast_Sheet_64x80_23: 2889485405951001490
+      Staff_v2_SpecialCast_Sheet_64x80_24: 7908503671655662855
+      Staff_v2_SpecialCast_Sheet_64x80_25: -909107051442013137
+      Staff_v2_SpecialCast_Sheet_64x80_26: 5592186322539488476
+      Staff_v2_SpecialCast_Sheet_64x80_27: -192248967255057626
+      Staff_v2_SpecialCast_Sheet_64x80_28: 7177116645407596624
+      Staff_v2_SpecialCast_Sheet_64x80_29: 1313422264049315488
+      Staff_v2_SpecialCast_Sheet_64x80_3: 94453801507853612
+      Staff_v2_SpecialCast_Sheet_64x80_30: 5037458879713752089
+      Staff_v2_SpecialCast_Sheet_64x80_31: 312697622451073284
+      Staff_v2_SpecialCast_Sheet_64x80_4: -5603683243960860937
+      Staff_v2_SpecialCast_Sheet_64x80_5: -6748854373270758349
+      Staff_v2_SpecialCast_Sheet_64x80_6: -2334096801875882372
+      Staff_v2_SpecialCast_Sheet_64x80_7: 2618352352665538114
+      Staff_v2_SpecialCast_Sheet_64x80_8: -1259461800227224117
+      Staff_v2_SpecialCast_Sheet_64x80_9: 5016704476891348330
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

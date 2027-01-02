@@ -10,7 +10,6 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using Obvious.Soap;
 using Shared.Enums;
 using Shared.Events;
-using UnityEditor.PackageManager;
 
 
 namespace Managers
@@ -99,6 +98,7 @@ namespace Managers
         {
             ServiceLocator.Register(this);
             InitializeUpgradeDictionary();
+            ConfigureAllUpgrades();
         }
 
         private void Start()
@@ -134,86 +134,78 @@ namespace Managers
 
         public int UpgradeDamage(int seed)
         {
-            if (_damage.GetUpgradeLevelMaxed() || _activeWeapons.Count == 0) return seed;
-            
+            if (_damage == null || _damage.GetUpgradeLevelMaxed() || _activeWeapons.Count == 0) return seed;
+
+            int previousLevel = _damage.UpgradeLevel.Value;
+            EnsureActiveWeaponSnapshots();
             UpgradeResult result = _damage.BuyUpgrade(seed, _activeWeapons[0].WeaponDamage);
-            
-            foreach (var weapon in _activeWeapons)
-            {
-                weapon.WeaponDamage += result.Value;
-            }
-            
-            return result.Currency;     
+            if (_damage.UpgradeLevel.Value == previousLevel) return seed;
+
+            RefreshAllWeaponStats();
+            return result.Currency;
         }
         
         public int UpgradeRange(int seed)
         {
-            if (_range.GetUpgradeLevelMaxed() || _activeWeapons.Count == 0) return seed;
-            
+            if (_range == null || _range.GetUpgradeLevelMaxed() || _activeWeapons.Count == 0) return seed;
+
+            int previousLevel = _range.UpgradeLevel.Value;
+            EnsureActiveWeaponSnapshots();
             UpgradeResult result = _range.BuyUpgrade(seed, _activeWeapons[0].WeaponRange);
-            
-            foreach (var weapon in _activeWeapons)
-            {
-                weapon.WeaponRange += result.Value;
-            }
-            
-            return result.Currency;     
+            if (_range.UpgradeLevel.Value == previousLevel) return seed;
+
+            RefreshAllWeaponStats();
+            return result.Currency;
         }
 
         public int UpgradeSpeed(int seed)
         {
-            if (_speed.GetUpgradeLevelMaxed() || _activeWeapons.Count == 0) return seed;
-            
+            if (_speed == null || _speed.GetUpgradeLevelMaxed() || _activeWeapons.Count == 0) return seed;
+
+            int previousLevel = _speed.UpgradeLevel.Value;
+            EnsureActiveWeaponSnapshots();
             UpgradeResult result = _speed.BuyUpgrade(seed, _activeWeapons[0].WeaponSpeed);
-            
-            foreach (var weapon in _activeWeapons)
-            {
-                weapon.WeaponSpeed += result.Value;
-            }
-            
-            return result.Currency;  
+            if (_speed.UpgradeLevel.Value == previousLevel) return seed;
+
+            RefreshAllWeaponStats();
+            return result.Currency;
         }
         
         public int UpgradeTomahawk(int seed)
         {
-            if (_tomahawk.GetUpgradeLevelMaxed()) return seed;
+            if (_tomahawk == null || _tomahawk.GetUpgradeLevelMaxed()) return seed;
 
             WeaponConfig target = _activeWeapons.FirstOrDefault(w => w.WeaponClass == WeaponClass.Tomahawk);
             if (target == null) return seed;
 
+            int previousLevel = _tomahawk.UpgradeLevel.Value;
+            EnsureActiveWeaponSnapshots();
             UpgradeWeaponResult result = _tomahawk.BuyWeaponUpgrade(seed, target.WeaponDamage, target.WeaponSpeed, target.WeaponRange);
-            
-            foreach (var weapon in _activeWeapons.Where(w => w.WeaponClass == WeaponClass.Tomahawk))
-            {
-                weapon.WeaponDamage += result.Damage;
-                weapon.WeaponSpeed += result.Speed;
-                weapon.WeaponRange += result.Range;
-            }
+            if (_tomahawk.UpgradeLevel.Value == previousLevel) return seed;
 
+            RefreshAllWeaponStats();
             return result.Currency;
         }
 
         /// <summary>
-        /// Purchases the upgrade for the Staff weapon, increasing its damage, speed, and range stats.
+        /// Purchases the Staff upgrade and refreshes all active weapon stats from their initial base snapshots.
+        /// Scales Damage, Range (collider + bounce radius), Knockback, and Attack Speed without compounding.
         /// </summary>
         /// <param name="seed">The current seed count (currency).</param>
         /// <returns>The remaining seed count after purchase.</returns>
         public int UpgradeStaff(int seed)
         {
-            if (_staff.GetUpgradeLevelMaxed()) return seed;
+            if (_staff == null || _staff.GetUpgradeLevelMaxed()) return seed;
 
-            WeaponConfig target = _activeWeapons.FirstOrDefault(w => w.WeaponClass == WeaponClass.Staff);
+            WeaponConfig target = _activeWeapons.FirstOrDefault(weapon => weapon.WeaponClass == WeaponClass.Staff);
             if (target == null) return seed;
 
+            int previousLevel = _staff.UpgradeLevel.Value;
+            EnsureActiveWeaponSnapshots();
             UpgradeWeaponResult result = _staff.BuyWeaponUpgrade(seed, target.WeaponDamage, target.WeaponSpeed, target.WeaponRange);
-            
-            foreach (var weapon in _activeWeapons.Where(w => w.WeaponClass == WeaponClass.Staff))
-            {
-                weapon.WeaponDamage += result.Damage;
-                weapon.WeaponSpeed += result.Speed;
-                weapon.WeaponRange += result.Range;
-            }
+            if (_staff.UpgradeLevel.Value == previousLevel) return seed;
 
+            RefreshAllWeaponStats();
             return result.Currency;
         }
 
@@ -284,6 +276,7 @@ namespace Managers
                 if (_weaponInitialStats.TryGetValue(weapon, out var snapshot))
                 {
                     snapshot.RestoreTo(weapon);
+                    Events_Upgrades.RaiseWeaponStatsUpdated(weapon);
                 }
             }
 
@@ -338,19 +331,20 @@ namespace Managers
 
             _activeWeapons.Add(weaponConfig);
 
-            if (!_weaponInitialStats.ContainsKey(weaponConfig))
+            if (!_weaponInitialStats.TryGetValue(weaponConfig, out WeaponStatsSnapshot snapshot))
             {
-                var snapshot = new WeaponStatsSnapshot(weaponConfig);
+                snapshot = new WeaponStatsSnapshot(weaponConfig);
                 _weaponInitialStats.Add(weaponConfig, snapshot);
-                
-                ApplyAllUpgrades(weaponConfig, 
-                    snapshot.Damage,
-                    snapshot.Range, 
-                    snapshot.Speed, 
-                    snapshot.Pierce, 
-                    snapshot.Knockback, 
-                    snapshot.AtkSpeed);
             }
+
+            ApplyAllUpgrades(weaponConfig,
+                snapshot.Damage,
+                snapshot.Range,
+                snapshot.Speed,
+                snapshot.Pierce,
+                snapshot.Knockback,
+                snapshot.AtkSpeed);
+            Events_Upgrades.RaiseWeaponStatsUpdated(weaponConfig);
         }
 
         private async void InitializeCurrentWisp(string label)
@@ -414,13 +408,17 @@ namespace Managers
                 weaponMultiplier = _staff.GetMultiplier();
             }
          
-            config.WeaponDamage = initialDamage * _damage.GetMultiplier() * weaponMultiplier;
+            float damageMultiplier = _damage != null ? _damage.GetMultiplier() : 1f;
+            float rangeMultiplier = _range != null ? _range.GetMultiplier() : 1f;
+            float speedMultiplier = _speed != null ? _speed.GetMultiplier() : 1f;
+
+            config.WeaponDamage = initialDamage * damageMultiplier * weaponMultiplier;
           //  config.WeaponPierce = initialPierce + (int)_pierce.GetMultiplier();
             config.WeaponPierce = Mathf.CeilToInt(initialPierce * weaponMultiplier);
-            config.WeaponRange  = initialRange  * _range.GetMultiplier() * weaponMultiplier;
+            config.WeaponRange  = initialRange  * rangeMultiplier * weaponMultiplier;
           //  config.WeaponKnockback = initialKnockback + (int)_knockback.GetMultiplier();
             config.WeaponKnockback = initialKnockback * weaponMultiplier;
-            config.WeaponSpeed  = initialSpeed  * _speed.GetMultiplier() * weaponMultiplier;
+            config.WeaponSpeed  = initialSpeed  * speedMultiplier * weaponMultiplier;
            // config.WeaponAtkSpeed = initialAtkSpeed / _attackSpeed.GetMultiplier();
            config.WeaponAtkSpeed = initialAtkSpeed / weaponMultiplier;
         }
@@ -447,6 +445,38 @@ namespace Managers
             return null;
         }
 
+        /// <summary>
+        /// Ensures every equipped weapon has an unmutated base stat snapshot before applying upgrades.
+        /// </summary>
+        private void EnsureActiveWeaponSnapshots()
+        {
+            for (int weaponIndex = 0; weaponIndex < _activeWeapons.Count; weaponIndex++)
+            {
+                WeaponConfig weapon = _activeWeapons[weaponIndex];
+                if (weapon != null && !_weaponInitialStats.ContainsKey(weapon))
+                {
+                    _weaponInitialStats.Add(weapon, new WeaponStatsSnapshot(weapon));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Attempts to retrieve the unmutated initial range recorded for weaponConfig at equip time.
+        /// </summary>
+        /// <param name="config">Target WeaponConfig.</param>
+        /// <param name="baseRange">Initial unupgraded WeaponRange if a snapshot exists.</param>
+        public bool TryGetInitialWeaponRange(WeaponConfig config, out float baseRange)
+        {
+            if (config != null && _weaponInitialStats.TryGetValue(config, out WeaponStatsSnapshot snapshot))
+            {
+                baseRange = snapshot.Range;
+                return true;
+            }
+
+            baseRange = 0f;
+            return false;
+        }
+
         private void RefreshAllWeaponStats()
         {
             foreach (var weapon in _activeWeapons)
@@ -460,6 +490,7 @@ namespace Managers
                         snapshot.Pierce, 
                         snapshot.Knockback, 
                         snapshot.AtkSpeed);
+                    Events_Upgrades.RaiseWeaponStatsUpdated(weapon);
                 }
             }
         }

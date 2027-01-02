@@ -1,4 +1,5 @@
 using System;
+using Collection;
 using Managers;
 using Shared.Enums;
 using TMPro;
@@ -7,6 +8,7 @@ using UnityEngine.UI;
 using PrimeTween;
 using Cysharp.Threading.Tasks;
 using Data.Upgrades;
+using Gameplay.Weapons;
 
 namespace Gameplay.Upgrades
 {
@@ -118,6 +120,19 @@ namespace Gameplay.Upgrades
                         label = "% Increase";
                         displayValue = (_upgrades.GetMultiplier(currentLevel + 1) - 1) * 100;
                         break;
+                    case UpgradesCategoryType.Staff:
+                    {
+                        int nextLevel = currentLevel + 1;
+                        int percentage = Mathf.RoundToInt((_upgrades.GetMultiplier(nextLevel) - 1f) * 100f);
+                        StaffSpawner.GetOption1Params(nextLevel, out int beamCount, out int bouncesPerBeam);
+                        string beamWord = beamCount == 1 ? "Beam" : "Beams";
+                        StaffAbilityState staffAbilityState = ServiceLocator.TryGet<StaffAbilityState>();
+                        float radiusPerLevel = staffAbilityState != null ? staffAbilityState.RadiusPerLevel : 0.5f;
+                        float cumulativeNovaBonus = nextLevel * radiusPerLevel;
+                        label = $"+{percentage}% DMG/RNG/ASPD\n{beamCount} {beamWord}, {bouncesPerBeam} Bounces, +{cumulativeNovaBonus:0.#} Nova";
+                        showValuePrefix = false;
+                        break;
+                    }
                     case UpgradesCategoryType.LightningWisp:
                         if (currentLevel == 0)
                         {

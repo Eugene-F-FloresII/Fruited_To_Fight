@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 016c96fd51c8d944fb9b76ebf94c9ee4, type: 3}
   m_Name: StaffUpgrade
   m_EditorClassIdentifier: Assembly-CSharp::Data.Upgrades.UpgradeWeapon
-  Category: 8
+  Category: 9
   PercentageIncreasePerLevel: 0.1
   UpgradeLevel: {fileID: 11400000, guid: c9a27fd29f6c60b4e8c7bc8fab172fe5, type: 2}
   MaxLevel: 5

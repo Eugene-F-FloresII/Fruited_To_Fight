@@ -34,10 +34,11 @@ namespace Gameplay.Weapons
         private int _activeAttackStateHash = _attackStateHash;
 
         /// <summary>
-        /// Cancels any in-flight attack wind-up when this spawner is disabled.
+        /// Unsubscribes from stat updates and cancels any in-flight attack wind-up when this spawner is disabled.
         /// </summary>
-        private void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
             StopAttackLoop();
         }
 

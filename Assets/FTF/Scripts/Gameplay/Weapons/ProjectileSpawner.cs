@@ -6,6 +6,7 @@ using Data;
 using UnityEngine;
 using Cysharp.Threading.Tasks;
 using Shared.Enums;
+using Shared.Events;
 
 namespace Gameplay.Weapons
 {
@@ -32,23 +33,34 @@ namespace Gameplay.Weapons
         private int _amountToPool;
         protected float _currentAtkSpeed;
         private float _currentRange;
+        protected float CurrentRange => _currentRange;
         protected readonly float _projectileRotationOffset = -90f;
         
         private Queue<GameObject> _pooledObjects;
 
         /// <summary>
-        /// Gets the effective attack speed with a enforced minimum delay floor of 0.1 seconds.
+        /// Initializes enemy tracking list and syncs weapon stats to collider range.
         /// </summary>
-        protected float GetEffectiveAttackSpeed()
-        {
-            float atkSpeed = _weaponConfig != null ? _weaponConfig.WeaponAtkSpeed : 1f;
-            return Mathf.Max(0.1f, atkSpeed);
-        }
-
-        private void Awake()
+        protected virtual void Awake()
         {
             _enemies ??= new List<EnemyController>();
             UpdateWeaponStats();
+        }
+
+        /// <summary>
+        /// Subscribes to live weapon stat update notifications so collider range and cadence stay synced.
+        /// </summary>
+        protected virtual void OnEnable()
+        {
+            Events_Upgrades.OnWeaponStatsUpdated += HandleWeaponStatsUpdated;
+        }
+
+        /// <summary>
+        /// Unsubscribes from live weapon stat update notifications.
+        /// </summary>
+        protected virtual void OnDisable()
+        {
+            Events_Upgrades.OnWeaponStatsUpdated -= HandleWeaponStatsUpdated;
         }
 
         private void Start()
@@ -60,12 +72,24 @@ namespace Gameplay.Weapons
                 _weaponConfig.OnAfflictionsChanged += RefreshAfflictionVisuals;
         }
 
-        private void OnDestroy()
+        /// <summary>
+        /// Stops any active attack loop and unsubscribes from weapon affliction updates.
+        /// </summary>
+        protected virtual void OnDestroy()
         {
             StopAttackLoop();
             
             if (_weaponConfig != null)
                 _weaponConfig.OnAfflictionsChanged -= RefreshAfflictionVisuals;
+        }
+
+        /// <summary>
+        /// Gets the effective attack speed with a enforced minimum delay floor of 0.1 seconds.
+        /// </summary>
+        protected float GetEffectiveAttackSpeed()
+        {
+            float atkSpeed = _weaponConfig != null ? _weaponConfig.WeaponAtkSpeed : 1f;
+            return Mathf.Max(0.1f, atkSpeed);
         }
 
         public virtual void RefreshAfflictionVisuals()
@@ -123,7 +147,10 @@ namespace Gameplay.Weapons
             }
         }
 
-        private void UpdateWeaponStats()
+        /// <summary>
+        /// Refreshes cached weapon stats and CircleCollider2D acquisition range from _weaponConfig.
+        /// </summary>
+        protected virtual void UpdateWeaponStats()
         {
             if (_weaponConfig == null) return;
 
@@ -139,7 +166,22 @@ namespace Gameplay.Weapons
                 _circleCollider2D.radius = _currentRange;
         }
 
-        private void PoolObjects()
+        /// <summary>
+        /// Refreshes stats when this spawner's WeaponConfig is upgraded mid-run.
+        /// </summary>
+        /// <param name="updatedConfig">WeaponConfig whose stats were updated.</param>
+        private void HandleWeaponStatsUpdated(WeaponConfig updatedConfig)
+        {
+            if (updatedConfig != null && updatedConfig == _weaponConfig)
+            {
+                UpdateWeaponStats();
+            }
+        }
+
+        /// <summary>
+        /// Pre-instantiates pooled projectile GameObjects configured on the weapon asset.
+        /// </summary>
+        protected virtual void PoolObjects()
         {
             _pooledObjects = new Queue<GameObject>();
             if (_pooledProjectile == null) return;
